@@ -33,7 +33,7 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 
 | # | Razdelek (id) | Kaj vsebuje | Ključni elementi (id) | Vrsta |
 | --- | --- | --- | --- | --- |
-| 1 | Glava (brez id) | `h1` »Poceni ETF-ji v 20 letih prinesejo tretjino več kot vzajemni skladi«, uvodni odstavek; v javni različici še opomba o umetni inteligenci | – | statično |
+| 1 | Glava (brez id) | `h1` »ABC Vlaganja« (enako v `<title>`); dva uvodna odstavka z razredom `lead` in krepkima uvodnima besedama: »Kaj je sklad?« (razlaga sklada, ETF in vzajemnega sklada, povezava na `#pojmi`) in »Kaj pokaže ta stran?«; opomba o umetni inteligenci | – | statično |
 | 2 | Lepljiva vrstica | Na zaslonih do 900 px prikaže vložek, obdobje in najboljšo možnost | `sbar` | dinamično |
 | 3 | Kalkulator (`kalkulator`) | Rumeno polje z najboljšim rezultatom in realno vrednostjo (`slabR`); vnosi (tudi inflacija `inf` in mesec odprtja INR `om`); črtni graf vrednosti skozi leta s pojasnilom ob dotiku; opombe; tabela rezultatov | `slabK`, `slabV`, `slabS`, `c`, `cr`, gumbi `.pre` (50, 100, 250, 400, 1.000 €), `L`, `Lr`, `y`/`yv`, `g`/`gv`, `reset`, `legend`, `fig1` > `ch1`, `tip1`, `notes`, `res`/`resb`, `baseLine` | dinamično |
 | 4 | Navigacija (`nav.nav`) | Povezave na razdelke 5–12 | – | statično |
@@ -109,7 +109,7 @@ Ločeno: draw2() ← data2() (predpomnjeno po Y in g, brez L)
 | --- | --- | --- |
 | Kje | GitHub Pages, https://roklavrencic.github.io/abc-vlaganja/ | claude.ai, zasebni artefakt »Primerjava mesečnega vlaganja« |
 | Kdo jo vidi | vsi | samo lastnik |
-| `<meta name="description">` | da | ne |
+| `<meta name="description">` | da (začne se z »ABC Vlaganja:«) | ne |
 | Opomba pod uvodom »Pripravljeno s pomočjo umetne inteligence (Claude) …« | da | ne |
 | Povezava na zasebno tabelo »ETF-ji na OTP INR« (claude.ai) | ne | da |
 | Opozorilo na dnu | »Stran ni finančni nasvet … pripravila umetna inteligenca … preveri cenike« | »Nisem finančni svetovalec …« |
@@ -271,7 +271,7 @@ Razpoložljivost teh treh ETF-jev na Trading212 ni bila preverjena; na OTP sezna
 
 ## 7. Oblikovne odločitve
 
-Stran je oblikovana kot finančno poročilo: najprej ugotovitev v naslovu, takoj pod njo delujoč kalkulator z velikim grafom, nato tabele. Na začetku `<style>` je komentar z zasnovo (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT).
+Stran je oblikovana kot finančno poročilo: najprej ime strani in kratka razlaga, takoj pod njo delujoč kalkulator z velikim grafom, nato tabele. Na začetku `<style>` je komentar z zasnovo (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT).
 
 **Barve** (CSS spremenljivke v `:root`, oblika `light-dark(svetla, temna)`):
 
