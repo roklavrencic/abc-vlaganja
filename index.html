@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Primerjava mesečnega vlaganja</title>
-<meta name="description" content="Interaktivna primerjava stroškov mesečnega vlaganja v Sloveniji: Trading212, Interactive Brokers, OTP INR, Ilirika INR, Ilirika Modro varčevanje in Sava Infond.">
+<meta name="description" content="Interaktivna primerjava stroškov vlaganja v Sloveniji (Trading212, Interactive Brokers, OTP INR, Ilirika INR, Ilirika Modro, Sava Infond) in donosi ETF-jev ter skladov v zadnjih 15 letih.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,6 +57,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
 .fig{position:relative;min-height:400px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fig.short{min-height:300px}
+#fig1{min-height:470px}
 svg text{font:14px Manrope,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 svg .tick{fill:var(--mute);font-size:13px}
 svg .grid{stroke:var(--grid);stroke-width:1}
@@ -98,9 +99,25 @@ ul{margin:0 0 12px;padding-left:20px;max-width:70ch}
 li{margin-bottom:6px}
 .small{font-size:14px;color:var(--mute)}
 .disc{border-top:1px solid var(--ink);padding-top:14px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 22px}
+.tile{border:1px solid var(--rule);border-radius:6px;padding:14px 16px;background:var(--bg)}
+.tile .k{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tile .big{font-size:clamp(30px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.tile .sub{font-size:14px;color:var(--mute)}
+.rcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 32px}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.rr .nm{font-weight:600}
+.rr .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.rr .v{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;align-self:start}
+.rr .t{grid-column:1/-1;position:relative;height:10px;background:var(--grid);border-radius:2px}
+.rr .t i{display:block;height:100%;border-radius:0 4px 4px 0}
+.rr .t b{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--ink);opacity:.6}
+.refkey{display:inline-block;width:0;height:14px;border-left:2px dashed var(--ink);opacity:.6;vertical-align:middle;margin-right:6px}
+details{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
 .sbar{display:none}
 @media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.chartbox{order:-1}.split{grid-template-columns:minmax(0,1fr)}.sbar{display:block;position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;padding:8px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:600px){#feeT th:last-child,#feeT td:last-child{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td.n{text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;white-space:normal}.stack td.name{display:block;font-size:15px;padding-bottom:4px}.stack td.name::before{content:none}.br{grid-template-columns:minmax(0,1fr) auto}.br .t{grid-column:1/-1;grid-row:2}.fig{min-height:320px}.fr{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}}
+@media(max-width:600px){#fig1{min-height:320px}#feeT th:last-child,#feeT td:last-child{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td.n{text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;white-space:normal}.stack td.name{display:block;font-size:15px;padding-bottom:4px}.stack td.name::before{content:none}.br{grid-template-columns:minmax(0,1fr) auto}.br .t{grid-column:1/-1;grid-row:2}.fig{min-height:320px}.fr{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.br .t i,.fr .t i{transition:width .35s ease}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -111,7 +128,7 @@ li{margin-bottom:6px}
 <header class="band" style="padding-bottom:0">
 <div class="wrap">
 <h1>Poceni ETF-ji v 20 letih prinesejo tretjino več kot vzajemni skladi</h1>
-<p class="lead">Primerjava šestih načinov mesečnega vlaganja v delnice v Sloveniji. Pri Trading212, Interactive Brokers, OTP INR in Ilirika INR so v izračunu isti trije poceni ETF-ji, zato se razlikujejo le stroški ponudnika in davki. Vsem je pripisan enak donos trga. Vpiši svoj mesečni znesek in poglej, kaj ti ostane.</p>
+<p class="lead">Primerjava šestih načinov mesečnega vlaganja v delnice v Sloveniji. Pri Trading212, Interactive Brokers, OTP INR in Ilirika INR so v izračunu isti trije poceni ETF-ji, zato se razlikujejo le stroški ponudnika in davki. Vsem je pripisan enak donos trga. Vpiši svoj mesečni znesek in začetni vložek ter poglej, kaj ti ostane. Spodaj so še dejanski donosi ETF-jev in skladov v zadnjih 15 letih.</p>
 <p class="small" style="margin-top:4px">Pripravljeno s pomočjo umetne inteligence (Claude), ceniki veljajo za november 2026. Ni finančni nasvet.</p>
 </div>
 </header>
@@ -134,6 +151,11 @@ li{margin-bottom:6px}
 </div>
 </div>
 <div class="field">
+<label for="L">Začetni vložek <span class="unit">enkratno, na začetku</span></label>
+<div class="row"><input type="number" id="L" min="0" max="500000" step="500" value="0" inputmode="numeric"><span class="unit">€</span></div>
+<input type="range" id="Lr" min="0" max="50000" step="500" value="0" aria-label="Začetni vložek, drsnik">
+</div>
+<div class="field">
 <label for="y">Koliko let vlagaš <output id="yv">20 let</output></label>
 <input type="range" id="y" min="5" max="35" step="1" value="20">
 </div>
@@ -141,7 +163,7 @@ li{margin-bottom:6px}
 <label for="g">Letni donos trga pred stroški <output id="gv">8,0&nbsp;%</output></label>
 <input type="range" id="g" min="3" max="11" step="0.5" value="8">
 </div>
-<div class="row"><button id="reset">Ponastavi na 100&nbsp;€, 20 let, 8&nbsp;%</button></div>
+<div class="row"><button id="reset">Ponastavi na 100&nbsp;€ na mesec, brez začetnega vložka, 20 let, 8&nbsp;%</button></div>
 </div>
 
 <div class="chartbox">
@@ -165,7 +187,7 @@ li{margin-bottom:6px}
 </section>
 
 <nav class="nav" aria-label="Poglavja">
-<a href="#na-kratko">Na kratko</a><a href="#pojmi">Osnovni pojmi</a><a href="#stroski">Koliko pojedo stroški</a><a href="#pogostost">Kako pogosto kupovati</a><a href="#moznosti">Šest možnosti</a><a href="#etf">Uporabljeni ETF-ji in INR</a><a href="#predpostavke">Predpostavke in viri</a>
+<a href="#na-kratko">Na kratko</a><a href="#pojmi">Osnovni pojmi</a><a href="#stroski">Koliko pojedo stroški</a><a href="#pogostost">Kako pogosto kupovati</a><a href="#moznosti">Šest možnosti</a><a href="#donosi">Donosi 15 let</a><a href="#etf">Uporabljeni ETF-ji in INR</a><a href="#predpostavke">Predpostavke in viri</a>
 </nav>
 
 <section class="band" id="na-kratko">
@@ -258,7 +280,37 @@ li{margin-bottom:6px}
 </div>
 </section>
 
-<section class="band alt" id="etf">
+<section class="band alt" id="donosi">
+<div class="wrap">
+<h2>V zadnjih 15 letih so največ prinesli ameriški tehnološki ETF-ji</h2>
+<p>Povprečni letni donos v evrih od 1. 1. 2011 do 31. 12. 2025, po odbitih letnih stroških skladov in z vštetimi dividendami. Vstopne provizije, stroški nakupa in davki niso všteti. Za vsak indeks je naveden en ETF. Upoštevani so samo ETF-ji in skladi s celotnimi 15 leti zgodovine, brez ETF-jev z vzvodom.</p>
+<div class="tiles" id="retTiles"></div>
+<p class="small" style="margin-bottom:10px"><span class="refkey"></span>črtkana črta pomeni 8&nbsp;% na leto, privzeti donos trga v kalkulatorju. Ta je pred stroški, donosi spodaj pa so že po stroških skladov.</p>
+<div class="rcols" id="retCols"></div>
+<h3 style="margin-top:30px">Isti trg: Sava Infond proti ETF-ju</h3>
+<p>Pri vseh šestih trgih je ETF prinesel več. Razlika je največja pri ZDA, kjer je sklad zaostal skoraj 5 odstotnih točk na leto.</p>
+<div class="scroll">
+<table class="stack" id="pairT"><thead><tr><th>Trg</th><th>Sava Infond</th><th>ETF z istim trgom</th><th class="n">Razlika na leto</th><th class="n">1.000&nbsp;€ po 15 letih</th></tr></thead><tbody id="pairB"></tbody></table>
+</div>
+<details>
+<summary>Podrobna tabela z ISIN oznakami</summary>
+<div class="scroll">
+<table class="stack" id="detT"><thead><tr><th>Skupina</th><th>#</th><th>Ime</th><th>ISIN</th><th>Trg</th><th class="n">Na leto</th><th class="n">1.000&nbsp;€ po 15 letih</th></tr></thead><tbody id="detB"></tbody></table>
+</div>
+</details>
+<h3 style="margin-top:26px">Kako brati te številke</h3>
+<ul>
+<li>Na vrhu so ozki sektorji, predvsem ameriška tehnologija. Ti so tudi najbolj nihali: v letu 2022 so izgubili od 24 do 28&nbsp;%.</li>
+<li>Zadnjih 15 let je bilo izjemnih za velika ameriška podjetja. Da se bo to ponovilo, ni nobenega zagotovila, zato je za načrtovanje bolj smiseln širok, razpršen ETF.</li>
+<li>Donosi Sava Infond so po letnih stroških okoli 2,5&nbsp;%. Vstopna provizija od 1,5 do 3&nbsp;% jih še zmanjša.</li>
+<li>Vsi ETF-ji iz prvega stolpca so na voljo pri Interactive Brokers. Na Trading212 je izbor manjši, zato posamezen ETF preveri v aplikaciji.</li>
+<li>Stolpec INR vsebuje ETF-je z OTP-jevega seznama za INR. Seznam pri Iliriki se lahko nekoliko razlikuje. Pri INR so izbrani akumulacijski razredi, kjer obstajajo.</li>
+<li>Vira: fynup.at (podatki FWW, letni donosi v evrih) in Sava Infond (spremembe vrednosti enote po koledarskih letih).</li>
+</ul>
+</div>
+</section>
+
+<section class="band" id="etf">
 <div class="wrap">
 <h2>Trije ETF-ji, ki so v izračunu pri vseh ponudnikih</h2>
 <div class="split">
@@ -315,7 +367,7 @@ li{margin-bottom:6px}
 </section>
 
 
-<section class="band" id="predpostavke">
+<section class="band alt" id="predpostavke">
 <div class="wrap">
 <h2>Predpostavke in viri</h2>
 <div class="split">
@@ -323,6 +375,7 @@ li{margin-bottom:6px}
 <ul>
 <li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto). V resnici bodo donosi drugačni in bodo nihali.</li>
 <li>Vplačilo je na začetku vsakega meseca, ob koncu obdobja vse prodaš. Inflacija ni upoštevana.</li>
+<li>Začetni vložek je vplačan in kupljen takoj. Pri Sava Infond je zanj upoštevana vstopna provizija 3&nbsp;% (pri večjih zneskih je lahko nižja). V INR gre v prvem letu največ 20.000&nbsp;€ skupaj z mesečnimi vplačili, presežek je na Trading212.</li>
 <li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, Stoxx Europe 600 20&nbsp;%, MSCI Japan 10&nbsp;%, tehtani TER 0,05&nbsp;%. Ilirika Modro: upravljanje + TER 0,05&nbsp;%.</li>
 <li>Navaden račun (Trading212, IBKR, Sava Infond): davek 25/20/15/0&nbsp;% glede na starost vsakega vplačila. INR: 0&nbsp;% pri obdobju vsaj 15 let, sicer 15&nbsp;% od donosa.</li>
 <li>INR sprejme v prvem letu do 20.000&nbsp;€, nato 5.000&nbsp;€ na leto. Presežek je v izračunu vložen na Trading212 v iste ETF-je. Zakon šteje koledarsko leto odprtja, izračun pa prvih 12 mesecev.</li>
@@ -345,6 +398,8 @@ li{margin-bottom:6px}
 <li><a href="https://www.interactivebrokers.ie/en/pricing/commissions-stocks-europe.php">Interactive Brokers – provizije za evropske delnice in ETF-je</a></li>
 <li><a href="https://helpcentre.trading212.com/hc/en-us/articles/11471996799517-What-are-the-fees-in-the-Invest-and-ISAs">Trading212 – stroški računa Invest</a></li>
 <li><a href="https://www.infond.si/fund-prices-and-performance">Sava Infond – tečaji in donosi skladov</a></li>
+<li><a href="https://www.infond.si/infond-tehnologija">Sava Infond – letni donosi skladov (primer: Infond Tehnologija)</a></li>
+<li><a href="https://www.fynup.at/f/ie00b3vssl01">fynup – letni in 15-letni donosi ETF-jev (primer: Invesco Technology)</a></li>
 <li><a href="https://www.nl.vanguard/professional/product/etf/equity/9679/ftse-all-world-ucits-etf">Vanguard – FTSE All-World, razporeditev po državah</a></li>
 <li><a href="https://www.justetf.com/en/etf-profile.html?isin=IE000XZSV718">justETF – SPYL</a>, <a href="https://www.justetf.com/en/etf-profile.html?isin=LU0908500753">Stoxx Europe 600</a>, <a href="https://www.justetf.com/en/etf-profile.html?isin=LU1781541252">MSCI Japan</a></li>
 </ul>
@@ -361,20 +416,20 @@ const ETF_TER=0.0005;
 const mrate=(g,ter)=>(1+g-ter)**(1/12)-1;
 const capRate=h=>h>=15?0:h>10?0.15:h>5?0.2:0.25;
 const inrTax=(n,gain)=>n/12>=15?0:0.15*Math.max(gain,0);
-function normal(con,g,ter,entry){entry=entry||0;const n=con.length,r=mrate(g,ter);let v=0,tax=0;const yr=[];for(let m=0;m<n;m++){v=(v+con[m]/(1+entry))*(1+r);if((m+1)%12===0)yr.push(v);}for(let m=0;m<n;m++){if(!con[m])continue;const lv=con[m]/(1+entry)*(1+r)**(n-m);tax+=Math.max(lv-con[m],0)*capRate((n-m)/12);}return{value:v,exit:tax,net:v-tax,yr};}
-function inrSplit(c,n){const inr=[],over=[];for(let m=0;m<n;m++){const cap=m<12?20000/12:5000/12;const d=Math.min(c,cap);inr.push(d);over.push(c-d);}return{inr,over};}
-function inrSim(dep,g,f,o){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0,paid=0;const yr=[];for(let m=0;m<n;m++){cash+=dep[m];paid+=dep[m];if((m+1)%f===0&&cash>0){v+=cash-o.buy(cash);cash=0;}v*=1+r;if(v>0)v-=o.cust(v)/12;if((m+1)%12===0)yr.push(v+cash);}const sell=v>0?o.buy(v):0;const after=v-sell;const tax=inrTax(n,after+cash-paid);const net=after+cash-tax-(v>0?o.pay(after-tax):0);return{value:v+cash,exit:v+cash-net,net,yr};}
+function normal(con,g,ter,entry,L,le){entry=entry||0;L=L||0;le=le||0;const n=con.length,r=mrate(g,ter);let v=L/(1+le),tax=0;const yr=[];for(let m=0;m<n;m++){v=(v+con[m]/(1+entry))*(1+r);if((m+1)%12===0)yr.push(v);}if(L>0){const lv=L/(1+le)*(1+r)**n;tax+=Math.max(lv-L,0)*capRate(n/12);}for(let m=0;m<n;m++){if(!con[m])continue;const lv=con[m]/(1+entry)*(1+r)**(n-m);tax+=Math.max(lv-con[m],0)*capRate((n-m)/12);}return{value:v,exit:tax,net:v-tax,yr};}
+function inrSplit(c,n,L){L=L||0;const lIn=Math.min(L,20000),rem=20000-lIn,inr=[],over=[];for(let m=0;m<n;m++){const cap=m<12?rem/12:5000/12;const d=Math.min(c,cap);inr.push(d);over.push(c-d);}inr[0]+=lIn;return{inr,over,overL:L-lIn};}
+function inrSim(dep,g,f,o,f0){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0,paid=0;const yr=[];for(let m=0;m<n;m++){cash+=dep[m];paid+=dep[m];if(((m+1)%f===0||(m===0&&f0))&&cash>0){v+=cash-o.buy(cash);cash=0;}v*=1+r;if(v>0)v-=o.cust(v)/12;if((m+1)%12===0)yr.push(v+cash);}const sell=v>0?o.buy(v):0;const after=v-sell;const tax=inrTax(n,after+cash-paid);const net=after+cash-tax-(v>0?o.pay(after-tax):0);return{value:v+cash,exit:v+cash-net,net,yr};}
 const OTP={buy:x=>x*0.003+Math.max(x*0.0002,10),cust:v=>Math.max(v*0.000996,6),pay:x=>Math.min(Math.max(x*0.019,4),120)};
 const ILI={buy:x=>Math.max(x*0.003,1)+Math.max(6+x*0.0005,9),cust:v=>4.8+Math.max(8.4,v*0.000096),pay:()=>1.2};
 const ibFee=x=>Math.max(x*0.0005,3);
-function ibkr(dep,g,f){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0;const lots=[],yr=[];for(let m=0;m<n;m++){cash+=dep[m];if((m+1)%f===0&&cash>0){const a=cash-ibFee(cash);lots.push({m,cost:cash,amt:a});v+=a;cash=0;}v*=1+r;if((m+1)%12===0)yr.push(v+cash);}let tot=0;for(const l of lots){l.val=l.amt*(1+r)**(n-l.m);tot+=l.val;}const sf=tot>0?ibFee(tot):0;let tax=0;for(const l of lots)tax+=Math.max(l.val-sf*l.val/tot-l.cost,0)*capRate((n-l.m)/12);return{value:tot+cash,exit:sf+tax,net:tot+cash-sf-tax,yr};}
+function ibkr(dep,g,f,f0){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0;const lots=[],yr=[];for(let m=0;m<n;m++){cash+=dep[m];if(((m+1)%f===0||(m===0&&f0))&&cash>0){const a=cash-ibFee(cash);lots.push({m,cost:cash,amt:a});v+=a;cash=0;}v*=1+r;if((m+1)%12===0)yr.push(v+cash);}let tot=0;for(const l of lots){l.val=l.amt*(1+r)**(n-l.m);tot+=l.val;}const sf=tot>0?ibFee(tot):0;let tax=0;for(const l of lots)tax+=Math.max(l.val-sf*l.val/tot-l.cost,0)*capRate((n-l.m)/12);return{value:tot+cash,exit:sf+tax,net:tot+cash-sf-tax,yr};}
 function modro(dep,g){const n=dep.length,r=mrate(g,0.0125*1.22+ETF_TER);let v=0,paid=0;const yr=[];for(let m=0;m<n;m++){v=(v+dep[m]*(1-0.0012))*(1+r);paid+=dep[m];if((m+1)%12===0)yr.push(v);}const tax=inrTax(n,v-paid);return{value:v,exit:tax,net:v-tax,yr};}
 const add=(a,b)=>({value:a.value+b.value,exit:a.exit+b.exit,net:a.net+b.net,yr:a.yr.map((x,i)=>x+b.yr[i])});
-function withCap(c,n,g,fn){const sp=inrSplit(c,n);return add(fn(sp.inr),normal(sp.over,g,ETF_TER));}
+function withCap(c,n,g,fn,L){L=L||0;const sp=inrSplit(c,n,L);return add(fn(sp.inr,L>0),normal(sp.over,g,ETF_TER,0,sp.overL,0));}
 function best(all){let b=null;for(const r of all)if(!b||r.net>b.net)b=r;return{best:b,all};}
-function freqInr(c,n,g,o){return best(FREQS.map(f=>{const r=withCap(c,n,g,dep=>inrSim(dep,g,f,o));r.f=f;return r;}));}
-function freqIb(c,n,g){const flat=Array(n).fill(c);return best(FREQS.map(f=>{const r=ibkr(flat,g,f);r.f=f;return r;}));}
-function runAll(c,Y,g){const n=Y*12,flat=Array(n).fill(c);return{base:normal(flat,g,0),t212:normal(flat,g,ETF_TER),infond:normal(flat,g,0.025,0.015),modro:c>=50?withCap(c,n,g,dep=>modro(dep,g)):null,otp:freqInr(c,n,g,OTP),ili:freqInr(c,n,g,ILI),ibkr:freqIb(c,n,g),paid:c*n};}
+function freqInr(c,n,g,o,L){return best(FREQS.map(f=>{const r=withCap(c,n,g,(dep,f0)=>inrSim(dep,g,f,o,f0),L);r.f=f;return r;}));}
+function freqIb(c,n,g,L){L=L||0;const dep=Array(n).fill(c);dep[0]+=L;return best(FREQS.map(f=>{const r=ibkr(dep,g,f,L>0);r.f=f;return r;}));}
+function runAll(c,Y,g,L){const n=Y*12,flat=Array(n).fill(c);return{base:normal(flat,g,0,0,L,0),t212:normal(flat,g,ETF_TER,0,L,0),infond:normal(flat,g,0.025,0.015,L,0.03),modro:c>=50?withCap(c,n,g,dep=>modro(dep,g),L):null,otp:freqInr(c,n,g,OTP,L),ili:freqInr(c,n,g,ILI,L),ibkr:freqIb(c,n,g,L),paid:c*n+L};}
 
 const S=[
 {k:'t212',name:'Trading212 (navaden račun)',short:'Trading212',col:'var(--s1)',buy:'vsak mesec'},
@@ -388,31 +443,36 @@ const $=id=>document.getElementById(id);
 const grp=t=>t.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const nf={format:v=>{const r=Math.round(v);return (r<0?'−':'')+grp(String(Math.abs(r)));}};
 const nf1=new Intl.NumberFormat('sl-SI',{maximumFractionDigits:1});
+const nf2=new Intl.NumberFormat('sl-SI',{minimumFractionDigits:2,maximumFractionDigits:2});
 const eur=v=>nf.format(v)+' €';
-const eur2=v=>new Intl.NumberFormat('sl-SI',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+' €';
+const eur2=v=>nf2.format(v)+' €';
+const pct=v=>nf2.format(v)+' %';
 const fl=f=>f===1?'vsak mesec':f===12?'enkrat na leto':f===2?'na 2 meseca':f<5?'na '+f+' mesece':'na '+f+' mesecev';
 const flS=f=>f===1?'vsak mesec':f===12?'1× na leto':'na '+f+' mes.';
 const yl=y=>y===1?'1 leto':y===2?'2 leti':y<5?y+' leta':y+' let';
 const fk=v=>v===0?'0':v>=1e6?nf1.format(v/1e6)+' mio':nf1.format(v/1000)+' tis.';
 const niceStep=v=>{const p=10**Math.floor(Math.log10(v));const q=v/p;return(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*p;};
 const CAP=5000/12;
-const DEF={c:100,Y:20,g:8};
+const DEF={c:100,L:0,Y:20,g:8};
 let st={...DEF};
-try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.Y>=5&&sv.g>=3)st={c:sv.c,Y:sv.Y,g:sv.g};}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.Y>=5&&sv.g>=3)st={c:sv.c,L:sv.L>=0?sv.L:0,Y:sv.Y,g:sv.g};}catch(e){}
 const save=()=>{try{localStorage.setItem('vlaganje-povzetek',JSON.stringify(st));}catch(e){}};
 let R=null,rows=[];
-function compute(){R=runAll(st.c,st.Y,st.g/100);rows=S.map(o=>{const r=MULTI.includes(o.k)?R[o.k].best:R[o.k];return r?Object.assign({},o,{r}):null;}).filter(Boolean);}
+function compute(){R=runAll(st.c,st.Y,st.g/100,st.L);rows=S.map(o=>{const r=MULTI.includes(o.k)?R[o.k].best:R[o.k];return r?Object.assign({},o,{r}):null;}).filter(Boolean);}
+const paidAt=i=>st.L+st.c*12*i;
 
 function renderText(){
 const by=[...rows].sort((a,b)=>b.r.net-a.r.net),bst=by[0],worst=by[by.length-1];
 $('slabK').textContent='Največ ostane pri: '+bst.name;
 $('slabV').textContent=eur(bst.r.net);
 $('slabS').textContent='to je '+eur(bst.r.net-worst.r.net)+' več kot pri možnosti '+worst.short;
-$('sbar').textContent=nf.format(st.c)+' € na mesec, '+yl(st.Y)+': največ '+bst.short+' '+eur(bst.r.net);
+$('sbar').textContent=nf.format(st.c)+' € na mesec'+(st.L>0?' + '+nf.format(st.L)+' € na začetku':'')+', '+yl(st.Y)+': največ '+bst.short+' '+eur(bst.r.net);
 $('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}</td><td class="n">${eur(R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${o.buy||fl(o.r.f)}</td></tr>`).join('');
-$('baseLine').textContent='Brez kakršnih koli stroškov in davkov bi imel '+eur(R.base.value)+'. Vplačal bi '+eur(R.paid)+', ostalo je donos.';
+$('baseLine').textContent='Brez kakršnih koli stroškov in davkov bi imel '+eur(R.base.value)+'. Vplačal bi '+eur(R.paid)+(st.L>0?' (od tega '+eur(st.L)+' na začetku)':'')+', ostalo je donos.';
 const notes=[];
 if(st.c>CAP)notes.push('INR po prvem letu sprejme največ 5.000 € na leto (okoli 417 € na mesec). Pri OTP INR, Ilirika INR in Modrem varčevanju je presežek '+eur(st.c-CAP)+' na mesec v izračunu vložen na Trading212 v iste ETF-je, zato je ta del ob prodaji obdavčen.');
+if(st.L+Math.min(st.c,1e9)*12>20000&&st.L>0)notes.push('V prvem letu INR sprejme skupaj največ 20.000 €. Del začetnega vložka ali mesečnih vplačil prvega leta, ki presega to mejo, je v izračunu vložen na Trading212.');
+if(st.L>0)notes.push('Za začetni vložek je pri Sava Infond upoštevana vstopna provizija 3 %, pri IBKR, OTP in Iliriki pa provizija enega nakupa.');
 if(st.Y<15)notes.push('Pri obdobju, krajšem od 15 let, se v INR ob izplačilu plača 15 % davka od donosa. Na navadnem računu velja lestvica od 25 do 15 %.');
 if(st.c<50)notes.push('Ilirika Modro varčevanje zahteva najmanj 50 € na mesec, zato pri tem znesku ni v primerjavi.');
 if(st.c>1000)notes.push('Pri Sava Infond velja vstopna provizija 1,5 % za trajnik do 1.000 €. Pri višjem znesku je izračun narejen, kot da je vplačilo razdeljeno na več trajnikov.');
@@ -420,15 +480,16 @@ $('notes').innerHTML=notes.map(t=>'<p>'+t+'</p>').join('');
 const base=R.base.value;
 const cs=rows.map(o=>({o,lost:base-o.r.net})).sort((a,b)=>a.lost-b.lost);
 const mx=Math.max(...cs.map(x=>x.lost),1);
-$('costH').textContent='Stroški in davki pri '+nf.format(st.c)+' € na mesec in '+yl(st.Y)+' pojedo od '+eur(cs[0].lost)+' do '+eur(cs[cs.length-1].lost);
+$('costH').textContent='Stroški in davki pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' v '+yl(st.Y).replace(/ let$/,' letih').replace(/ leti$/,' letih').replace(/ leta$/,' letih').replace(/^1 leto$/,'1 letu')+' pojedo od '+eur(cs[0].lost)+' do '+eur(cs[cs.length-1].lost);
 $('costP').textContent='Brez stroškov in davkov bi imel '+eur(base)+'. Pri vsaki možnosti je prikazano, koliko od tega izgubiš.';
 $('costs').innerHTML=cs.map(x=>`<div class="br"><span><i class="sw" style="background:${x.o.col};height:10px;width:10px;border-radius:50%;margin-right:8px"></i>${x.o.short}</span><span class="t"><i style="width:${(x.lost/mx*100).toFixed(1)}%;background:${x.o.col}"></i></span><span class="v">${eur(x.lost)} (${nf1.format(x.lost/base*100)} %)</span></div>`).join('');
 const amtM=Math.min(st.c,CAP);
 const cell=(fee,a)=>`<td class="n">${eur2(fee)}<br><span class="small">${nf1.format(fee/a*100)} %</span></td>`;
 $('feeB').innerHTML=[1,3,6,12].map(f=>{const a=amtM*f;return `<tr><td style="white-space:nowrap">${flS(f)}</td><td class="n">${eur(a)}</td>${cell(OTP.buy(a),a)}${cell(ILI.buy(a),a)}${cell(ibFee(a),a)}<td class="n">${f===1?'0 mes.':nf1.format((f-1)/2)+' mes.'}</td></tr>`;}).join('');
-$('feeNote').textContent='Čakanje pomeni, koliko časa denar v povprečju leži na računu pred nakupom: pri nakupu na 3 mesece 1 mesec, na 6 mesecev 2,5 meseca, enkrat na leto 5,5 meseca.'+(st.c>CAP?' Za primerjavo je vzetih 417 € na mesec, kolikor največ sprejme INR.':'')+' Pri '+nf.format(st.c)+' € na mesec je najboljši razmik pri OTP '+fl(R.otp.best.f)+', pri Iliriki '+fl(R.ili.best.f)+' in pri IBKR '+fl(R.ibkr.best.f)+'.';
+const n=st.Y*12,g=st.g/100,fo=freqInr(st.c,n,g,OTP).best.f,fi=freqInr(st.c,n,g,ILI).best.f,fb=freqIb(st.c,n,g).best.f;
+$('feeNote').textContent='Čakanje pomeni, koliko časa denar v povprečju leži na računu pred nakupom: pri nakupu na 3 mesece 1 mesec, na 6 mesecev 2,5 meseca, enkrat na leto 5,5 meseca.'+(st.c>CAP?' Za primerjavo je vzetih 417 € na mesec, kolikor največ sprejme INR.':'')+' Pri '+nf.format(st.c)+' € na mesec je najboljši razmik pri OTP '+fl(fo)+', pri Iliriki '+fl(fi)+' in pri IBKR '+fl(fb)+'.';
 const fr=(el,all)=>{const b=Math.max(...all.map(r=>r.net)),w=Math.min(...all.map(r=>r.net));$(el).innerHTML=all.map(r=>{const d=b-r.net,on=d<0.5;return `<div class="fr${on?' on':''}"><span>${fl(r.f)}</span><span class="t"><i style="width:${(w<b?d/(b-w)*100:0).toFixed(1)}%"></i></span><span class="v">${on?'najboljše':'−'+eur(d)}</span></div>`;}).join('');};
-fr('fqO',R.otp.all);fr('fqI',R.ili.all);fr('fqB',R.ibkr.all);
+fr('fqO',freqInr(st.c,n,g,OTP).all);fr('fqI',freqInr(st.c,n,g,ILI).all);fr('fqB',freqIb(st.c,n,g).all);
 $('fqOH').textContent='OTP INR pri '+nf.format(st.c)+' € na mesec';
 $('fqIH').textContent='Ilirika INR pri '+nf.format(st.c)+' € na mesec';
 $('fqBH').textContent='IBKR pri '+nf.format(st.c)+' € na mesec';
@@ -439,9 +500,9 @@ const s1=$('ch1'),tip=$('tip1');let hov=null,G={};
 function draw1(){
 const W=s1.clientWidth,H=s1.clientHeight;if(!W||!H||!R)return;
 const nar=W<560,ml=nar?46:62,mr=nar?10:112,mt=12,mb=34,Y=st.Y,pw=W-ml-mr,ph=H-mt-mb;
-const ser=rows.map(o=>({o,p:[0,...o.r.yr]}));
-const paid=Array.from({length:Y+1},(_,i)=>st.c*12*i);
-const mxv=Math.max(...ser.map(q=>Math.max(...q.p)));
+const ser=rows.map(o=>({o,p:[st.L,...o.r.yr]}));
+const paid=Array.from({length:Y+1},(_,i)=>paidAt(i));
+const mxv=Math.max(...ser.map(q=>Math.max(...q.p)),...paid);
 const step=niceStep(mxv/(nar?4:5)),top=Math.ceil(mxv/step)*step;
 const x=i=>ml+pw*i/Y,y=v=>mt+ph*(1-v/top);
 G={ml,pw,Y,x,y,W};
@@ -467,8 +528,8 @@ s1.innerHTML=h;
 function tipAt(ev){
 if(!R||!G.pw)return;const b=s1.getBoundingClientRect(),px=ev.clientX-b.left;
 let i=Math.round((px-G.ml)/G.pw*G.Y);i=Math.max(0,Math.min(G.Y,i));hov=i;draw1();
-const vals=rows.map(o=>({o,v:i?o.r.yr[i-1]:0})).sort((a,b)=>b.v-a.v);
-tip.innerHTML='<b>Po '+yl(i)+'</b>'+vals.map(z=>`<div><span><i class="sw" style="background:${z.o.col}"></i>${z.o.short}</span><span>${eur(z.v)}</span></div>`).join('')+`<div><span><i class="sw dash"></i>vplačano</span><span>${eur(st.c*12*i)}</span></div>`;
+const vals=rows.map(o=>({o,v:i?o.r.yr[i-1]:st.L})).sort((a,b)=>b.v-a.v);
+tip.innerHTML='<b>'+(i?'Po '+yl(i):'Na začetku')+'</b>'+vals.map(z=>`<div><span><i class="sw" style="background:${z.o.col}"></i>${z.o.short}</span><span>${eur(z.v)}</span></div>`).join('')+`<div><span><i class="sw dash"></i>vplačano</span><span>${eur(paidAt(i))}</span></div>`;
 tip.style.display='block';const tw=tip.offsetWidth;let lx=G.x(i)+14;if(lx+tw>G.W)lx=G.x(i)-tw-14;tip.style.left=Math.max(0,lx)+'px';tip.style.top='8px';
 }
 s1.addEventListener('pointermove',tipAt);
@@ -499,19 +560,69 @@ if(!nar){const last=d[d.length-1];const lb=L2.map(l=>({t:l.t,y0:yf(last[l.k])+l.
 s2.innerHTML=h;
 }
 
-const cIn=$('c'),cR=$('cr'),yR=$('y'),gR=$('g');
-function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
+// 15-year returns 2011-2025 (EUR, after fund costs)
+const RET=[
+{id:'ib',t:'ETF-ji pri IBKR in Trading212',col:'var(--s6)',d:[
+['Invesco Technology S&P US Select Sector','ZDA, tehnologija','IE00B3VSSL01',21.02],
+['Invesco EQQQ Nasdaq-100','ZDA, Nasdaq 100','IE0032077012',19.32],
+['Amundi MSCI World Information Technology','Svet, tehnologija','LU0533033667',18.91],
+['Invesco Consumer Discretionary S&P US Select Sector','ZDA, občasna potrošnja','IE00B449XP68',15.44],
+['Invesco S&P 500','ZDA, S&P 500','IE00B3YCGJ38',14.68],
+['Invesco MSCI USA','ZDA, široko','IE00B60SX170',14.51],
+['iShares Dow Jones Global Titans 50','50 svetovnih velikanov','DE0006289382',13.77],
+['iShares MSCI North America','ZDA in Kanada','IE00B14X4M10',13.74],
+['Invesco Health Care S&P US Select Sector','ZDA, zdravstvo','IE00B3WMTH43',13.57],
+['Invesco Industrials S&P US Select Sector','ZDA, industrija','IE00B3YC1100',12.78]]},
+{id:'inr',t:'ETF-ji v INR (OTP seznam)',col:'var(--s4)',d:[
+['iShares Nasdaq 100 (Acc)','ZDA, Nasdaq 100','IE00B53SZB19',19.27],
+['iShares Core S&P 500 (Acc)','ZDA, S&P 500','IE00B5BMR087',14.63],
+['iShares Dow Jones Industrial Average (Acc)','ZDA, 30 velikih podjetij','IE00B53L4350',12.71],
+['iShares S&P 500 EUR Hedged (Acc)','ZDA, zavarovano pred tečajem','IE00B3ZW0K18',11.56],
+['iShares MSCI Japan EUR Hedged (Acc)','Japonska, zavarovano pred tečajem','IE00B42Z5J44',10.37],
+['iShares TecDAX (Acc)','Nemčija, tehnologija','DE0005933972',9.62],
+['Xtrackers Switzerland (SMI)','Švica','LU0274221281',9.08],
+['iShares EURO STOXX (DE)','Evroobmočje, široko','DE000A0D8Q07',8.54],
+['iShares Core DAX (Acc)','Nemčija','DE0005933931',8.39],
+['iShares Core EURO STOXX 50 (Acc)','Evroobmočje, 50 velikih','IE00B53L3W79',8.36]]},
+{id:'inf',t:'Skladi Sava Infond',col:'var(--s2)',d:[
+['Infond Tehnologija','Svet, tehnologija','SI0021400914',17.27],
+['Infond ZDA','ZDA','SI0021400534',9.95],
+['Infond Zdravstvo','Svet, zdravstvo','SI0021400526',8.63],
+['Infond Razviti trgi','Razviti svet','SI0021400179',8.53],
+['Infond Družbeno odgovorni','Razviti svet, trajnostno','SI0021400880',8.43],
+['Infond Select','Razviti svet, izbor','SI0021400344',7.97],
+['Infond Globalni delniški','Svet','SI0021401136',6.72],
+['Infond Megatrendi','Tematski','SI0021401219',4.45],
+['Infond Globalni uravnoteženi','Mešani: delnice in obveznice','SI0021400161',4.34],
+['Infond Evropa','Evropa','SI0021400492',4.31]]}];
+const PAIRS=[['ZDA','Infond ZDA',9.95,'iShares Core S&P 500',14.63],['Tehnologija','Infond Tehnologija',17.27,'Amundi MSCI World IT',18.91],['Razviti svet','Infond Razviti trgi',8.53,'iShares Core MSCI World',11.60],['Zdravstvo','Infond Zdravstvo',8.63,'Amundi MSCI World Health Care',11.73],['Evropa','Infond Evropa',4.31,'iShares STOXX Europe 600',8.25],['Trgi v razvoju','Infond Trgi v razvoju',2.59,'iShares MSCI EM',4.18]];
+const grow=r=>1000*(1+r/100)**15;
+function renderRet(){
+const MAXR=22,pos=v=>(v/MAXR*100).toFixed(2)+'%';
+$('retTiles').innerHTML=RET.map(gr=>{const a=gr.d.reduce((s,x)=>s+x[3],0)/gr.d.length;return `<div class="tile"><div class="k"><i class="sw" style="background:${gr.col};height:10px;width:10px;border-radius:50%"></i>${gr.t}</div><div class="big">${pct(a)}</div><div class="sub">povprečje najboljših 10 na leto. Iz 1.000 € je v 15 letih nastalo ${eur(grow(a))}.</div></div>`;}).join('');
+$('retCols').innerHTML=RET.map(gr=>`<div><h3>${gr.t}</h3>`+gr.d.map((x,i)=>`<div class="rr"><span class="nm">${i+1}. ${x[0]}<small>${x[1]}</small></span><span class="v">${pct(x[3])}</span><span class="t"><i style="width:${pos(x[3])};background:${gr.col}"></i><b style="left:${pos(8)}"></b></span></div>`).join('')+'</div>').join('');
+$('pairB').innerHTML=PAIRS.map(p=>`<tr><td class="name">${p[0]}</td><td>${p[1]}: <b>${pct(p[2])}</b></td><td>${p[3]}: <b>${pct(p[4])}</b></td><td class="n">−${nf2.format(p[4]-p[2])} točke</td><td class="n">${eur(grow(p[2]))} proti ${eur(grow(p[4]))}</td></tr>`).join('');
+$('detB').innerHTML=RET.map(gr=>gr.d.map((x,i)=>`<tr><td>${gr.t}</td><td>${i+1}</td><td>${x[0]}</td><td>${x[2]}</td><td>${x[1]}</td><td class="n">${pct(x[3])}</td><td class="n">${eur(grow(x[3]))}</td></tr>`).join('')).join('');
+}
+
+const cIn=$('c'),cR=$('cr'),lIn=$('L'),lR=$('Lr'),yR=$('y'),gR=$('g');
+function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);lIn.value=st.L;lR.value=Math.min(50000,st.L);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
 function upd(){syncInputs();compute();renderText();draw1();draw2();save();}
 function setC(v){v=Math.round((+v||25)/5)*5;st.c=Math.min(5000,Math.max(25,v));upd();}
+function setL(v){v=Math.round((+v||0)/50)*50;st.L=Math.min(500000,Math.max(0,v));upd();}
 cIn.addEventListener('change',()=>setC(cIn.value));
 cIn.addEventListener('keydown',e=>{if(e.key==='Enter')setC(cIn.value);});
 cR.addEventListener('input',()=>setC(cR.value));
+lIn.addEventListener('change',()=>setL(lIn.value));
+lIn.addEventListener('keydown',e=>{if(e.key==='Enter')setL(lIn.value);});
+lR.addEventListener('input',()=>setL(lR.value));
 yR.addEventListener('input',()=>{st.Y=+yR.value;upd();});
 gR.addEventListener('input',()=>{st.g=+gR.value;upd();});
 document.querySelectorAll('.pre').forEach(b=>b.addEventListener('click',()=>setC(b.dataset.v)));
 $('reset').addEventListener('click',()=>{st={...DEF};upd();});
 const ro1=new ResizeObserver(()=>draw1());ro1.observe(s1);
 const ro2=new ResizeObserver(()=>draw2());ro2.observe(s2);
+renderRet();
 upd();
 }
 </script>
