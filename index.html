@@ -426,7 +426,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <li>Vsi zneski so nominalni. Stolpec »V današnjih evrih« deli neto znesek z (1 + inflacija)<sup>leta</sup>. Privzeta inflacija 2&nbsp;% je srednjeročni cilj ECB, ne napoved.</li>
 <li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, LYP6 20&nbsp;%, LCUJ 10&nbsp;%, tehtani TER 0,05&nbsp;%, akumulacijski razredi, zato ni dividend. Ilirika Modro: upravljanje + predpostavljeni TER 0,05&nbsp;%.</li>
 <li>Navaden račun (Trading212, IBKR, Sava Infond): vsako vplačilo je svoj lot. Od pozitivne razlike se odštejejo normirani stroški (1&nbsp;% nakupne in 1&nbsp;% prodajne vrednosti, največ do razlike). Morebitne izgube zmanjšajo dobičke istega leta. Stopnja je 25&nbsp;%, po dopolnjenih 5 letih 20&nbsp;%, po dopolnjenih 10 letih 15&nbsp;%, po 15 letih 0&nbsp;%. Vplačilo, ki je ob prodaji staro natanko 5 let, se šteje kot 5 let imetništva.</li>
-<li>INR: v koledarskem letu odprtja do 20.000&nbsp;€, nato 5.000&nbsp;€ na koledarsko leto, skupaj 150.000&nbsp;€. Izračun letno mejo enakomerno razporedi po preostalih mesecih koledarskega leta: v letu odprtja (20.000&nbsp;€ − začetni vložek) / število mesecev do konca leta, nato 416,67&nbsp;€ na mesec. Kdor v INR vplačuje cel mesečni znesek, dokler meja ni dosežena, ima v INR enako vsoto, le prej v letu. Rezultat za INR je tako lahko do okoli 0,3&nbsp;% višji. Vplačila nad mejami so v izračunu na Trading212 v iste ETF-je. Ko INR ne prejema več vplačil, se zbrani denar kupi takoj. Ob izplačilu se plača 15&nbsp;% od donosa (vrednost računa minus vplačila, ZDoh-2, 104.c člen), pri obdobju vsaj 15 let pa 0&nbsp;%. Izračun predvideva eno samo končno izplačilo celotnega računa.</li>
+<li>INR: v koledarskem letu odprtja do 20.000&nbsp;€, nato 5.000&nbsp;€ na koledarsko leto, skupaj 150.000&nbsp;€. Izračun letno mejo enakomerno razporedi po preostalih mesecih koledarskega leta: v letu odprtja (20.000&nbsp;€ − začetni vložek) / število mesecev do konca leta, nato 416,67&nbsp;€ na mesec. Kdor v INR vplačuje cel mesečni znesek, dokler meja ni dosežena, ima v INR enako vsoto, le prej v letu. Rezultat za INR je tako lahko do okoli 0,3&nbsp;% višji. Vplačila nad mejami v vrsticah INR niso upoštevana, zato je pri višjih zneskih tam vplačano manj kot pri drugih možnostih. Ko INR ne prejema več vplačil, se zbrani denar kupi takoj. Ob izplačilu se plača 15&nbsp;% od donosa (vrednost računa minus vplačila, ZDoh-2, 104.c člen), pri obdobju vsaj 15 let pa 0&nbsp;%. Izračun predvideva eno samo končno izplačilo celotnega računa.</li>
 <li>Pri OTP, Iliriki in IBKR je izbran najboljši razmik nakupov (1, 2, 3, 4, 6 ali 12 mesecev). Če je razlika med razmiki manjša od 0,01&nbsp;%, je izbran pogostejši nakup. Simulacija upošteva tudi donos, ki ga izgubiš, ker denar do nakupa čaka na računu brez obresti. Pri IBKR je izbran cenejši od obeh cenikov.</li>
 <li>Ni upoštevano: obresti na neinvestiran denar, stroški bančnega računa, razlika med nakupno in prodajno ceno (spread), cele enote ETF-jev, začasni popusti v letu 2026, morebitne spremembe zakonov in cenikov.</li>
 </ul>
@@ -480,7 +480,7 @@ const capRate=h=>h>=15?0:h>=10?0.15:h>=5?0.2:0.25;
 function capTax(lots){let pos=0,neg=0,w=0;for(const l of lots){if(l.h>=15)continue;const d=l.val-l.cost;if(d>0){const b=Math.max(d-0.01*(l.cost+l.val),0);pos+=b;w+=b*capRate(l.h);}else neg-=d;}if(pos<=0)return 0;return w*Math.max(pos-neg,0)/pos;}
 // ZDoh-2, 104.b člen: prvo izplačilo z INR po najmanj 15 letih od odprtja je oproščeno, sicer 15 % od donosa
 const inrTax=(n,gain)=>n/12>=15?0:0.15*Math.max(gain,0);
-// Navaden račun brez provizij za nakup (Trading212, presežek nad mejo INR) ali z vstopnimi stroški (entry: Sava Infond)
+// Navaden račun brez provizij za nakup (Trading212) ali z vstopnimi stroški (entry: Sava Infond)
 function fundSim(con,g,ter,L,entry){const n=con.length,r=mrate(g,ter);let v=0;const yr=[],lots=[];
 const buy=(x,m,isL)=>{if(!(x>0))return;const e=entry?entry(x,v,isL):0;const a=x/(1+e);lots.push({m,cost:x,amt:a});v+=a;};
 for(let m=0;m<n;m++){if(m===0)buy(L,0,true);buy(con[m],m,false);v*=1+r;if((m+1)%12===0)yr.push(v);}
@@ -493,7 +493,7 @@ const infTier=x=>INF_TIERS.find(t=>x<t[0])[1];
 function infondFee(x,assets,isL){let e=isL?infTier(x):0.015;if(assets+x>100000)e=Math.min(e,infTier(assets+x));return e;}
 // ZINR, 5. člen: v koledarskem letu odprtja do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj največ 150.000 €.
 // om = mesec odprtja (0 = januar, 11 = december). Simulacija se začne v mesecu odprtja.
-// Mesečna vplačila v INR so enakomerno razporejena po mesecih koledarskega leta (v letu odprtja (20.000 € − začetni vložek) / preostali meseci, nato 5.000 € / 12); presežek gre na Trading212.
+// Mesečna vplačila v INR so enakomerno razporejena po mesecih koledarskega leta (v letu odprtja (20.000 € − začetni vložek) / preostali meseci, nato 5.000 € / 12); presežek se v INR ne upošteva (glej withCap).
 const INR_FIRST=20000,INR_YEAR=5000,INR_LIFE=150000;
 function inrSplit(c,n,L,om){L=L||0;om=om||0;const inr=[],over=[];let yi=-1,usedY=0,usedT=0,overL=0;
 for(let m=0;m<n;m++){const y=Math.floor((om+m)/12);if(y!==yi){yi=y;usedY=0;}const room=Math.max(0,Math.min((y===0?INR_FIRST:INR_YEAR)-usedY,INR_LIFE-usedT));
@@ -518,7 +518,9 @@ function ibkr(dep,g,f,f0,fee){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v
 // vzdrževanje stanj po točki 2 (kot ILI.cust), nakazilo kot ILI.pay. TER ETF-jev v portfelju ni preverjen (predpostavka 0,05 %).
 function modro(dep,g){const n=dep.length,r=mrate(g,0.006*1.22+ETF_TER);let v=0,paid=0;const yr=[];for(let m=0;m<n;m++){v=(v+dep[m]*(1-0.0012))*(1+r);if(v>0)v-=ILI.cust(v)/12;paid+=dep[m];if((m+1)%12===0)yr.push(v);}const after=v*(1-0.0012);const tax=inrTax(n,after-paid);const net=after-tax-(v>0?ILI.pay(after-tax):0);return{value:v,exit:v-net,net,yr};}
 const add=(a,b)=>({value:a.value+b.value,exit:a.exit+b.exit,net:a.net+b.net,yr:a.yr.map((x,i)=>x+b.yr[i])});
-function withCap(c,n,g,fn,L,om){const sp=inrSplit(c,n,L,om);return add(fn(sp.inr,L>0),fundSim(sp.over,g,ETF_TER,sp.overL));}
+// INR se izračuna samo do zakonskih mej; vplačila nad mejami se ne vključijo nikamor (odločitev uporabnika 29. 11. 2026).
+// paid = dejansko vplačano v INR, base = isti tok vplačil brez stroškov in davkov (za primerjavo stroškov).
+function withCap(c,n,g,fn,L,om){const sp=inrSplit(c,n,L,om);const r=fn(sp.inr,L>0);r.paid=sp.inr.reduce((a,b)=>a+b,0);r.dropped=sp.over.reduce((a,b)=>a+b,0)+sp.overL;r.base=fundSim(sp.inr,g,0,0).value;return r;}
 // Najboljši razmik; razlike pod 0,01 % neto zneska štejejo kot izenačenje in izbere se pogostejši nakup.
 function best(all){let mx=-Infinity;for(const r of all)mx=Math.max(mx,r.net);const tol=Math.max(1,Math.abs(mx)*1e-4);let b=null;for(const r of all)if(r.net>=mx-tol&&(!b||r.f<b.f))b=r;return{best:b,all};}
 function freqInr(c,n,g,o,L,om){return best(FREQS.map(f=>{const r=withCap(c,n,g,(dep,f0)=>inrSim(dep,g,f,o,f0),L,om);r.f=f;return r;}));}
@@ -563,13 +565,13 @@ function renderText(){
 const by=[...rows].sort((a,b)=>b.r.net-a.r.net),bst=by[0],worst=by[by.length-1],rf=realF();
 $('slabK').textContent='Največ ostane pri: '+bst.name;
 $('slabV').textContent=eur(bst.r.net);$('slabV').classList.toggle('long',$('slabV').textContent.length>12);
-$('slabS').textContent='to je '+eur(bst.r.net-worst.r.net)+' več kot pri možnosti '+worst.short;
+$('slabS').textContent='to je '+eur(bst.r.net-worst.r.net)+' več kot pri možnosti '+worst.short+(worst.r.dropped>0.5?' (tam je upoštevan le znesek do meje INR)':'');
 $('slabR').textContent=st.inf>0?'V današnjih evrih (inflacija '+nf1.format(st.inf)+' % na leto): '+eur(bst.r.net/rf):'Inflacija ni upoštevana (0 %).';
 $('sbar').textContent=nf.format(st.c)+' € na mesec'+(st.L>0?' + '+nf.format(st.L)+' € na začetku':'')+', '+yl(st.Y)+': največ '+bst.short+' '+eur(bst.r.net);
-$('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}</td><td class="n">${eur(R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${eur(o.r.net/rf)}</td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${howBuy(o)}</td></tr>`).join('');
+$('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}${o.r.dropped>0.5?'<br><span class="small">samo do meje INR</span>':''}</td><td class="n">${eur(o.r.paid??R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${eur(o.r.net/rf)}</td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${howBuy(o)}</td></tr>`).join('');
 $('baseLine').textContent='Brez kakršnih koli stroškov in davkov bi imel '+eur(R.base.value)+'. Vplačal bi '+eur(R.paid)+(st.L>0?' (od tega '+eur(st.L)+' na začetku)':'')+', ostalo je donos. Vse zneske razen stolpca »V današnjih evrih« prikazujemo nominalno, brez upoštevanja inflacije.';
 const notes=[];
-if(R.overInr>0.5)notes.push('INR sprejme v koledarskem letu odprtja (odprtje: '+MES[st.om]+') skupaj največ 20.000 €, nato največ 5.000 € na koledarsko leto in skupaj največ 150.000 €. Pri OTP INR, Ilirika INR in Modrem varčevanju je '+eur(R.overInr)+' vplačil, ki presegajo te meje, v izračunu vloženih na Trading212 v iste ETF-je, zato je ta del ob prodaji obdavčen kot navaden račun.');
+if(R.overInr>0.5)notes.push('INR sprejme v koledarskem letu odprtja (odprtje: '+MES[st.om]+') skupaj največ 20.000 €, nato največ 5.000 € na koledarsko leto (416,67 € na mesec) in skupaj največ 150.000 €. Za OTP INR, Ilirika INR in Modro varčevanje je zato izračunano samo '+eur(R.paid-R.overInr)+' vplačil do teh mej, '+eur(R.overInr)+' pa v teh vrsticah ni upoštevanih. Zato imajo te vrstice manj vplačanega denarja in niso neposredno primerljive z drugimi.');
 if(st.L>0)notes.push('Za začetni vložek je pri Sava Infond upoštevana vstopna provizija po lestvici za enkratna vplačila ('+nf1.format(infTier(st.L)*100)+' % pri '+eur(st.L)+'), pri IBKR, OTP in Iliriki pa provizija enega nakupa.');
 if(st.Y<15)notes.push('Pri obdobju, krajšem od 15 let, se v INR ob izplačilu plača 15 % davka od donosa. Na navadnem računu velja lestvica od 25 do 15 %.');
 if(st.c<50)notes.push('Ilirika Modro varčevanje zahteva najmanj 50 € na mesec, zato pri tem znesku ni v primerjavi.');
@@ -578,11 +580,11 @@ if(st.g>10)notes.push('Izbrani donos '+nf1.format(st.g)+' % na leto je nad dolgo
 if(st.g/100<=INF_TER+0.01)notes.push('Pri tako nizkem donosu trga letni stroški Sava Infond (2,5 %) pojedo skoraj ves donos.');
 $('notes').innerHTML=notes.map(t=>'<p>'+t+'</p>').join('');
 const base=R.base.value;
-const cs=rows.map(o=>({o,lost:base-o.r.net})).sort((a,b)=>a.lost-b.lost);
+const cs=rows.map(o=>{const b=o.r.base??base;return{o,b,lost:b-o.r.net};}).sort((a,b)=>a.lost-b.lost);
 const mx=Math.max(...cs.map(x=>x.lost),1);
 $('costH').textContent='Stroški in davki pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' v '+yl(st.Y).replace(/ let$/,' letih').replace(/ leti$/,' letih').replace(/ leta$/,' letih').replace(/^1 leto$/,'1 letu')+' pojedo od '+eur(cs[0].lost)+' do '+eur(cs[cs.length-1].lost);
-$('costP').textContent='Brez stroškov in davkov bi imel '+eur(base)+'. Pri vsaki možnosti je prikazano, koliko od tega izgubiš.';
-$('costs').innerHTML=cs.map(x=>`<div class="br"><span><i class="sw" style="background:${x.o.col};height:10px;width:10px;border-radius:50%;margin-right:8px"></i>${x.o.short}</span><span class="t"><i style="width:${(x.lost/mx*100).toFixed(1)}%;background:${x.o.col}"></i></span><span class="v">${eur(x.lost)} (${nf1.format(x.lost/base*100)} %)</span></div>`).join('');
+$('costP').textContent='Brez stroškov in davkov bi imel '+eur(base)+'. Pri vsaki možnosti je prikazano, koliko od tega izgubiš.'+(R.overInr>0.5?' Pri INR je izguba izračunana od zneska, ki ga INR sprejme.':'');
+$('costs').innerHTML=cs.map(x=>`<div class="br"><span><i class="sw" style="background:${x.o.col};height:10px;width:10px;border-radius:50%;margin-right:8px"></i>${x.o.short}</span><span class="t"><i style="width:${(x.lost/mx*100).toFixed(1)}%;background:${x.o.col}"></i></span><span class="v">${eur(x.lost)} (${nf1.format(x.lost/x.b*100)} %)</span></div>`).join('');
 // Tabela provizij: INR znesek je omejen z letno mejo, IBKR ne. Izgubljen donos med čakanjem: Σ c·((1+r)^k − 1) za k = 0 … f−1.
 const g=st.g/100,rm=mrate(g,ETF_TER),amtM=Math.min(st.c,CAP);
 const cell=(fee,a)=>`<td class="n"><span>${eur2(fee)}<br><span class="small">${nf1.format(fee/a*100)} %</span></span></td>`;

@@ -143,7 +143,7 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 - Trading212 in presežek INR: brez `entry`.
 - Sava Infond (`infondFee`): mesečno 1,5 % (varčevalni načrt), začetni vložek po lestvici `INF_TIERS` (3 % do 0,25 %); ko sredstva z vplačilom presežejo 100.000 €, velja `min(stopnja, lestvica(sredstva))`. Stopnja se obračuna od vrednosti kupljenih enot (`x/(1+e)`): od 100 € se naloži 98,52 € (potrjeno s KID Infond ZDA: 244 € pri 10.000 € in 2,5 %). TER `INF_TER = 0.025`.
 
-**INR omejitve** (`inrSplit(c, n, L, om)`, `withCap(c, n, g, fn, L, om)`; ZINR, 5. člen): koledarsko leto `y = floor((om + m)/12)`; v letu 0 do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj do 150.000 €. Začetni vložek ima prednost v mesecu 0. Mesečna vplačila so enakomerno razporejena: v letu odprtja največ `(20.000 − L_INR)/(12 − om)`, nato največ `5.000/12` na mesec (od 29. 11. 2026; prej so šla polna vplačila do dosežene meje, kar je povzročalo skakanje grafa razmikov). Meja se ne prenaša. To je predpostavka o razporedu: kdor vplačuje cel mesečni znesek do dosežene meje, ima v INR enako letno vsoto, le prej; rezultat INR bi bil do okoli 0,3 % višji (preverjeno 29. 11. 2026), graf razmikov pa ne bi bil monoton. Presežek (`over`, `overL`) gre v `fundSim(…, ETF_TER, …)` (Trading212). `runAll` vrne tudi `overInr` (skupni presežek) za opombo.
+**INR omejitve** (`inrSplit(c, n, L, om)`, `withCap(c, n, g, fn, L, om)`; ZINR, 5. člen): koledarsko leto `y = floor((om + m)/12)`; v letu 0 do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj do 150.000 €. Začetni vložek ima prednost v mesecu 0. Mesečna vplačila so enakomerno razporejena: v letu odprtja največ `(20.000 − L_INR)/(12 − om)`, nato največ `5.000/12` na mesec (od 29. 11. 2026; prej so šla polna vplačila do dosežene meje, kar je povzročalo skakanje grafa razmikov). Meja se ne prenaša. To je predpostavka o razporedu: kdor vplačuje cel mesečni znesek do dosežene meje, ima v INR enako letno vsoto, le prej; rezultat INR bi bil do okoli 0,3 % višji (preverjeno 29. 11. 2026), graf razmikov pa ne bi bil monoton. Presežek (`over`, `overL`) se od 29. 11. 2026 v INR možnostih ne upošteva nikjer (odločitev uporabnika; prej je šel v `fundSim(…, ETF_TER, …)`, tj. Trading212). `withCap` rezultatu doda `paid` (vplačano v INR), `dropped` (neupoštevani presežek) in `base` (isti tok vplačil brez stroškov). `runAll` vrne tudi `overInr` (skupni presežek) za opombo. Posledica: pri vložkih nad mejami imajo vrstice INR manj vplačanega denarja kot druge možnosti in niso neposredno primerljive; tabela to označi (»samo do meje INR«), stolpec »Vplačano« je po vrsticah, razdelek »Koliko pojedo stroški« pa INR izgubo računa od lastnega `base`.
 
 **INR z nakupi na `f` mesecev** (`inrSim(dep, g, f, o, f0)`): denar se zbira v `cash`, nakup, ko se nabere `f` vplačil, ko naslednji mesec ni vplačila (npr. dosežena skupna meja) ali v mesecu 0 pri začetnem vložku; skrbnina `o.cust(v)/12` mesečno; ob koncu prodaja `o.buy(v)`, davek `inrTax(n, after + cash − paid)` (15 %, 0 % pri `Y ≥ 15`; ZDoh-2, 104.b člen), izplačilo `o.pay`.
 
@@ -168,9 +168,11 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 100 € | 0 € | jan | 57.266 | 54.327 | 40.935 | 51.651 | 53.921 (6) | 53.689 (6) | 53.540 (3, stopnjevani) |
 | 100 € | 10.000 € | jan | 103.876 | 100.507 | 69.401 | 91.469 | 98.937 (6) | 99.076 (6) | 99.693 (3, stopnjevani) |
-| 400 € | 25.000 € | jan | 345.588 | 332.760 | 235.562 | 312.602 | 334.023 (3) | 334.642 (3) | 331.459 (1, stopnjevani) |
-| 475 € | 0 € | jan | 272.014 | 258.055 | 194.643 | 247.030 | 260.991 (3) | 261.097 (3) | 256.818 (1, stopnjevani) |
-| 2.000 € | 20.000 € | dec | 1.238.539 | 1.178.909 | 881.164 | 1.155.657 | 1.179.612 (3) | 1.180.317 (3) | 1.177.562 (1, stopnjevani) |
+| 400 € | 25.000 € | jan | 345.588 | 332.760 | 235.562 | 268.105* | 289.525 (3)* | 290.145 (3)* | 331.459 (1, stopnjevani) |
+| 475 € | 0 € | jan | 272.014 | 258.055 | 194.643 | 218.461* | 232.422 (3)* | 232.528 (3)* | 256.818 (1, stopnjevani) |
+| 2.000 € | 20.000 € | dec | 1.238.539 | 1.178.909 | 881.164 | 293.548* | 317.503 (3)* | 318.208 (3)* | 1.177.562 (1, stopnjevani) |
+
+\* Samo vplačila do mej INR (111.200 €, 100.700 € oziroma 119.583 €); presežek ni vključen (od 29. 11. 2026). Prej, s presežkom na Trading212: 312.602 / 334.023 / 334.642; 247.030 / 260.991 / 261.097; 1.155.657 / 1.179.612 / 1.180.317.
 
 Prejšnje referenčne vrednosti (do 28. 11. 2026, pred popravki) so bile npr. za 100 €/0 €: 54.221 / 40.845 / 47.749 / 53.921 / 54.228 / 53.339.
 
@@ -180,7 +182,7 @@ Prejšnje referenčne vrednosti (do 28. 11. 2026, pred popravki) so bile npr. za
 
 Stran upošteva dva davčna režima: navaden trgovalni račun z lestvico po letih imetništva in INR s 15 % davkom ob izplačilu oziroma brez davka po 15 letih. Vsa pravila so bila preverjena v primarnih virih 28. 11. 2026.
 
-**Navaden račun (Trading212, IBKR, Sava Infond, presežek nad mejo INR)**
+**Navaden račun (Trading212, IBKR, Sava Infond)**
 
 | Pravilo | Vir | V kodi |
 | --- | --- | --- |
@@ -325,7 +327,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | 5 | Dodan Interactive Brokers (uporabnik) | Širša izbira; fiksni cenik 0,05 %, najmanj 3 € |
 | 6 | Ilirika Global odstranjen iz glavne primerjave in nadomeščen z istimi ETF-ji (uporabnik) | Enaki ETF-ji pri vseh ponudnikih; Ilirika Global ostane le kot omemba |
 | 7 | Razmik nakupov se izbere s simulacijo med 1, 2, 3, 4, 6 in 12 meseci | Najboljši razmik je odvisen od vložka in fiksne provizije; prikaz, da se pri višjem vložku splača pogosteje kupovati (uporabnik) |
-| 8 | Presežek nad mejo INR gre na Trading212 v iste ETF-je | Realističen scenarij za vložke nad 417 € na mesec |
+| 8 | Presežek nad mejo INR se v INR možnostih ne upošteva (29. 11. 2026, uporabnik; prej je šel na Trading212) | Vrstica INR pokaže samo tisto, kar INR zakonsko sprejme; opomba in oznaka »samo do meje INR« opozorita, da vrstice niso neposredno primerljive |
 | 9 | Odstranjena primerjava paketov OTP Komplet in Premium (uporabnik) | Ni pomembna za namen strani |
 | 10 | Dodan začetni vložek (uporabnik) | Upošteva enkratno večjo naložbo na začetku |
 | 11 | Dodani 15-letni donosi treh skupin (uporabnik): 2011–2025, en ETF na indeks, brez vzvoda | Primerljivost: enako obdobje, valuta in metoda; leto 2026 še ni končano |
@@ -370,6 +372,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | P23 | Tabela 10-letnih donosov (extraETF, do 11/2026, padec 5 let) nepreverljiva | Nadomeščena s fynup (2016–2025, leto 2022) z ISIN | fynup.at |
 | P24 | Pari »Isti trg« brez ISIN; status novele nejasen | ISIN dodani; status po korakih | fynup, MF |
 | P15 | Graf »Najboljši razmik« je pri INR nad 417 € skakal med 2 in 3 meseci (polna vplačila do meje, nato nič; denar je čakal na nakup do naslednjega termina; izenačenja) | Enakomerna razporeditev vplačil v letu, takojšnji nakup, ko vplačil ni več, toleranca 0,01 % (29. 11. 2026) | – |
+| P25 | Presežek nad mejami INR je bil v vrsticah INR vložen na Trading212, zato vrstica INR ni kazala samo INR | Vrstice INR upoštevajo samo vplačila do mej; vplačano, stroški in opomba po vrsticah (29. 11. 2026, na željo uporabnika) | ZINR, 5. člen |
 
 **Preverjeno in ohranjeno (tudi 29. 11. 2026):** vseh 24 ETF-jev s fynup in 11 skladov Sava Infond (CAGR preračunan iz letnih sprememb VEP) se ujema na dve decimalki; OTP tuji partner v celotnem ceniku; IBKR fiksni/stopnjevani; davčna pravila. 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
 

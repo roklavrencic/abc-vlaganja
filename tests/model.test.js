@@ -89,7 +89,7 @@ test('INR odprt januarja: 20.000 € v letu odprtja, nato 5.000 € na leto, ena
 test('INR odprt decembra: 20.000 € do 31. 12., nato 5.000 € v naslednjem letu', () => {
   const s = M.inrSplit(100, 24, 25000, 11);       // december + začetni vložek 25.000 €
   assert.equal(s.inr[0], 20000);                    // v decembru do meje 20.000 €
-  assert.equal(s.overL, 5000);                      // presežek začetnega vložka gre na Trading212
+  assert.equal(s.overL, 5000);                      // presežek začetnega vložka (v INR ni upoštevan)
   assert.equal(s.over[0], 100);                     // tudi decembrsko mesečno vplačilo je nad mejo
   const y1 = s.inr.slice(1, 13).reduce((a, b) => a + b, 0);
   assert.equal(y1, 1200);                           // januar–december naslednje leto: 12 × 100 €
@@ -152,11 +152,12 @@ test('izgubljen donos med čakanjem: redkejši nakup brez provizije je vedno sla
 test('referenčne vrednosti (20 let, 8 %; neto €, model 29. 11. 2026)', () => {
   const ref = [
     // c, L, om, brez stroškov, T212, Infond, Modro, OTP (f), Ilirika (f), IBKR (f)
+    // INR (Modro, OTP, Ilirika): samo vplačila do zakonskih mej, presežek ni vključen (29. 11. 2026)
     [100, 0, 0, 57266, 54327, 40935, 51651, 53921, 6, 53689, 6, 53540, 3],
     [100, 10000, 0, 103876, 100507, 69401, 91469, 98937, 6, 99076, 6, 99693, 3],
-    [400, 25000, 0, 345588, 332760, 235562, 312602, 334023, 3, 334642, 3, 331459, 1],
-    [475, 0, 0, 272014, 258055, 194643, 247030, 260991, 3, 261097, 3, 256818, 1],
-    [2000, 20000, 11, 1238539, 1178909, 881164, 1155657, 1179612, 3, 1180317, 3, 1177562, 1],
+    [400, 25000, 0, 345588, 332760, 235562, 268105, 289525, 3, 290145, 3, 331459, 1],
+    [475, 0, 0, 272014, 258055, 194643, 218461, 232422, 3, 232528, 3, 256818, 1],
+    [2000, 20000, 11, 1238539, 1178909, 881164, 293548, 317503, 3, 318208, 3, 1177562, 1],
   ];
   for (const [c, L, om, base, t212, inf, modro, otp, fo, ili, fi, ib, fb] of ref) {
     const R = M.runAll(c, 20, 0.08, L, om), k = `c=${c} L=${L} om=${om}`;
@@ -168,6 +169,19 @@ test('referenčne vrednosti (20 let, 8 %; neto €, model 29. 11. 2026)', () => 
     assert.equal(Math.round(R.ili.best.net), ili, k + ' ili'); assert.equal(R.ili.best.f, fi);
     assert.equal(Math.round(R.ibkr.best.net), ib, k + ' ibkr'); assert.equal(R.ibkr.best.f, fb);
   }
+});
+
+test('INR: presežek nad mejami ni vložen nikamor', () => {
+  const R = M.runAll(475, 20, 0.08, 0, 0), n = 240;
+  for (const r of [R.modro, R.otp.best, R.ili.best]) {
+    near(r.paid + r.dropped, 475 * n, 1e-6);
+    near(r.dropped, R.overInr, 1e-6);
+    assert.ok(r.net < r.base, 'neto pod izidom brez stroškov');
+  }
+  near(R.otp.best.paid, 12 * 475 + 19 * 5000, 1e-6); // leto odprtja 12 × 475 €, nato 5.000 € na leto
+  // brez presežka je izid enak kot prej (vplačano = c·n)
+  const S = M.runAll(100, 20, 0.08, 0, 0);
+  near(S.otp.best.paid, 100 * n, 1e-6); assert.equal(S.otp.best.dropped, 0);
 });
 
 test('najboljši razmik se z višjim zneskom ne podaljša (graf razmikov je monoton)', () => {
@@ -232,7 +246,7 @@ test('INR: odprtje sredi leta z začetnim vložkom – meja 20.000 € velja sam
   const s = M.inrSplit(1000, 24, 15000, 6);         // julij, 15.000 € na začetku
   assert.equal(s.inr[0], 15000 + 5000 / 6);          // preostanek 5.000 € enakomerno na 6 mesecev
   near(s.inr.slice(0, 6).reduce((a, b) => a + b, 0), 20000, 1e-6);
-  near(s.over.slice(0, 6).reduce((a, b) => a + b, 0), 6 * (1000 - 5000 / 6), 1e-6); // presežek na Trading212
+  near(s.over.slice(0, 6).reduce((a, b) => a + b, 0), 6 * (1000 - 5000 / 6), 1e-6); // presežek nad mejo (v INR ni upoštevan)
   near(s.inr.slice(6, 18).reduce((a, b) => a + b, 0), 5000, 1e-6);                  // naslednje koledarsko leto
 });
 
