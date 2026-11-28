@@ -265,12 +265,12 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div>
 <p>Pri OTP vsak nakup ETF-ja na borzi Xetra stane 0,3&nbsp;% zneska in še najmanj 10&nbsp;€, pri Iliriki 0,3&nbsp;% (najmanj 1&nbsp;€) in še najmanj 15&nbsp;€. Pri Interactive Brokers stane po fiksnem ceniku 0,05&nbsp;%, a najmanj 3&nbsp;€. Po stopnjevanem ceniku plačaš 0,05&nbsp;% (najmanj 1,25&nbsp;€) ter še borzo in kliring, pri nakupu za 100&nbsp;€ skupaj 2,18&nbsp;€, za 1.000&nbsp;€ pa 2,19&nbsp;€. Do okoli 4.000&nbsp;€ je cenejši stopnjevani cenik, pri večjih nakupih fiksni. Ta fiksni del je enak, ne glede na to, ali kupiš za 100&nbsp;€ ali za 1.000&nbsp;€. Če kupuješ redkeje in z večjimi zneski, manj boli.</p>
 <p>A tudi čakanje ima ceno: denar, ki leži na računu, ne raste. Najboljši razmik med nakupi je tam, kjer sta oba stroška v ravnotežju. Večji kot je mesečni vložek, manjši delež je fiksni strošek, zato je najboljši razmik krajši.</p>
-<p>Na Trading212 nakup ni plačljiv, zato je tam najbolje kupiti takoj, vsak mesec.</p>
+<p>Pri Trading212, Ilirika Modro in Sava Infond nakup nima fiksnega stroška, zato je tam najbolje kupiti takoj, vsak mesec. Pri Sava Infond bi redkejše vplačilo veljalo za enkratno vplačilo z višjo vstopno provizijo (3&nbsp;% namesto 1,5&nbsp;%). Ilirika Modro sprejme najmanj 50&nbsp;€ na mesec, zato se njena črta začne pri 50&nbsp;€.</p>
 
 </div>
 <div>
 <h3>Najboljši razmik med nakupi glede na mesečni vložek</h3>
-<div class="legend"><span><i class="sw" style="background:var(--s4)"></i>OTP INR</span><span><i class="sw" style="background:var(--s5)"></i>Ilirika INR</span><span><i class="sw" style="background:var(--s6)"></i>Interactive Brokers</span></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Trading212</span><span><i class="sw" style="background:var(--s2)"></i>Sava Infond</span><span><i class="sw" style="background:var(--s3)"></i>Ilirika Modro</span><span><i class="sw" style="background:var(--s4)"></i>OTP INR</span><span><i class="sw" style="background:var(--s5)"></i>Ilirika INR</span><span><i class="sw" style="background:var(--s6)"></i>Interactive Brokers</span></div>
 <div class="fig short" id="fig2"><svg id="ch2" role="img" aria-label="Najboljši razmik med nakupi glede na mesečni vložek"></svg></div>
 <p class="small" style="margin:6px 0 0">Graf velja brez začetnega vložka. V INR po letu odprtja ne gre več kot 5.000&nbsp;€ na leto (v izračunu 416,67&nbsp;€ na mesec), zato se razmik pri OTP in Iliriki nad to mejo ne spreminja več. IBKR te omejitve nima, zato pri višjih zneskih pride do nakupa vsak mesec.</p>
 </div>
@@ -584,24 +584,28 @@ s1.addEventListener('pointerleave',()=>{hov=null;tip.style.display='none';draw1(
 
 const s2=$('ch2');let C2={key:'',d:[]};
 const CS=Array.from({length:40},(_,i)=>25*(i+1));
-const L2=[{k:'o',t:'OTP INR',col:'var(--s4)',off:-3},{k:'i',t:'Ilirika INR',col:'var(--s5)',off:0},{k:'b',t:'IBKR',col:'var(--s6)',off:3}];
-function data2(){const key=st.Y+'|'+st.g+'|'+st.om;if(C2.key===key)return C2.d;const n=st.Y*12,g=st.g/100;C2={key,d:CS.map(c=>({c,o:freqInr(c,n,g,OTP,0,st.om).best.f,i:freqInr(c,n,g,ILI,0,st.om).best.f,b:freqIb(c,n,g).best.f}))};return C2.d;}
+const L2=[{k:'t',t:'Trading212',col:'var(--s1)',off:-7.5},{k:'s',t:'Sava Infond',col:'var(--s2)',off:-4.5},{k:'m',t:'Ilirika Modro',col:'var(--s3)',off:-1.5},{k:'o',t:'OTP INR',col:'var(--s4)',off:1.5},{k:'i',t:'Ilirika INR',col:'var(--s5)',off:4.5},{k:'b',t:'IBKR',col:'var(--s6)',off:7.5}];
+// Možnosti brez fiksnega stroška nakupa: vplačila se zbirajo f mesecev (denar čaka in ne raste), nato kupijo naenkrat.
+// Sava Infond: pri f > 1 to ni več mesečni varčevalni načrt (1,5 %), ampak enkratno vplačilo po lestvici.
+const aggDep=(dep,f)=>{const o=Array(dep.length).fill(0);let s=0,k=0;for(let m=0;m<dep.length;m++){s+=dep[m];if(dep[m]>0)k++;if(s>0&&(k>=f||m===dep.length-1||!(dep[m+1]>0))){o[m]=s;s=0;k=0;}}return o;};
+const freqPlain=(c,n,g,sim)=>best(FREQS.map(f=>{const r=sim(aggDep(Array(n).fill(c),f),f);return{net:r.net,f};})).best.f;
+function data2(){const key=st.Y+'|'+st.g+'|'+st.om;if(C2.key===key)return C2.d;const n=st.Y*12,g=st.g/100;C2={key,d:CS.map(c=>({c,t:freqPlain(c,n,g,dep=>fundSim(dep,g,ETF_TER,0)),s:freqPlain(c,n,g,(dep,f)=>fundSim(dep,g,INF_TER,0,(x,v)=>infondFee(x,v,f>1))),m:c>=50?best(FREQS.map(f=>{const r=withCap(c,n,g,dep=>modro(aggDep(dep,f),g),0,st.om);r.f=f;return r;})).best.f:null,o:freqInr(c,n,g,OTP,0,st.om).best.f,i:freqInr(c,n,g,ILI,0,st.om).best.f,b:freqIb(c,n,g).best.f}))};return C2.d;}
 function draw2(){
 const W=s2.clientWidth,H=s2.clientHeight;if(!W||!H)return;
-const d=data2(),nar=W<520,ml=nar?78:96,mr=nar?10:100,mt=26,mb=34,pw=W-ml-mr,ph=H-mt-mb;
+const d=data2(),nar=W<520,ml=nar?78:96,mr=nar?14:100,mt=40,mb=34,pw=W-ml-mr,ph=H-mt-mb;
 const x=c=>ml+pw*(c-25)/(1000-25),yf=f=>mt+ph*FREQS.indexOf(f)/5;
 let h='';
-h+=`<rect x="${x(CAP)}" y="${mt-18}" width="${x(1000)-x(CAP)}" height="${ph+18}" fill="var(--grid)"/>`;
-h+=`<text class="tick" x="${x(CAP)+6}" y="${mt-5}">${nar?'nad mejo INR':'nad mejo INR (417 € na mesec)'}</text>`;
+h+=`<rect x="${x(CAP)}" y="${mt-32}" width="${x(1000)-x(CAP)}" height="${ph+32}" fill="var(--grid)"/>`;
+h+=`<text class="tick" x="${x(CAP)+6}" y="${mt-18}">${nar?'nad mejo INR':'nad mejo INR (417 € na mesec)'}</text>`;
 for(const f of FREQS)h+=`<line class="grid" x1="${ml}" x2="${ml+pw}" y1="${yf(f)}" y2="${yf(f)}"/><text class="tick" x="${ml-8}" y="${yf(f)+4}" text-anchor="end">${flS(f)}</text>`;
 const tk=nar?[25,250,500,750,1000]:[25,100,200,300,400,500,600,700,800,900,1000];
-for(const c of tk)h+=`<text class="tick" x="${x(c)}" y="${mt+ph+20}" text-anchor="middle">${nf.format(c)}${c===1000&&!nar?' €':''}</text>`;
-const stp=(k,off)=>{let q='';d.forEach((z,j)=>{const X=x(z.c),Yv=yf(z[k])+off;if(!j)q+='M'+X+','+Yv;else{const pm=(x(d[j-1].c)+X)/2;q+='H'+pm+'V'+Yv+'H'+X;}});return q;};
+for(const c of tk)h+=`<text class="tick" x="${x(c)}" y="${mt+ph+20}" text-anchor="${c===1000&&nar?'end':'middle'}">${nf.format(c)}${c===1000&&!nar?' €':''}</text>`;
+const stp=(k,off)=>{let q='';const dd=d.filter(z=>z[k]!=null);dd.forEach((z,j)=>{const X=x(z.c),Yv=yf(z[k])+off;if(!j)q+='M'+X+','+Yv;else{const pm=(x(dd[j-1].c)+X)/2;q+='H'+pm+'V'+Yv+'H'+X;}});return q;};
 for(const l of L2)h+=`<path d="${stp(l.k,l.off)}" fill="none" stroke="${l.col}" stroke-width="3" stroke-linejoin="round"/>`;
 const cc=Math.min(Math.max(st.c,25),1000),cx=x(cc);
 h+=`<line x1="${cx}" x2="${cx}" y1="${mt}" y2="${mt+ph}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
 const on=d.reduce((a,z)=>Math.abs(z.c-cc)<Math.abs(a.c-cc)?z:a,d[0]);
-for(const l of L2)h+=`<circle cx="${cx}" cy="${yf(on[l.k])+l.off}" r="5.5" fill="${l.col}" stroke="var(--bg)" stroke-width="2"/>`;
+for(const l of L2)if(on[l.k]!=null)h+=`<circle cx="${cx}" cy="${yf(on[l.k])+l.off}" r="5.5" fill="${l.col}" stroke="var(--bg)" stroke-width="2"/>`;
 if(!nar){const last=d[d.length-1];const lb=L2.map(l=>({t:l.t,y0:yf(last[l.k])+l.off})).sort((a,b)=>a.y0-b.y0);for(let i=0;i<lb.length;i++){lb[i].y=lb[i].y0;if(i&&lb[i].y<lb[i-1].y+17)lb[i].y=lb[i-1].y+17;}for(const l of lb)h+=`<text x="${ml+pw+10}" y="${l.y+5}">${l.t}</text>`;}
 s2.innerHTML=h;
 }
