@@ -26,7 +26,7 @@ Celoten kontekst projekta (struktura, formule, ceniki, odločitve, znane težave
 
 ## Pravila za kodo
 
-- Pred spremembo funkcij modela (`normal`, `inrSim`, `ibkr`, `modro`, `withCap`, `inrSplit`, `runAll`) preveri, da se ujemajo referenčne vrednosti iz `HANDOFF.md`, razdelek 4.
+- Model je v `index.html` med oznakama `// MODEL-START` in `// MODEL-END` (`fundSim`, `capTax`, `inrSplit`, `inrSim`, `ibkr`, `modro`, `withCap`, `runAll`). Pred in po spremembi modela zaženi `node --test tests/model.test.js`; referenčne vrednosti so v `HANDOFF.md`, razdelek 4. Spremembo referenčnih vrednosti utemelji z virom.
 - Ohrani eno datoteko in brez knjižnic, razen če uporabnik odloči drugače.
 - Preveri prikaz pri 390 px in 1280 px širine, v svetli in temni temi, brez vodoravnega drsenja.
 - Ko spremeniš funkcionalnost, posodobi `HANDOFF.md` (razdelki 2, 4, 9 in 10) in jasno loči implementirano od načrtovanega.
