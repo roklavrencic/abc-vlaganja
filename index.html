@@ -256,17 +256,21 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <p>Pri OTP vsak nakup ETF-ja na borzi Xetra stane 0,3&nbsp;% zneska in še najmanj 10&nbsp;€, pri Iliriki 0,3&nbsp;% (najmanj 1&nbsp;€) in še najmanj 15&nbsp;€. Pri Interactive Brokers stane 0,05&nbsp;%, a najmanj 3&nbsp;€ (fiksni cenik) ali okoli 2,20&nbsp;€ (stopnjevani cenik). Ta fiksni del je enak, ne glede na to, ali kupiš za 100&nbsp;€ ali za 1.000&nbsp;€. Če kupuješ redkeje in z večjimi zneski, manj boli.</p>
 <p>A tudi čakanje ima ceno: denar, ki leži na računu, ne raste. Najboljši razmik med nakupi je tam, kjer sta oba stroška v ravnotežju. Večji kot je mesečni vložek, manjši delež je fiksni strošek, zato je najboljši razmik krajši.</p>
 <p>Na Trading212 nakup ni plačljiv, zato je tam najbolje kupiti takoj, vsak mesec.</p>
-<div class="scroll" style="margin-top:6px">
-<table id="feeT" class="stack"><thead><tr><th>Razmik</th><th class="n">Nakup</th><th class="n">OTP</th><th class="n">Ilirika</th><th class="n">IBKR fiksni</th><th class="n">IBKR stopnjevani</th><th class="n">Izgubljen donos zaradi čakanja</th></tr></thead><tbody id="feeB"></tbody></table>
-</div>
-<p class="small" style="margin-top:8px" id="feeNote"></p>
+
 </div>
 <div>
 <h3>Najboljši razmik med nakupi glede na mesečni vložek</h3>
 <div class="legend"><span><i class="sw" style="background:var(--s4)"></i>OTP INR</span><span><i class="sw" style="background:var(--s5)"></i>Ilirika INR</span><span><i class="sw" style="background:var(--s6)"></i>Interactive Brokers</span></div>
 <div class="fig short" id="fig2"><svg id="ch2" role="img" aria-label="Najboljši razmik med nakupi glede na mesečni vložek"></svg></div>
-<p class="small" style="margin:6px 0 0">Graf velja brez začetnega vložka. V INR po letu odprtja ne gre več kot 5.000&nbsp;€ na leto (povprečno 417&nbsp;€ na mesec), zato se razmik pri OTP in Iliriki ne krajša več. IBKR te omejitve nima, zato pri višjih zneskih pride do nakupa vsak mesec.</p>
+<p class="small" style="margin:6px 0 0">Graf velja brez začetnega vložka. V INR po letu odprtja ne gre več kot 5.000&nbsp;€ na leto (v izračunu 416,67&nbsp;€ na mesec), zato se razmik pri OTP in Iliriki nad to mejo ne spreminja več. IBKR te omejitve nima, zato pri višjih zneskih pride do nakupa vsak mesec.</p>
 </div>
+</div>
+<div style="margin-top:24px">
+<h3>Koliko stane en nakup</h3>
+<div class="scroll" style="margin-top:6px">
+<table id="feeT" class="stack"><thead><tr><th>Razmik</th><th class="n">Nakup</th><th class="n">OTP</th><th class="n">Ilirika</th><th class="n">IBKR fiksni</th><th class="n">IBKR stopnjevani</th><th class="n">Izgubljen donos zaradi čakanja</th></tr></thead><tbody id="feeB"></tbody></table>
+</div>
+<p class="small" style="margin-top:8px" id="feeNote"></p>
 </div>
 <div class="cols" style="margin-top:28px">
 <div><h3 id="fqOH">OTP INR</h3><p class="small" style="margin-bottom:6px">Koliko manj dobiš kot pri najboljšem razmiku.</p><div id="fqO"></div></div>
@@ -415,8 +419,8 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <li>Vsi zneski so nominalni. Stolpec »V današnjih evrih« deli neto znesek z (1 + inflacija)<sup>leta</sup>. Privzeta inflacija 2&nbsp;% je srednjeročni cilj ECB, ne napoved.</li>
 <li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, LYP6 20&nbsp;%, LCUJ 10&nbsp;%, tehtani TER 0,05&nbsp;%, akumulacijski razredi, zato ni dividend. Ilirika Modro: upravljanje + predpostavljeni TER 0,05&nbsp;%.</li>
 <li>Navaden račun (Trading212, IBKR, Sava Infond): vsako vplačilo je svoj lot. Od pozitivne razlike se odštejejo normirani stroški (1&nbsp;% nakupne in 1&nbsp;% prodajne vrednosti, največ do razlike). Morebitne izgube zmanjšajo dobičke istega leta. Stopnja je 25&nbsp;%, po dopolnjenih 5 letih 20&nbsp;%, po dopolnjenih 10 letih 15&nbsp;%, po 15 letih 0&nbsp;%. Vplačilo, ki je ob prodaji staro natanko 5 let, se šteje kot 5 let imetništva.</li>
-<li>INR: v koledarskem letu odprtja do 20.000&nbsp;€, nato 5.000&nbsp;€ na koledarsko leto, skupaj 150.000&nbsp;€. Vplačila nad temi mejami so v izračunu na Trading212 v iste ETF-je. Ob izplačilu 15&nbsp;% od donosa, pri obdobju vsaj 15 let 0&nbsp;%.</li>
-<li>Pri OTP, Iliriki in IBKR je izbran najboljši razmik nakupov (1, 2, 3, 4, 6 ali 12 mesecev). Simulacija upošteva tudi donos, ki ga izgubiš, ker denar do nakupa čaka na računu brez obresti. Pri IBKR je izbran cenejši od obeh cenikov.</li>
+<li>INR: v koledarskem letu odprtja do 20.000&nbsp;€, nato 5.000&nbsp;€ na koledarsko leto, skupaj 150.000&nbsp;€. Izračun ta znesek enakomerno razporedi po mesecih leta (po letu odprtja 416,67&nbsp;€ na mesec). Vplačila nad temi mejami so v izračunu na Trading212 v iste ETF-je. Ko INR ne prejema več vplačil, se zbrani denar kupi takoj. Ob izplačilu 15&nbsp;% od donosa, pri obdobju vsaj 15 let 0&nbsp;%.</li>
+<li>Pri OTP, Iliriki in IBKR je izbran najboljši razmik nakupov (1, 2, 3, 4, 6 ali 12 mesecev). Če je razlika med razmiki manjša od 0,01&nbsp;%, je izbran pogostejši nakup. Simulacija upošteva tudi donos, ki ga izgubiš, ker denar do nakupa čaka na računu brez obresti. Pri IBKR je izbran cenejši od obeh cenikov.</li>
 <li>Ni upoštevano: obresti na neinvestiran denar, stroški bančnega računa, razlika med nakupno in prodajno ceno (spread), cele enote ETF-jev, začasni popusti v letu 2026, morebitne spremembe zakonov in cenikov.</li>
 </ul>
 <p class="disc">Stran ni finančni nasvet. Gre za izobraževalni pregled stroškov in pravil, ne za priporočilo za nakup. Vlaganje v delnice nosi tveganje izgube. Pretekli donosi ne zagotavljajo prihodnjih. Izračune in besedila je pripravila umetna inteligenca (Claude), zato lahko vsebujejo napake. Pred odločitvijo preveri cenike ponudnikov in veljavno zakonodajo.</p>
@@ -480,12 +484,14 @@ const infTier=x=>INF_TIERS.find(t=>x<t[0])[1];
 function infondFee(x,assets,isL){let e=isL?infTier(x):0.015;if(assets+x>100000)e=Math.min(e,infTier(assets+x));return e;}
 // ZINR, 5. člen: v koledarskem letu odprtja do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj največ 150.000 €.
 // om = mesec odprtja (0 = januar, 11 = december). Simulacija se začne v mesecu odprtja.
+// Mesečna vplačila v INR so enakomerno razporejena po mesecih koledarskega leta (v letu odprtja (20.000 € − začetni vložek) / preostali meseci, nato 5.000 € / 12); presežek gre na Trading212.
 const INR_FIRST=20000,INR_YEAR=5000,INR_LIFE=150000;
 function inrSplit(c,n,L,om){L=L||0;om=om||0;const inr=[],over=[];let yi=-1,usedY=0,usedT=0,overL=0;
 for(let m=0;m<n;m++){const y=Math.floor((om+m)/12);if(y!==yi){yi=y;usedY=0;}const room=Math.max(0,Math.min((y===0?INR_FIRST:INR_YEAR)-usedY,INR_LIFE-usedT));
-let lIn=0;if(m===0){lIn=Math.min(L,room);overL=L-lIn;}const cIn=Math.min(c,room-lIn);inr.push(lIn+cIn);over.push(c-cIn);usedY+=lIn+cIn;usedT+=lIn+cIn;}
+let lIn=0;if(m===0){lIn=Math.min(L,room);overL=L-lIn;}const even=y===0?(INR_FIRST-Math.min(L,INR_FIRST))/(12-om):INR_YEAR/12;const cIn=Math.max(0,Math.min(c,even,room-lIn));inr.push(lIn+cIn);over.push(c-cIn);usedY+=lIn+cIn;usedT+=lIn+cIn;}
 return{inr,over,overL};}
-function inrSim(dep,g,f,o,f0){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0,paid=0;const yr=[];for(let m=0;m<n;m++){cash+=dep[m];paid+=dep[m];if(((m+1)%f===0||(m===0&&f0))&&cash>0){v+=cash-o.buy(cash);cash=0;}v*=1+r;if(v>0)v-=o.cust(v)/12;if((m+1)%12===0)yr.push(v+cash);}const sell=v>0?o.buy(v):0;const after=v-sell;const tax=inrTax(n,after+cash-paid);const net=after+cash-tax-(v>0?o.pay(after-tax):0);return{value:v+cash,exit:v+cash-net,net,yr};}
+// Nakup, ko se nabere f vplačil ali ko naslednji mesec ni vplačila (dosežena letna meja INR) – denar ne čaka brez potrebe.
+function inrSim(dep,g,f,o,f0){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0,paid=0,k=0;const yr=[];for(let m=0;m<n;m++){cash+=dep[m];paid+=dep[m];if(dep[m]>0)k++;if(cash>0&&(k>=f||(m===0&&f0)||(m+1<n&&dep[m+1]===0))){v+=cash-o.buy(cash);cash=0;k=0;}v*=1+r;if(v>0)v-=o.cust(v)/12;if((m+1)%12===0)yr.push(v+cash);}const sell=v>0?o.buy(v):0;const after=v-sell;const tax=inrTax(n,after+cash-paid);const net=after+cash-tax-(v>0?o.pay(after-tax):0);return{value:v+cash,exit:v+cash-net,net,yr};}
 // OTP INR: izvleček cenika 21. 9. 2026 (0,3 % spletno, skrbnina tujih VP 0,0996 %, skupaj najmanj 6 € na leto, vodenje INR brez nadomestila);
 // tuji partner na Xetri 0,02 %, najmanj 10 € in izplačilo 1,9 % (4–120 €) po FinPortal.si in Obrestuj.si (22. in 19. 11. 2026).
 const OTP={buy:x=>x*0.003+Math.max(x*0.0002,10),cust:v=>Math.max(v*0.000996,6),pay:x=>Math.min(Math.max(x*0.019,4),120)};
@@ -502,7 +508,8 @@ function ibkr(dep,g,f,f0,fee){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v
 function modro(dep,g){const n=dep.length,r=mrate(g,0.0125*1.22+ETF_TER);let v=0,paid=0;const yr=[];for(let m=0;m<n;m++){v=(v+dep[m]*(1-0.0012))*(1+r);paid+=dep[m];if((m+1)%12===0)yr.push(v);}const tax=inrTax(n,v-paid);return{value:v,exit:tax,net:v-tax,yr};}
 const add=(a,b)=>({value:a.value+b.value,exit:a.exit+b.exit,net:a.net+b.net,yr:a.yr.map((x,i)=>x+b.yr[i])});
 function withCap(c,n,g,fn,L,om){const sp=inrSplit(c,n,L,om);return add(fn(sp.inr,L>0),fundSim(sp.over,g,ETF_TER,sp.overL));}
-function best(all){let b=null;for(const r of all)if(!b||r.net>b.net)b=r;return{best:b,all};}
+// Najboljši razmik; razlike pod 0,01 % neto zneska štejejo kot izenačenje in izbere se pogostejši nakup.
+function best(all){let mx=-Infinity;for(const r of all)mx=Math.max(mx,r.net);const tol=Math.max(1,Math.abs(mx)*1e-4);let b=null;for(const r of all)if(r.net>=mx-tol&&(!b||r.f<b.f))b=r;return{best:b,all};}
 function freqInr(c,n,g,o,L,om){return best(FREQS.map(f=>{const r=withCap(c,n,g,(dep,f0)=>inrSim(dep,g,f,o,f0),L,om);r.f=f;return r;}));}
 function freqIb(c,n,g,L){L=L||0;const dep=Array(n).fill(c);dep[0]+=L;let out=null;const plans={};for(const p of IB_PLANS){const b=best(FREQS.map(f=>{const r=ibkr(dep,g,f,L>0,p.fee);r.f=f;r.plan=p.t;return r;}));plans[p.k]=b;if(!out||b.best.net>out.best.net)out=b;}return{best:out.best,all:out.all,plans};}
 function runAll(c,Y,g,L,om){L=L||0;om=om||0;const n=Y*12,flat=Array(n).fill(c);const sp=inrSplit(c,n,L,om);return{base:fundSim(flat,g,0,L),t212:fundSim(flat,g,ETF_TER,L),infond:fundSim(flat,g,INF_TER,L,infondFee),modro:c>=50?withCap(c,n,g,dep=>modro(dep,g),L,om):null,otp:freqInr(c,n,g,OTP,L,om),ili:freqInr(c,n,g,ILI,L,om),ibkr:freqIb(c,n,g,L),paid:c*n+L,overInr:sp.over.reduce((s,x)=>s+x,0)+sp.overL};}

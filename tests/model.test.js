@@ -77,12 +77,13 @@ test('davčni prehod pri 5, 10 in 15 letih za enkraten vložek', () => {
 
 // ---------- INR (ZINR, 5. člen; ZDoh-2, 104.b člen) ----------
 
-test('INR odprt januarja: 20.000 € v letu odprtja, nato 5.000 € na leto', () => {
+test('INR odprt januarja: 20.000 € v letu odprtja, nato 5.000 € na leto, enakomerno po mesecih', () => {
   const s = M.inrSplit(2000, 36, 0, 0);
   const year = y => s.inr.slice(12 * y, 12 * y + 12).reduce((a, b) => a + b, 0);
-  assert.equal(year(0), 20000);
-  assert.equal(year(1), 5000);
-  assert.equal(year(2), 5000);
+  near(year(0), 20000, 1e-6);
+  near(year(1), 5000, 1e-6);
+  near(year(2), 5000, 1e-6);
+  near(s.inr[13], 5000 / 12, 1e-9);
 });
 
 test('INR odprt decembra: 20.000 € do 31. 12., nato 5.000 € v naslednjem letu', () => {
@@ -92,22 +93,22 @@ test('INR odprt decembra: 20.000 € do 31. 12., nato 5.000 € v naslednjem let
   assert.equal(s.over[0], 100);                     // tudi decembrsko mesečno vplačilo je nad mejo
   const y1 = s.inr.slice(1, 13).reduce((a, b) => a + b, 0);
   assert.equal(y1, 1200);                           // januar–december naslednje leto: 12 × 100 €
-  const big = M.inrSplit(2000, 14, 0, 11);
-  assert.deepEqual(big.inr.slice(0, 5), [2000, 2000, 2000, 1000, 0]); // december, nato 5.000 € v januarju–marcu
-  assert.equal(big.inr[13], 2000);                  // januar naslednjega leta: nova meja
+  const big = M.inrSplit(25000, 14, 0, 11);
+  assert.equal(big.inr[0], 20000);                  // december: celotnih 20.000 € v letu odprtja
+  near(big.inr.slice(1, 13).reduce((a, b) => a + b, 0), 5000, 1e-6); // naslednje leto 5.000 €
 });
 
 test('INR: neporabljena meja se ne prenaša, meja se ponastavi vsakega 1. januarja', () => {
   const s = M.inrSplit(500, 48, 0, 6); // odprtje julija
   const cal = k => s.inr.slice(6 + 12 * (k - 1), 6 + 12 * k).reduce((a, b) => a + b, 0); // koledarska leta po letu odprtja
   assert.equal(s.inr.slice(0, 6).reduce((a, b) => a + b, 0), 3000); // julij–december 6 × 500 €
-  assert.equal(cal(1), 5000);
-  assert.equal(cal(2), 5000);
+  near(cal(1), 5000, 1e-6);
+  near(cal(2), 5000, 1e-6);
 });
 
 test('INR: skupaj največ 150.000 € vplačil', () => {
   const s = M.inrSplit(5000, 35 * 12, 20000, 0);
-  assert.equal(s.inr.reduce((a, b) => a + b, 0), 150000);
+  near(s.inr.reduce((a, b) => a + b, 0), 150000, 1e-6);
   const paid = 5000 * 420 + 20000;
   near(s.over.reduce((a, b) => a + b, 0) + s.overL, paid - 150000, 1e-6);
 });
@@ -152,10 +153,10 @@ test('referenčne vrednosti (20 let, 8 %; neto €, model 28. 11. 2026)', () => 
   const ref = [
     // c, L, om, brez stroškov, T212, Infond, Modro, OTP (f), Ilirika (f), IBKR (f)
     [100, 0, 0, 57266, 54327, 40935, 47749, 53921, 6, 53820, 6, 53540, 3],
-    [100, 10000, 0, 103876, 100507, 69401, 82451, 98927, 6, 99537, 6, 99693, 3],
+    [100, 10000, 0, 103876, 100507, 69401, 82451, 98937, 6, 99556, 6, 99693, 3],
     [400, 25000, 0, 345588, 332760, 235562, 288707, 334023, 3, 336373, 3, 331459, 1],
-    [475, 0, 0, 272014, 258055, 194643, 229676, 260929, 3, 262220, 3, 256818, 1],
-    [2000, 20000, 11, 1238539, 1178909, 881164, 1127544, 1182020, 1, 1185184, 2, 1177562, 1],
+    [475, 0, 0, 272014, 258055, 194643, 229885, 260991, 3, 262265, 3, 256818, 1],
+    [2000, 20000, 11, 1238539, 1178909, 881164, 1129021, 1179612, 3, 1182278, 3, 1177562, 1],
   ];
   for (const [c, L, om, base, t212, inf, modro, otp, fo, ili, fi, ib, fb] of ref) {
     const R = M.runAll(c, 20, 0.08, L, om), k = `c=${c} L=${L} om=${om}`;
@@ -167,6 +168,18 @@ test('referenčne vrednosti (20 let, 8 %; neto €, model 28. 11. 2026)', () => 
     assert.equal(Math.round(R.ili.best.net), ili, k + ' ili'); assert.equal(R.ili.best.f, fi);
     assert.equal(Math.round(R.ibkr.best.net), ib, k + ' ibkr'); assert.equal(R.ibkr.best.f, fb);
   }
+});
+
+test('najboljši razmik se z višjim zneskom ne podaljša (graf razmikov je monoton)', () => {
+  for (const [Y, g, om] of [[20, 0.08, 0], [30, 0.05, 0], [35, 0.05, 5], [10, 0.11, 11]])
+    for (const o of [M.OTP, M.ILI]) {
+      let prev = 99;
+      for (let c = 25; c <= 1000; c += 25) {
+        const f = M.freqInr(c, Y * 12, g, o, 0, om).best.f;
+        assert.ok(f <= prev, `Y=${Y} g=${g} om=${om} c=${c}: ${prev} -> ${f}`);
+        prev = f;
+      }
+    }
 });
 
 test('robni primeri: kratko in zelo dolgo obdobje, najnižji in najvišji vnosi', () => {
