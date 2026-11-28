@@ -1,6 +1,6 @@
 # ABC vlaganja – tehnični dokument za predajo projekta
 
-Stanje: 28. 11. 2026. Izvorni dokument: Claude Docs »ABC vlaganja – tehnični dokument za predajo projekta«.
+Stanje: 28. 11. 2026, posodobljeno po strokovnem pregledu in popravkih istega dne (razdelki 2, 3, 4, 5, 6, 9, 10). Izvorni dokument: Claude Docs »ABC vlaganja – tehnični dokument za predajo projekta«.
 
 ## 0. Povzetek za Claude Code
 
@@ -8,11 +8,11 @@ ABC vlaganja je ena sama statična spletna stran (`index.html`, HTML + CSS + Jav
 
 - **Javna stran:** https://roklavrencic.github.io/abc-vlaganja/ (GitHub Pages).
 - **Repozitorij:** `roklavrencic/abc-vlaganja`. Uporabnik je datoteke nalagal ročno prek spletnega vmesnika GitHub (Add file → Upload files). GitHub Pages objavlja iz veje `main`, mapa `/ (root)`; to v repozitoriju preveri.
-- **Obstajata dve različici iste strani:** zasebni Claude artefakt »Primerjava mesečnega vlaganja« in javna GitHub različica. Razlikujeta se le v štirih besedilnih podrobnostih (razdelek 3).
+- **Obstajata dve različici iste strani:** zasebni Claude artefakt »Primerjava mesečnega vlaganja« in javna GitHub različica. Do 28. 11. 2026 sta se razlikovali le v štirih besedilnih podrobnostih (razdelek 3); po pregledu 28. 11. 2026 artefakt ni več usklajen.
 - **Vsebinska pravila projekta:** vsak finančni podatek mora imeti vir in datum; besedilo je za začetnike; stran mora jasno povedati, da ni finančni nasvet in da jo je pripravila umetna inteligenca; številk ne spreminjaj brez preverjanja v ceniku ponudnika.
 - **V tem dokumentu** je vse, kar je implementirano, opisano v razdelkih 2–7; razdelek 9 našteva znane težave in razlike z GitHubom, razdelek 10 pa samo načrtovane, še neizvedene izboljšave.
 
-Vse vrednosti, formule in imena funkcij v tem dokumentu so prepisani iz zadnje različice `index.html` (28. 11. 2026).
+Vse vrednosti, formule in imena funkcij v tem dokumentu ustrezajo `index.html` po pregledu 28. 11. 2026.
 
 ## 1. Namen projekta
 
@@ -35,16 +35,16 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 | --- | --- | --- | --- | --- |
 | 1 | Glava (brez id) | `h1` »Poceni ETF-ji v 20 letih prinesejo tretjino več kot vzajemni skladi«, uvodni odstavek; v javni različici še opomba o umetni inteligenci | – | statično |
 | 2 | Lepljiva vrstica | Na zaslonih do 900 px prikaže vložek, obdobje in najboljšo možnost | `sbar` | dinamično |
-| 3 | Kalkulator (`kalkulator`) | Rumeno polje z najboljšim rezultatom; vnosi; črtni graf vrednosti skozi leta s pojasnilom ob dotiku; opombe; tabela rezultatov | `slabK`, `slabV`, `slabS`, `c`, `cr`, gumbi `.pre` (50, 100, 250, 400, 1.000 €), `L`, `Lr`, `y`/`yv`, `g`/`gv`, `reset`, `legend`, `fig1` > `ch1`, `tip1`, `notes`, `res`/`resb`, `baseLine` | dinamično |
+| 3 | Kalkulator (`kalkulator`) | Rumeno polje z najboljšim rezultatom in realno vrednostjo (`slabR`); vnosi (tudi inflacija `inf` in mesec odprtja INR `om`); črtni graf vrednosti skozi leta s pojasnilom ob dotiku; opombe; tabela rezultatov | `slabK`, `slabV`, `slabS`, `c`, `cr`, gumbi `.pre` (50, 100, 250, 400, 1.000 €), `L`, `Lr`, `y`/`yv`, `g`/`gv`, `reset`, `legend`, `fig1` > `ch1`, `tip1`, `notes`, `res`/`resb`, `baseLine` | dinamično |
 | 4 | Navigacija (`nav.nav`) | Povezave na razdelke 5–12 | – | statično |
 | 5 | Kaj si zapomniti (`na-kratko`) | Pet kratkih kartic s sklepi; številke v njih veljajo za 100 € na mesec, 20 let, 8 % | – | statično |
-| 6 | Osnovni pojmi (`pojmi`) | Slovar 13 pojmov (delnica, indeks, ETF, vzajemni sklad, TER, vstopna provizija, provizija za nakup, skrbnina, obrestno obrestovanje, davek na dobiček, INR, borzni posrednik, akumulacijski ETF) | – | statično |
+| 6 | Osnovni pojmi (`pojmi`) | Slovar 14 pojmov (delnica, indeks, ETF, vzajemni sklad, TER, vstopna provizija, provizija za nakup, skrbnina, obrestno obrestovanje, davek na dobiček z normiranimi stroški in Doh-KDVP, INR, borzni posrednik, inflacija in realna vrednost, akumulacijski ETF) | – | statično |
 | 7 | Koliko pojedo stroški (`stroski`) | Vodoravni pasovi: razlika med idealnim izidom brez stroškov in neto izidom za vsako možnost | `costH`, `costP`, `costs` | dinamično |
-| 8 | Kako pogosto kupovati (`pogostost`) | Razlaga fiksne provizije in čakanja; tabela provizij za nakupe na 1, 3, 6 in 12 mesecev za OTP, Iliriko in IBKR; stopničasti graf najboljšega razmika glede na mesečni vložek (25–1.000 €); trije pasovni prikazi izgube pri slabšem razmiku | `feeT`/`feeB`, `feeNote`, `fig2` > `ch2`, `fqO`/`fqOH`, `fqI`/`fqIH`, `fqB`/`fqBH` | dinamično (razen razlage) |
+| 8 | Kako pogosto kupovati (`pogostost`) | Razlaga fiksne provizije in čakanja; tabela provizij za nakupe na 1, 3, 6 in 12 mesecev za OTP, Iliriko, IBKR fiksni in stopnjevani ter izgubljen donos zaradi čakanja; stopničasti graf najboljšega razmika glede na mesečni vložek (25–1.000 €); trije pasovni prikazi izgube pri slabšem razmiku | `feeT`/`feeB`, `feeNote`, `fig2` > `ch2`, `fqO`/`fqOH`, `fqI`/`fqIH`, `fqB`/`fqBH` | dinamično (razen razlage) |
 | 9 | Šest možnosti (`moznosti`) | Tabela vseh šestih možnosti: kaj kupuješ, letni stroški, stroški ob nakupu, davek, za in proti | – | statično |
 | 10 | Donosi 15 let (`donosi`) | Tri ploščice s povprečjem najboljših 10; trije stolpci lestvic (IBKR in Trading212, INR, Sava Infond) s črtkano oznako 8 %; tabela »Isti trg: Sava Infond proti ETF-ju«; zložljiva tabela z ISIN oznakami; opombe | `retTiles`, `retCols`, `pairT`/`pairB`, `detT`/`detB` | iz fiksnih podatkov v JS (ne odvisno od vnosov) |
-| 11 | Uporabljeni ETF-ji in INR (`etf`) | Tabela treh ETF-jev (SPYL, LYP6, LCUJ); alternative; tabela 10-letnih donosov 7 širokih indeksov (vir extraETF); pravila INR | – | statično |
-| 12 | Predpostavke in viri (`predpostavke`) | Seznam predpostavk, viri s povezavami, opozorilo, da ni finančni nasvet | – | statično |
+| 11 | Uporabljeni ETF-ji in INR (`etf`) | Tabela treh ETF-jev (ISIN, indeks, domicil, delež, TER); tabela regij košarice proti FTSE All-World; alternative; tabela 10-letnih donosov (extraETF, označena kot nepreverjena); pravila INR z novelo v pripravi | – | statično |
+| 12 | Predpostavke in viri (`predpostavke`) | Seznam predpostavk, tabela virov `srcT` (podatek, vrednost, vir s povezavo in členom zakona, oznake »nepreverjeno«), opozorilo, da ni finančni nasvet | – | statično |
 
 **Kalkulator, vnosi:**
 
@@ -53,9 +53,11 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 | Mesečni vložek | `#c` (število), `#cr` (drsnik), gumbi `.pre` | 25–5.000 €, zaokroženo na 5 €; drsnik do 1.500 € | 100 € | `st.c` |
 | Začetni vložek | `#L`, `#Lr` | 0–500.000 €, zaokroženo na 50 €; drsnik do 50.000 € | 0 € | `st.L` |
 | Obdobje | `#y` | 5–35 let | 20 let | `st.Y` |
-| Letni donos trga pred stroški | `#g` | 3–11 %, korak 0,5 | 8 % | `st.g` (v odstotkih) |
+| Letni donos trga pred stroški | `#g` | 0–11 %, korak 0,5 | 8 % | `st.g` (v odstotkih) |
+| Inflacija | `#inf` | 0–5 %, korak 0,5 | 2 % | `st.inf` |
+| Mesec odprtja INR | `#om` (seznam) | januar–december | januar | `st.om` (0–11) |
 
-**Kalkulator, izhodi:** šest črt v grafu `ch1` (vrednost pred prodajo po letih) in črtkana črta »vplačano«; tabela `res` (vplačano, vrednost ob koncu, prodaja in davek, neto, zaostanek za najboljšo, razmik nakupov); opombe v `notes`, ki se prikažejo pod pogoji (razdelek 4).
+**Kalkulator, izhodi:** šest črt v grafu `ch1` (nominalna vrednost pred prodajo po letih) in črtkana črta »vplačano«; tabela `res` (vplačano, vrednost pred prodajo, prodaja, izplačilo in davek, neto, neto v današnjih evrih, zaostanek za najboljšo, razmik nakupov in pri IBKR cenik); opombe v `notes`, ki se prikažejo pod pogoji (razdelek 4).
 
 ## 3. Tehnična arhitektura
 
@@ -64,19 +66,22 @@ Projekt je ena statična datoteka `index.html` z vgrajenim CSS in JavaScriptom, 
 - **Jeziki:** HTML5, CSS (spremenljivke, `light-dark()`, `color-mix()`, grid), JavaScript (ES2020+, brez modulov).
 - **Knjižnice in ogrodja:** jih ni. Grafi so ročno risan SVG (`draw1()`, `draw2()`), velikost spremlja `ResizeObserver` (`ro1`, `ro2`). Pasovni prikazi so HTML vrstice s širino v %.
 - **Zunanji viri:** samo pisava Manrope z Google Fonts (`fonts.googleapis.com`, teže 400–800). Brez nje se uporabi sistemska pisava.
-- **Shranjevanje:** `localStorage`, ključ `vlaganje-povzetek`, vrednost JSON `{c, L, Y, g}`. Branje in pisanje sta v `try/catch`, zato stran deluje tudi brez shrambe. Drugih podatkov ne shranjuje in ničesar ne pošilja.
-- **Podatki:** vsi ceniki in donosi so zapisani neposredno v kodi: konstante `OTP`, `ILI`, `ETF_TER`, funkcija `ibFee`, polji `RET` in `PAIRS` ter besedilo v HTML.
+- **Shranjevanje:** `localStorage`, ključ `vlaganje-povzetek`, vrednost JSON `{c, L, Y, g, om, inf}` (ob branju se preverijo spodnje in zgornje meje). Branje in pisanje sta v `try/catch`, zato stran deluje tudi brez shrambe. Drugih podatkov ne shranjuje in ničesar ne pošilja.
+- **Podatki:** vsi ceniki in donosi so zapisani neposredno v kodi: konstante `OTP`, `ILI`, `ETF_TER`, `INF_TER`, `INF_TIERS`, `INR_FIRST`, `INR_YEAR`, `INR_LIFE`, funkciji `ibFix` in `ibTier`, polji `RET` in `PAIRS` ter besedilo v HTML.
+- **Testi:** `tests/model.test.js` (Node.js, vgrajeni `node:test`, brez knjižnic); zagon `node --test tests/model.test.js`.
 - **Teme:** svetla in temna po `prefers-color-scheme` ali atributu `data-theme` na `<html>`.
 - **Dva skripta:** v `<head>` je `MutationObserver`, ki celicam tabel z razredom `.stack` doda `data-l` (oznaka stolpca za mobilni prikaz). Glavni skript je na koncu `<body>`, ovit v blok `{ … }`.
 
-**Datoteke v repozitoriju `roklavrencic/abc-vlaganja` (veja `main`, preverjeno 28. 11. 2026, pred dodajanjem tega dokumenta):**
+**Datoteke v repozitoriju `roklavrencic/abc-vlaganja` (stanje po pregledu 28. 11. 2026):**
 
 | Datoteka | Velikost | Vsebina |
 | --- | --- | --- |
-| `index.html` | 56.760 B, 630 vrstic | Celotna stran |
-| `README.md` | 14 B | Samo vrstica `# abc-vlaganja` |
+| `index.html` | – | Celotna stran |
+| `README.md` | – | Namen, objava, testi, viri |
+| `CLAUDE.md`, `HANDOFF.md` | – | Navodila za Claude Code in ta dokument |
+| `tests/model.test.js` | – | Testi modela |
 
-Zadnji commit pred predajo je `ad9091b` z dne 28. 11. 2026 ob 15:47 (+01:00), sporočilo »Add files via upload«.
+Zadnji commit pred predajo je bil `ad9091b` (index.html), nato `f4b5bd8` (dodana `CLAUDE.md` in `HANDOFF.md`), oba z dne 28. 11. 2026.
 
 **Kako teče izračun (shema):**
 
@@ -109,176 +114,158 @@ Ločeno: draw2() ← data2() (predpomnjeno po Y in g, brez L)
 | Povezava na zasebno tabelo »ETF-ji na OTP INR« (claude.ai) | ne | da |
 | Opozorilo na dnu | »Stran ni finančni nasvet … pripravila umetna inteligenca … preveri cenike« | »Nisem finančni svetovalec …« |
 
-Drugih razlik ni: z ukazom `diff` je bilo preverjeno, da se datoteki razlikujeta samo v teh štirih vrsticah. **Predlog:** vzdrževati samo javno različico na GitHubu kot glavni vir.
+Pred pregledom 28. 11. 2026 drugih razlik ni bilo (preverjeno z ukazom `diff`). Po pregledu je GitHub različica bistveno novejša (model, vsebina, viri). **Predlog:** vzdrževati samo javno različico na GitHubu kot glavni vir.
 
 **Delovne datoteke iz Claude seje, ki jih v repozitoriju ni:** Python skripte `calc.py`–`calc5.py`, `infond15.py`, prototipa modela `model.js` in `model2.js`, tabele `otp_inr_etfs.csv`, `perf.csv`, `us.csv` ter Excel `otp_inr_etf_statistika.xlsx`. Do njih Claude Code nima dostopa; vsa pomembna logika je že v `index.html`.
 
 ## 4. Logika kalkulatorja
 
-Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost pred prodajo, stroške prodaje z davkom ter neto znesek. Vse funkcije so v glavnem skriptu `index.html`.
+Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost pred prodajo, stroške prodaje in izplačila z davkom ter neto znesek. Vse funkcije modela so v `index.html` med oznakama `// MODEL-START` in `// MODEL-END`; testi (`tests/model.test.js`) berejo prav to kodo.
 
 **Splošne predpostavke (implementirane):**
 
-- Vplačilo je na začetku vsakega meseca; začetni vložek `L` je vplačan in kupljen v mesecu 0.
-- Donos trga je konstanten: `g` na leto pred stroški, enak za vse možnosti. Ni nihanja, ni inflacije.
-- Ob koncu obdobja (`n = Y × 12` mesecev) se vse proda in obdavči.
-- Pri ETF-jih je povsod isti tehtani TER `ETF_TER = 0.0005` (0,05 %), ETF-ji so akumulacijski (ni dividend).
+- Vplačilo je na začetku vsakega meseca; začetni vložek `L` je vplačan in kupljen v mesecu 0. Simulacija se začne v mesecu odprtja INR `om` (0 = januar).
+- Donos trga je konstanten: `g` na leto pred stroški, enak za vse možnosti, brez nihanja. `g` je lahko 0–11 %.
+- Ob koncu obdobja (`n = Y × 12` mesecev) se vse proda in izplača. Prodaja je natanko `Y` let po prvem vplačilu.
+- Inflacija `inf` (0–5 %, privzeto 2 %) vpliva samo na prikaz: realni neto = `net / (1 + inf)^Y`.
+- Pri ETF-jih je povsod isti tehtani TER `ETF_TER = 0.0005`, ETF-ji so akumulacijski (ni dividend).
 
-**Mesečna obrestna mera** (`mrate(g, ter)`), kjer je TER odbit od letnega donosa:
+**Mesečna obrestna mera** `mrate(g, ter) = (1 + g − ter)^(1/12) − 1`.
 
-```
-r = (1 + g − TER)^(1/12) − 1
-```
+**Davek na navadnem računu** (`capRate(h)`, `capTax(lots)`; ZDoh-2, 96., 97., 132. člen):
 
-**Navaden račun** (`normal(con, g, ter, entry, L, le)`; `con` je polje mesečnih vplačil, `entry` vstopna provizija mesečnih vplačil, `le` vstopna provizija začetnega vložka):
+- `capRate(h)`: 25 %; `h ≥ 5` → 20 %; `h ≥ 10` → 15 %; `h ≥ 15` → 0 % (»po dopolnjenih« letih; prej je bilo `h > 5` in `h > 10`).
+- Vsak lot: `d = val − cost`. Če `d > 0`, je osnova `max(d − 0,01·(cost + val), 0)` (normirani stroški, največ do razlike). Izgube (`d < 0`) zmanjšajo vsoto pozitivnih osnov; ostanek se sorazmerno razdeli po obdobjih imetništva. Loti z `h ≥ 15` se ne upoštevajo (ne dobiček ne izguba).
+- `cost` je nabavna vrednost: pri Trading212 in Infondu bruto vplačilo (z vstopnimi stroški), pri IBKR vrednost kupljenih enot brez provizije (dejanske provizije nadomestijo normirani stroški).
 
-```
-v_0     = L / (1 + le)
-v_(m+1) = (v_m + con_m / (1 + entry)) · (1 + r)
-```
+**Navaden račun** (`fundSim(con, g, ter, L, entry)`): `v ← (v + x/(1+e))·(1+r)`; `entry(x, v, isL)` vrne vstopno stopnjo `e`.
 
-Davek se izračuna za vsako vplačilo (lot) posebej; osnova je bruto vplačilo z vstopno provizijo vred, stopnja `capRate(h)` je odvisna od let imetništva `h = (n − m)/12`:
+- Trading212 in presežek INR: brez `entry`.
+- Sava Infond (`infondFee`): mesečno 1,5 % (varčevalni načrt), začetni vložek po lestvici `INF_TIERS` (3 % do 0,25 %); ko sredstva z vplačilom presežejo 100.000 €, velja `min(stopnja, lestvica(sredstva))`. Stopnja se obračuna od vrednosti kupljenih enot (`x/(1+e)`): od 100 € se naloži 98,52 € (potrjeno s KID Infond ZDA: 244 € pri 10.000 € in 2,5 %). TER `INF_TER = 0.025`.
 
-```
-davek = Σ_m max( con_m/(1+entry) · (1+r)^(n−m) − con_m , 0 ) · capRate((n−m)/12)
-```
+**INR omejitve** (`inrSplit(c, n, L, om)`, `withCap(c, n, g, fn, L, om)`; ZINR, 5. člen): koledarsko leto `y = floor((om + m)/12)`; v letu 0 do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj do 150.000 €. Začetni vložek ima prednost v mesecu 0. Meja se ne prenaša. Presežek (`over`, `overL`) gre v `fundSim(…, ETF_TER, …)` (Trading212). `runAll` vrne tudi `overInr` (skupni presežek) za opombo.
 
-Začetni vložek je dodaten lot z imetništvom `n/12` let.
+**INR z nakupi na `f` mesecev** (`inrSim(dep, g, f, o, f0)`): denar se zbira v `cash`, nakup ob `(m+1) % f === 0` (ali v mesecu 0 pri začetnem vložku); skrbnina `o.cust(v)/12` mesečno; ob koncu prodaja `o.buy(v)`, davek `inrTax(n, after + cash − paid)` (15 %, 0 % pri `Y ≥ 15`; ZDoh-2, 104.b člen), izplačilo `o.pay`.
 
-**INR z nakupi na `f` mesecev** (`inrSim(dep, g, f, o, f0)`; `o` je ponudnik `OTP` ali `ILI`, `f0` vsili nakup v mesecu 0, če obstaja začetni vložek):
+- `OTP.buy(x) = 0,003x + max(0,0002x, 10)`, `OTP.cust(v) = max(0,000996v, 6)`, `OTP.pay(x) = min(max(0,019x, 4), 120)`.
+- `ILI.buy(x) = max(0,003x, 1) + max(0,0005x, 9) + 6`, `ILI.cust(v) = max(8,40, 0,000096v) + 0,0001v`, `ILI.pay = 1,20`.
 
-1. Denar se zbira v `cash`. Nakup se izvede, ko je `(m+1) % f === 0` ali (`m === 0` in `f0`); naloži se `cash − o.buy(cash)`.
-2. Vrednost raste z `r`, nato se vsak mesec odšteje skrbnina `o.cust(v)/12`.
-3. Ob koncu: prodaja `sell = o.buy(v)` (enaka formula kot nakup), davek `inrTax(n, after + cash − paid)`, izplačilo `o.pay(after − tax)`.
+**Interactive Brokers** (`ibkr(dep, g, f, f0, fee)`, `freqIb`): oba cenika, `ibFix(x) = max(0,0005x, 3)` in `ibTier(x) = min(max(0,0005x, 1,25), 29) + min(max(0,000072x, 0,90), 72) + 0,02 + min(0,000008x, 4) + 0,01`. `freqIb` izbere cenik in razmik z najvišjim neto; rezultat ima `plan`. Provizija ob prodaji `fee(tot)`, davek `capTax`.
 
-**INR omejitev vplačil** (`inrSplit(c, n, L)`, `withCap(c, n, g, fn, L)`): začetni vložek gre v INR do 20.000 €; v prvih 12 mesecih gre mesečno največ `(20000 − L_INR)/12`, nato največ `5000/12` ≈ 416,67 € (`CAP`). Ves presežek (`over`, `overL`) se simulira na Trading212 z `normal(…, ETF_TER, …)` in prišteje rezultatu (`add`).
+**Ilirika Modro** (`modro(dep, g)`): letni strošek `0,0125·1,22 + ETF_TER`, vsako vplačilo −0,12 %, davek kot INR, skozi `withCap`; samo pri `c ≥ 50`.
 
-**Interactive Brokers** (`ibkr(dep, g, f, f0)`): enako zbiranje in nakupi na `f` mesecev, provizija `ibFee(x) = max(0,0005·x, 3 €)`, brez skrbnine. Vsak nakup je svoj lot; provizija ob prodaji `ibFee(tot)` se razdeli na lote sorazmerno z vrednostjo, davek pa po `capRate` za vsak lot.
+**Najboljši razmik** (`freqInr`, `freqIb`, `best`): simulacija za `FREQS = [1, 2, 3, 4, 6, 12]`. Izgubljen donos med čakanjem je v simulaciji vedno vključen (`cash` ne raste); tabela provizij ga prikaže kot `Σ_{k=0}^{f−1} c·((1+r)^k − 1)`.
 
-**Ilirika Modro** (`modro(dep, g)`): letni strošek `0.0125 × 1.22 + ETF_TER` (1,25 % + 22 % DDV + TER), vsako vplačilo zmanjšano za 0,12 %, davčno kot INR, brez stroška izplačila. Na voljo samo, če je `c ≥ 50`; vplačila gredo skozi `withCap`.
+**Združitev** (`runAll(c, Y, g, L, om)`): `base` (brez stroškov, samo `.value`), `t212`, `infond`, `modro` (ali `null`), `otp`, `ili`, `ibkr` (`.best`, `.all`), `paid`, `overInr`.
 
-**Najboljši razmik nakupov** (`freqInr(c, n, g, o, L)`, `freqIb(c, n, g, L)`, `best(all)`): simulacija se izvede za vsak `f` iz `FREQS = [1, 2, 3, 4, 6, 12]` in izbere najvišji neto. Analitična formula √(2F / (c · r_m)), ki je bila uporabljena v razlagi v pogovoru, v kodi **ni** implementirana.
+**Prikaz:** `compute()` → `rows`; `renderText()` uporablja rezultate iz `runAll` (z začetnim vložkom) tudi za razmike in opombe; `draw2()` / `data2()` (40 zneskov 25–1.000 €, brez začetnega vložka, predpomnjeno po `Y|g|om`).
 
-**Združitev** (`runAll(c, Y, g, L)`):
+**Opombe pod grafom** (`notes`): presežek nad mejami INR (`overInr > 0`); `L > 0` (stopnja Infond po lestvici); `Y < 15`; `c < 50`; `c > 1.000`; zelo nizek donos (`g ≤ 3,5 %`).
 
-| Ključ | Izračun | Opomba |
-| --- | --- | --- |
-| `base` | `normal(flat, g, 0, 0, L, 0)` | brez stroškov in davka se uporabi samo `.value` |
-| `t212` | `normal(flat, g, ETF_TER, 0, L, 0)` | brez provizij |
-| `infond` | `normal(flat, g, 0.025, 0.015, L, 0.03)` | TER 2,5 %, vstopna 1,5 % mesečno, 3 % začetni vložek |
-| `modro` | `withCap(… modro …)` | `null`, če `c < 50` |
-| `otp` | `freqInr(c, n, g, OTP, L)` | rezultat `.best` in `.all` |
-| `ili` | `freqInr(c, n, g, ILI, L)` | rezultat `.best` in `.all` |
-| `ibkr` | `freqIb(c, n, g, L)` | rezultat `.best` in `.all` |
-| `paid` | `c × n + L` | vplačano skupaj |
+**Referenčne vrednosti** (neto €, 20 let, 8 %, model 28. 11. 2026; v oklepaju najboljši razmik v mesecih). Iste vrednosti preverja `tests/model.test.js`.
 
-**Prikaz:** `compute()` iz `runAll` sestavi `rows` po vrstnem redu polja `S` (Trading212, Sava Infond, Ilirika Modro, OTP INR, Ilirika INR, IBKR; `MULTI = ['otp','ili','ibkr']` vzame `.best`). `renderText()` napolni rumeno polje, tabele, opombe, pasove stroškov, tabelo provizij in pasove razmikov. `draw1()` nariše črtni graf, `tipAt()` pojasnilo ob dotiku, `draw2()` stopničasti graf iz `data2()` (40 zneskov od 25 do 1.000 €, predpomnjeno po kombinaciji `Y|g`, brez začetnega vložka). `upd()` po vsaki spremembi vnosa zažene `syncInputs()`, `compute()`, `renderText()`, `draw1()`, `draw2()` in `save()`.
+| Mesečno | Začetni | Odprtje | Brez stroškov | Trading212 | Sava Infond | Ilirika Modro | OTP INR | Ilirika INR | IBKR |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 100 € | 0 € | jan | 57.266 | 54.327 | 40.935 | 47.749 | 53.921 (6) | 53.820 (6) | 53.540 (3, stopnjevani) |
+| 100 € | 10.000 € | jan | 103.876 | 100.507 | 69.401 | 82.451 | 98.927 (6) | 99.537 (6) | 99.693 (3, stopnjevani) |
+| 400 € | 25.000 € | jan | 345.588 | 332.760 | 235.562 | 288.707 | 334.023 (3) | 336.373 (3) | 331.459 (1, stopnjevani) |
+| 475 € | 0 € | jan | 272.014 | 258.055 | 194.643 | 229.676 | 260.929 (3) | 262.220 (3) | 256.818 (1, stopnjevani) |
+| 2.000 € | 20.000 € | dec | 1.238.539 | 1.178.909 | 881.164 | 1.127.544 | 1.182.020 (1) | 1.185.184 (2) | 1.177.562 (1, stopnjevani) |
 
-**Opombe pod grafom** (`notes`) se prikažejo, če: `c > CAP`; `L > 0` in `L + 12c > 20.000`; `L > 0`; `Y < 15`; `c < 50`; `c > 1.000`.
+Prejšnje referenčne vrednosti (do 28. 11. 2026, pred popravki) so bile npr. za 100 €/0 €: 54.221 / 40.845 / 47.749 / 53.921 / 54.228 / 53.339.
 
-**Tabela provizij** v razdelku `pogostost`: znesek nakupa = `min(c, CAP) × f` za `f` = 1, 3, 6, 12; provizija `OTP.buy`, `ILI.buy`, `ibFee`; povprečno čakanje `(f − 1)/2` meseca.
-
-**15-letni donosi** (`renderRet()`): fiksni podatki `RET` in `PAIRS`; povprečje skupine je aritmetična sredina 10 letnih donosov, rast 1.000 € je `grow(r) = 1000 · (1 + r)^15`. Lestvica pasov ima maksimum `MAXR = 22` (%).
-
-**Pomožne funkcije za oblikovanje:** `grp` (pike za tisočice), `nf.format`, `nf1`, `nf2` (Intl `sl-SI`), `eur`, `eur2`, `pct`, `fl`, `flS` (besedilo razmika), `yl` (sklanjanje »leto/leti/leta/let«), `fk` (oznake osi »tis.«, »mio«), `niceStep`.
-
-**Referenčne vrednosti za teste** (neto €, 20 let, 8 %, izračunano z istim modelom v Node.js; v oklepaju najboljši razmik v mesecih):
-
-| Mesečno | Začetni | Brez stroškov | Trading212 | Sava Infond | Ilirika Modro | OTP INR | Ilirika INR | IBKR |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 € | 0 € | 57.266 | 54.221 | 40.845 | 47.749 | 53.921 (6) | 54.228 (6) | 53.339 (3) |
-| 100 € | 10.000 € | 103.876 | 100.401 | 69.172 | 82.451 | 98.927 (6) | 100.046 (6) | 99.478 (3) |
-| 400 € | 25.000 € | 345.588 | 332.335 | 234.198 | 288.707 | 334.023 (3) | 337.586 (3) | 330.613 (1) |
-| 475 € | 0 € | 272.014 | 257.552 | 194.012 | 229.823 | 260.929 (3) | 263.401 (3) | 255.913 (1) |
-
-Vrednost »Brez stroškov« je `base.value`, vse druge so `net`.
+**Testi:** `node --test tests/model.test.js` (Node.js 18+). Pokrivajo zaprto formulo obrestnega obrestovanja, ničelni donos, davčne prehode pri 5, 10 in 15 letih, normirane stroške (primer FURS), pobot izgub, INR pri odprtju januarja, julija in decembra, ponastavitev letne meje, mejo 150.000 €, cenike, izgubljen donos med čakanjem, referenčne vrednosti in robne primere.
 
 ## 5. Finančna in davčna logika
 
-Stran upošteva dva davčna režima: navaden trgovalni račun z lestvico po letih imetništva in INR s 15 % davkom ob izplačilu oziroma brez davka po 15 letih.
+Stran upošteva dva davčna režima: navaden trgovalni račun z lestvico po letih imetništva in INR s 15 % davkom ob izplačilu oziroma brez davka po 15 letih. Vsa pravila so bila preverjena v primarnih virih 28. 11. 2026.
 
 **Navaden račun (Trading212, IBKR, Sava Infond, presežek nad mejo INR)**
 
-| Leta imetništva vplačila | Davek od dobička | V kodi (`capRate(h)`) |
+| Pravilo | Vir | V kodi |
 | --- | --- | --- |
-| do 5 | 25 % | točno 5,0 leta še 25 % |
-| nad 5 do 10 | 20 % | `h > 5` |
-| nad 10 do 15 | 15 % | `h > 10` |
-| 15 ali več | 0 % | `h >= 15` |
+| 25 %; po dopolnjenih 5 letih 20 %; po dopolnjenih 10 letih 15 % | ZDoh-2, 132. člen | `capRate`: `h ≥ 5`, `h ≥ 10` |
+| Po 15 letih imetništva oproščeno; izguba takega kapitala ne zmanjšuje osnove | ZDoh-2, 96. člen (1. in 3. odstavek) | `h ≥ 15` → 0, lot izpuščen |
+| Osnova = razlika, pri pozitivni razliki zmanjšana za normirane stroške (1 % nabavne + 1 % odsvojitvene vrednosti), največ do razlike | ZDoh-2, 97. člen (1. odstavek); FURS, primer 35,60 € | `capTax` |
+| Izguba zmanjša dobiček istega leta; osnova se sorazmerno razdeli po obdobjih imetništva | ZDoh-2, 97. člen (2. in 4. odstavek) | `capTax` |
+| Zaloge po metodi FIFO | ZDoh-2, 103. člen | ni potrebno (prodaja vsega naenkrat) |
+| Napoved Doh-KDVP do 28. februarja za preteklo leto | eDavki, navodilo; ZDavP-2, 326. člen | samo besedilo |
+| Davek na dividende | – | ni modeliran (akumulacijski ETF-ji) |
 
-- V modelu: vsako vplačilo je svoj lot; dobiček = vrednost lota − bruto vplačilo (z vstopno provizijo); pri IBKR se od dobička odšteje delež provizije ob prodaji.
-- Ni v modelu: pobot izgub, davek na dividende, oddaja davčne napovedi (Doh-KDVP) pri tujem posredniku, delne prodaje pred koncem obdobja.
+**INR (OTP INR, Ilirika INR, Ilirika Modro)**
 
-**INR (OTP INR, Ilirika INR, Ilirika Modro)** – vir: [gov.si, zaživeli INR](https://www.gov.si/novice/2026-03-05-zaziveli-individualni-nalozbeni-racuni/), [gov.si, obdavčitev INR](https://www.gov.si/novice/2026-05-26-odprtih-ze-10-000-individualnih-nalozbenih-racunov-inr/)
-
-| Pravilo | V modelu | Samo v besedilu |
+| Pravilo | Vir | V modelu |
 | --- | --- | --- |
-| Davek 15 % od donosa (vrednost − vplačila) ob izplačilu | da, `inrTax(n, gain)` za `Y < 15` | |
-| Prvo izplačilo po najmanj 15 letih od odprtja je brez davka | da, `Y ≥ 15` → 0 | |
-| V koledarskem letu odprtja do 20.000 € | da, a kot prvih 12 mesecev (ne koledarsko leto) | |
-| Nato do 5.000 € na leto | da, enakomerno 416,67 € na mesec | |
-| Dodatnih 5.000 € na leto za naložbe slovenskih izdajateljev | ne | da |
-| Skupaj največ 150.000 € | ne | da |
-| En INR na osebo; prenos k drugemu ponudniku po enem letu | ne | da |
-| ETF-ji morajo vlagati v podjetja iz EU, EGP ali držav OECD | ne (vpliva le na izbor ETF-jev) | da |
+| V koledarskem letu odprtja do 20.000 €, nato do 5.000 € na koledarsko leto (osnovni podračun) | ZINR, 5. člen (1); MF, dodatna pojasnila 14. 5. 2026 | da, `inrSplit` z mesecem odprtja |
+| Dodatnih 5.000 € na leto (od leta po odprtju) samo za slovenske izdajatelje | ZINR, 5. člen (2) | ne (ETF-ji niso slovenski) |
+| Skupaj največ 150.000 € vplačil | ZINR, 5. člen (3) | da, `INR_LIFE` |
+| 15 % od donosa (vrednost − vplačila) ob izplačilu, dokončni davek, obračuna ponudnik | ZDoh-2, 104.a–104.b člen; FURS | da, `inrTax` |
+| Prvo izplačilo po najmanj 15 letih od odprtja brez davka, če prej ni bilo izplačil; prav tako izplačilo najmanj 15 let po prejšnjem | ZDoh-2, 104.b člen | prvo da (`Y ≥ 15`), naslednja samo v besedilu |
+| En INR na osebo; prenos k drugemu ponudniku ni izplačilo | gov.si; ZDoh-2 | samo besedilo |
+| ETF-ji morajo vlagati v podjetja iz EU, EGP ali OECD | ZINR | vpliva na izbor ETF-jev |
+| Predlog novele ZINR-A (Vlada 26. 11. 2026): 40.000 € / 20.000 € / 300.000 €, ukinitev posebnega podračuna | MF, RTV SLO | ne (še ni sprejeta) |
 
 **ETF-ji**
 
-- V modelu so vsi ETF-ji akumulacijski, zato ni dividend in ne provizij za dividende.
-- Samo v besedilu: OTP za vsako izplačilo dividend zaračuna 0,95 % (najmanj 2 €, največ 29 € po [Obrestuj.si](https://obrestuj.si/inr-primerjalnik)), zato stran priporoča Acc razrede.
-- Košarica v izračunu: SPDR S&P 500 Acc (SPYL, IE000XZSV718) 70 %, Amundi Core Stoxx Europe 600 Acc (LYP6, LU0908500753) 20 %, Amundi Core MSCI Japan Acc (LCUJ, LU1781541252) 10 %; tehtani TER okoli 0,05 %.
+- V modelu so vsi ETF-ji akumulacijski, zato ni dividend in ne provizij za dividende (OTP 0,95 %, najmanj 2 €, največ 29 € po izvlečku cenika).
+- Košarica: State Street SPDR S&P 500 UCITS ETF (Acc) (SPYL, IE000XZSV718, Irska, TER 0,03 %) 70 %, Amundi Core STOXX Europe 600 UCITS ETF Acc (LYP6, LU0908500753, Luksemburg, TER 0,07 %) 20 %, Amundi Core MSCI Japan UCITS ETF Acc (LCUJ, LU1781541252, Luksemburg, TER 0,12 %) 10 %.
+- Košarica pokrije okoli 82 % FTSE All-World (ZDA 62,7 %, Evropa okoli 13,7 %, Japonska 5,9 %; factsheet 30. 10. 2026). Manjkajo Kanada, Koreja, Avstralija, drugi razviti trgi (okoli 8 %) in trgi v razvoju (9,6 %). Razmerje 70/20/10 ni tržno uteženo (tržno bi bilo okoli 76/17/7).
 
 **Vzajemni skladi Sava Infond**
 
-- Objavljeni donosi skladov so že po letnih stroških (TER), ne vključujejo pa vstopne provizije.
-- V modelu: TER 2,5 %, vstopna provizija 1,5 % za mesečna vplačila (trajnik 25–1.000 €), 3 % za začetni vložek, izstopna 0 %, navaden davčni režim.
+- Objavljeni donosi skladov so že po tekočih stroških, ne vključujejo pa vstopnih stroškov.
+- Vstopni stroški se obračunajo od vrednosti kupljenih enot (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %), zato je od 100 € pri 1,5 % naloženih 98,52 €.
+- V modelu: TER 2,5 %, varčevalni načrt 1,5 %, enkratna vplačila po lestvici (do 4.000 € 3 %, 4.000–20.000 € 2,5 %, 20.000–40.000 € 2 %, 40.000–100.000 € 1,5 %, 100.000–200.000 € 1 %, 200.000–400.000 € 0,5 %, nad 0,25 %), nad 100.000 € sredstev lestvica po sredstvih; izstopnih stroškov ni.
 
 **Metoda 15-letnih donosov (razdelek `donosi`)**
 
-- Obdobje 1. 1. 2011 – 31. 12. 2025 (15 celih koledarskih let), v evrih, po TER, z reinvestiranimi dividendami.
-- ETF-ji: vrednost »Annualisiert (per 31.12.2025), 15 Jahre« s strani fynup.at (podatki FWW). Za tri ETF-je je bilo preverjeno, da se ujema z letnimi donosi 2011–2025.
-- Sava Infond: izračunano kot (∏(1 + R_leto))^(1/15) − 1 iz sprememb VEP po koledarskih letih na straneh skladov. Na straneh so vrednosti brez jasnih oznak let, zato so bile pripisane od zadnje (tekoče leto 2026) nazaj; preverjeno s 10-letnim donosom (preostanek za december 2016 med −0,2 % in +5,9 %).
-- Pravila izbora: le skladi s celimi 15 leti zgodovine, en ETF na indeks, brez ETF-jev z vzvodom; INR seznam = OTP seznam, pri INR akumulacijski razredi, kjer obstajajo.
+- Obdobje 1. 1. 2011 – 31. 12. 2025, v evrih, nominalno, po TER, z reinvestiranimi dividendami.
+- ETF-ji: »Annualisiert (per 31.12.2025), 15 Jahre« s fynup.at (podatki FWW). 28. 11. 2026 ponovno preverjena: iShares Core S&P 500 14,63 %, Invesco Technology 21,02 %.
+- Sava Infond: (∏(1 + R_leto))^(1/15) − 1 iz sprememb VEP po koledarskih letih.
+- Pravila izbora: le skladi s celimi 15 leti zgodovine, en ETF na indeks, brez vzvoda; INR seznam = OTP seznam.
+- Primerljivost parov je približna (aktivni skladi odstopajo od indeksa; Infond Globalni uravnoteženi je mešani sklad).
 
 ## 6. Ponudniki in stroški
 
-Vsi ceniki veljajo za november 2026. Stolpec »V kodi« pove, ali in kako je postavka v modelu.
+Preverjeno 28. 11. 2026. Stolpec »V kodi« pove, ali in kako je postavka v modelu. »Nepreverjeno« pomeni, da podatka ni bilo mogoče potrditi v primarnem viru.
 
 | Ponudnik | Postavka | Vrednost | V kodi | Vir |
 | --- | --- | --- | --- | --- |
-| Trading212 | Provizija za nakup in prodajo | 0 € | da (brez stroškov) | [Trading212](https://helpcentre.trading212.com/hc/en-us/articles/11471996799517-What-are-the-fees-in-the-Invest-and-ISAs) |
-| Trading212 | Skrbnina | 0 € | da | isti |
+| Trading212 | Provizija, skrbnina | 0 € | da | [Trading212, Terms and fees](https://www.trading212.com/terms/invest) |
 | Trading212 | Menjava valute | 0,15 % | ne (ETF-ji v EUR) | isti |
-| Trading212 | Plačilo s kartico nad 2.000 € | 0,7 % | ne | isti |
-| IBKR (Irska) | Xetra, fiksni cenik, SmartRouting | 0,05 %, najmanj 3 € na naročilo | da, `ibFee` | [IBKR](https://www.interactivebrokers.ie/en/pricing/commissions-stocks-europe.php) |
-| IBKR | Xetra, fiksni, direktno usmerjanje | 0,10 %, najmanj 4 € | ne | isti |
-| IBKR | Xetra, stopnjevani cenik | 0,05 %, najmanj 1,25 €, največ 29 € (+ borzni stroški) | ne | isti |
-| IBKR | Delne enote | najmanj 1,25 € | ne | isti |
+| Trading212 | Plačilo s kartico nad 2.000 (kumulativno) | 0,7 % | ne | isti |
+| IBKR (Irska) | Nemčija, fiksni, SmartRouting | 0,05 %, najmanj 3 € | da, `ibFix` | [IBKR](https://www.interactivebrokers.ie/en/pricing/commissions-stocks-europe.php) |
+| IBKR | Nemčija, stopnjevani | 0,05 %, 1,25–29 € + tretje osebe | da, `ibTier` | isti |
+| IBKR | Xetra borza (ETF, standardna naročila) | 0,0072 %, 0,90–72 € | da, `ibTier` (retail tarifa nepreverjena) | [IBKR Xetra](https://www.interactivebrokers.ie/en/accounts/fees/IBIS-StkFees.php) |
+| IBKR | Kliring, regulator | 0,02 € + 0,0008 % (največ 4 €), 0,01 € | da, `ibTier` | isti |
 | IBKR | Skrbnina | 0 € | da | |
-| OTP INR | Provizija za nakup ali prodajo na Xetri | 0,3 % + max(0,02 %, 10 €) | da, `OTP.buy` | [OTP seznam instrumentov](https://www.otpbanka.si/downloadfile.ashx?fileid=339595), [Obrestuj.si](https://obrestuj.si/inr-primerjalnik) |
-| OTP INR | Skrbnina tujih VP | 0,0996 % na leto, najmanj 6 € | da, `OTP.cust` (na celoten račun) | isti |
-| OTP INR | Izplačilo | 1,9 %, najmanj 4 €, največ 120 € | da, `OTP.pay` | isti |
-| OTP INR | Provizija za dividende | 0,95 %, najmanj 2 €, največ 29 € | ne | isti |
-| OTP INR | Skrbnina domačih VP | 12 € + 0,0276 % na leto | ne (bila v starejšem modelu za Ilirika Global) | isti |
-| OTP | Paket Komplet / Premium | 6,00 € / 16,49 € na mesec | ne; razdelek odstranjen | pogovor |
-| Ilirika INR | Provizija | 0,3 %, najmanj 1 € | da, `ILI.buy` | [Ilirika ceniki](https://www.ilirika.si/ceniki-in-akti) |
-| Ilirika INR | Tuji trg (Xetra) | 6 € + 0,05 %, najmanj 9 € | da, `ILI.buy` | iz cenika, zbranega v pogovoru; spletni PDF ni berljiv |
-| Ilirika INR | Vodenje | 0,0096 % na leto, najmanj 8,40 € | da, `ILI.cust` | isti |
-| Ilirika INR | KDD | 4,80 € na leto | da, `ILI.cust` | isti |
-| Ilirika INR | Izplačilo | 1,20 € | da, `ILI.pay` | isti |
-| Ilirika | Ilirika Global (WORLD, SI0027400025) | TER 1,29 % | ne (samo omemba: okoli 6.000 € manj pri 100 € na mesec) | |
-| Ilirika | Modro varčevanje | 1,25 % + 22 % DDV na leto, 0,12 % na transakcijo, najmanj 50 € na mesec | da, `modro()` | |
-| Sava Infond | TER (tekoči stroški 2025) | Globalni delniški 2,54 %, ZDA 2,52 %, Kitajska 2,97 %, Razviti trgi 2,40 %, Select 2,73 % | da, poenostavljeno na 2,5 % | [Sava Infond](https://www.infond.si/fund-prices-and-performance) |
-| Sava Infond | Vstopna provizija | največ 3 %; 1,5 % za trajnik 25–1.000 € | da: 1,5 % mesečno, 3 % začetni vložek | isti |
-| Sava Infond | Izstopna provizija | 0 % | da | isti |
+| OTP INR | Posredniška provizija (spletno) | 0,3 %, brez minimuma | da, `OTP.buy` | [OTP izvleček cenika 21. 9. 2026](https://www.otpbanka.si/downloadfile.ashx?fileid=341243) |
+| OTP INR | Tuji izvršilni partner (Baader, Xetra) | 0,02 %, najmanj 10 € | da, `OTP.buy` | FinPortal.si (22. 11. 2026); nepreverjeno v izvlečku |
+| OTP INR | Skrbnina tujih VP | 0,0996 % na leto, skupaj najmanj 6 € | da, `OTP.cust` | izvleček cenika |
+| OTP INR | Vodenje INR | brez nadomestila | da (0) | izvleček cenika |
+| OTP INR | Domači VP pri KDD | 12 € + 0,0276 % | ne (ni domačih VP) | izvleček cenika |
+| OTP INR | Izplačilo | 1,9 %, 4–120 € | da, `OTP.pay` | FinPortal.si, Obrestuj.si; nepreverjeno v izvlečku |
+| OTP INR | Popust 2026 | 50 % na posredniško provizijo | ne (začasen) | izvleček cenika |
+| Ilirika INR | Posredniška provizija (spletno) | 0,3 %, najmanj 1 € | da, `ILI.buy` | [Ilirika, tipski primeri](https://www.ilirika.si/Data/Documents/INR_Tipski_Primeri_Stroskov_ILI.pdf) |
+| Ilirika INR | Tuji izvršilni partner | najmanj 9 € (0,05 % po FinPortal, nepreverjeno) | da, `ILI.buy` | isti |
+| Ilirika INR | Poravnava na tujih trgih | 6 € na posel | da, `ILI.buy` | isti |
+| Ilirika INR | Vzdrževanje stanj | najmanj 8,40 € na leto (0,0096 % po Obrestuj, 0,054 % po FinPortal; nepreverjeno) | da, `ILI.cust` | isti |
+| Ilirika INR | Ležarina tujega skrbnika | okoli 0,01 % (0,50 € pri 5.000 €) | da, `ILI.cust` | isti |
+| Ilirika INR | KDD | pri samo tujih VP se ne zaračuna | ne | isti |
+| Ilirika INR | Izplačilo | 1,20 € | da, `ILI.pay` | FinPortal.si; nepreverjeno |
+| Ilirika | Ilirika Global UCITS ETF (WORLD, SI0027400025) | upravljavska provizija 0,60 %, kotira od 28. 7. 2026 | ne | Ilirika, Ljubljanska borza |
+| Ilirika | Modro varčevanje | 1,25 % + DDV na leto, 0,12 % na transakcijo, najmanj 50 € | da, `modro()` (TER naložb nepreverjen) | [Ilirika](https://www.ilirika.si/mesecno-varcevanje) |
+| Sava Infond | Tekoči stroški 2025 | ZDA 2,52 %, Globalni delniški okoli 2,4–2,5 % | da, poenostavljeno 2,5 % | [infond.si](https://www.infond.si/infond-zda?tab=6) |
+| Sava Infond | Vstopni stroški | lestvica 3 % do 0,25 %; varčevalni načrt 25–1.000 € polovični (1,5 %) | da, `infondFee` | isti, KID |
+| Sava Infond | Izstopni stroški | 0 % | da | isti |
 
-**ETF-ji v izračunu** (vsi ponudniki):
+**ETF-ji v izračunu**
 
-| ETF | ISIN | Delež | TER |
-| --- | --- | --- | --- |
-| SPDR S&P 500 Acc (SPYL) | IE000XZSV718 | 70 % | 0,03 % |
-| Amundi Core Stoxx Europe 600 Acc (LYP6) | LU0908500753 | 20 % | 0,07 % |
-| Amundi Core MSCI Japan Acc (LCUJ) | LU1781541252 | 10 % | 0,12 % |
+| ETF | ISIN | Domicil | Indeks | Delež | TER | Vir |
+| --- | --- | --- | --- | --- | --- | --- |
+| SPYL | IE000XZSV718 | Irska | S&P 500 | 70 % | 0,03 % | State Street factsheet 31. 10. 2026 |
+| LYP6 | LU0908500753 | Luksemburg | STOXX Europe 600 | 20 % | 0,07 % | Amundi factsheet 31. 10. 2026, justETF |
+| LCUJ | LU1781541252 | Luksemburg | MSCI Japan | 10 % | 0,12 % | indexfonds.eu 20. 11. 2026 |
 
 Razpoložljivost teh treh ETF-jev na Trading212 ni bila preverjena; na OTP seznamu za INR so.
 
@@ -347,72 +334,88 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | 14 | Javna različica: brez povezave na zasebni artefakt, z opombo o umetni inteligenci in opozorilom »Stran ni finančni nasvet« | Javni bralci nimajo dostopa do Clauda; enako kot pri projektu Ortopedski utrip |
 | 15 | Objava prek GitHub Pages z ročnim nalaganjem `index.html` (uporabnik) | V Claude Chatu ni bil povezan GitHub; repozitorij `abc-vlaganja` |
 | 16 | Začetnikom prijazen jezik: slovar pojmov, razlage pod grafi, sklepi v naslovih | Ciljni bralec je začetnik (uporabnik) |
+| 17 | Pregled 28. 11. 2026 (uporabnik): popravki davkov, INR po koledarskem letu, cenikov, inflacija, viri z datumi | Strokovna pravilnost in preglednost |
+| 18 | 98,52 € pri Sava Infond ostane (uporabnik je predlagal 98,50 €) | KID Infond potrjuje obračun od vrednosti enot |
+| 19 | Razvoj v veji `claude/abc-vlaganja-review-s1uslb`, združitev v `main` po pregledu | Varnejše objave |
 
 ## 9. Znane težave in razlike z GitHubom
 
-**GitHub je usklajen z zadnjo različico:** `index.html` na veji `main` (commit `ad9091b`) je bajt za bajtom enak zadnji javni datoteki iz Claude seje (MD5 `8abd95d7654221cd2cc77097d599cb46`, 56.760 B). Objavljena stran na GitHub Pages že vsebuje začetni vložek in razdelek »Donosi 15 let«. Nobena sprememba kode iz pogovora ni ostala neobjavljena. Edina razlika do Claude artefakta so štiri namerne besedilne razlike iz razdelka 3.
+**Stanje repozitorija:** od 28. 11. 2026 se razvija v veji `claude/abc-vlaganja-review-s1uslb`; v `main` pride šele po pregledu in združitvi. Claude artefakt ni več usklajen z GitHub različico (pregled 28. 11. 2026 je spremenil model in vsebino).
 
-**Znane pomanjkljivosti (vse obstajajo v trenutni kodi):**
+**Pregled in popravki 28. 11. 2026 (implementirano):**
+
+| # | Kaj je bilo napačno | Popravek | Vir |
+| --- | --- | --- | --- |
+| P1 | Pri natanko 5 in 10 letih imetništva je model uporabil 25 % oziroma 20 % namesto 20 % oziroma 15 % | `capRate`: `h ≥ 5`, `h ≥ 10` | ZDoh-2, 132. člen (»po dopolnjenih«) |
+| P2 | Normirani stroški (1 % + 1 %) niso bili upoštevani; izgube niso zmanjšale dobička | `capTax` | ZDoh-2, 97. člen; FURS primer |
+| P3 | Prvo leto INR je bilo prvih 12 mesecev, ne koledarsko leto odprtja; letna meja enakomerno 416,67 € | `inrSplit` po koledarskih letih, vnos »Mesec odprtja INR« | ZINR, 5. člen; MF pojasnila |
+| P4 | Ni bilo omejitve 150.000 € | `INR_LIFE` | ZINR, 5. člen |
+| P5 | Ilirika INR: manjkala poravnava 6 € na nakup; zaračunan KDD 4,80 €, ki se pri samo tujih VP ne zaračuna; manjkala ležarina tujega skrbnika | `ILI` | Ilirika, tipski primeri stroškov (cenik 5. 3. 2026) |
+| P6 | IBKR samo fiksni cenik | Fiksni in stopnjevani, izbere cenejšega | IBKR Irska |
+| P7 | Sava Infond: začetni vložek vedno 3 %, ni lestvice | Lestvica enkratnih vplačil in pravilo nad 100.000 € | infond.si |
+| P8 | Tabela provizij je IBKR računala na znesek, omejen z mejo INR | IBKR na `c × f` | – |
+| P9 | Razmiki in opomba v razdelku »Pogostost« niso upoštevali začetnega vložka; podvojeni izračuni | Uporaba rezultatov `runAll` | – |
+| P10 | Ni bilo inflacije | Vnos inflacije, stolpec »V današnjih evrih« | ECB cilj 2 % |
+| P11 | Trditev, da trije ETF-ji »pokrijejo razviti svet« | Tabela regij proti FTSE All-World | FTSE Russell factsheet 30. 10. 2026 |
+| P12 | Ilirika Global »TER 1,29 %, okoli 6.000 € manj« brez vira | Nadomeščeno s preverjenimi podatki o skladu WORLD (od 28. 7. 2026, upravljavska provizija 0,60 %) | Ilirika, Ljubljanska borza |
+| P13 | Viri brez datumov, nekateri podatki brez vira | Tabela virov z datumom, oznake »nepreverjeno« | – |
+| P14 | Statični začetni znesek 13.383 € | Polje se napolni iz izračuna | – |
+
+**Preverjeno in ohranjeno:** 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
+
+**Odprte težave in nepreverjeni podatki:**
 
 | # | Področje | Težava | Posledica |
 | --- | --- | --- | --- |
-| 1 | Model INR | Ni omejitve 150.000 € skupaj | Pri vložku nad 417 € na mesec in obdobju 28 let ali več model v INR dovoli več, kot zakon |
-| 2 | Model INR | Ni dodatnih 5.000 € za slovenske izdajatelje | Ni možno modelirati večjih vplačil v INR |
-| 3 | Model INR | Prvo leto = prvih 12 mesecev, zakon pa šteje koledarsko leto odprtja | Pri odprtju pozno v letu model preceni prvo leto |
-| 4 | Model INR | Pri `c` nad 1.666,67 € in brez začetnega vložka ni opombe o presežku v prvem letu | Uporabnik ne vidi, da je del vplačil na Trading212 |
-| 5 | Model ETF | Košarica treh ETF-jev je modelirana kot en ETF; ni celih enot (whole shares) in ni rotacije »en ETF na nakup« | Pri majhnih zneskih in IBKR (cele enote) je model optimističen |
-| 6 | Model OTP | Najmanjša skrbnina 6 € je računana na celoten račun; ni preverjeno, ali velja za vsak vrednostni papir | Možno podcenjena skrbnina pri treh ETF-jih |
-| 7 | Podatki Ilirika | Stroški za tuje trge v INR niso preverjeni na spletu (PDF cenika ni berljiv) | Ilirika INR je v rezultatih morda nepravilno na prvem mestu |
-| 8 | Podatki Ilirika Modro | Predpostavka, da Modro varčevanje drži ETF-je s TER 0,05 %, ni preverjena | Rezultat za Modro je lahko previsok |
-| 9 | Model Sava Infond | En TER 2,5 % za vse sklade; popusti na vstopno provizijo za večje zneske niso upoštevani | Približek |
-| 10 | Model splošno | Enak donos za vse; dejanski zaostanek skladov za trgom je bil 1,6–4,7 točke na leto, več kot TER | Kalkulator razliko do skladov podcenjuje |
-| 11 | Model splošno | Ni inflacije, nihanja, delnih dvigov, davka na dividende ali pobota izgub | Rezultati so nominalni in poenostavljeni |
-| 12 | Podatki | Razpoložljivost ETF-jev na Trading212 (košarica in lestvica 15 let) ni preverjena | Bralec mora preveriti sam (na strani je opomba) |
-| 13 | Podatki | Ceniki in donosi so zapisani v kodi in veljajo za november 2026 oziroma 31. 12. 2025 | Potrebna ročna letna posodobitev |
-| 14 | Vsebina | Tabela 10-letnih donosov (extraETF, november 2026) in razdelek 15-letnih donosov uporabljata različni obdobji in vira | Lahko zmede bralca |
-| 15 | Vsebina | Statične številke: naslov `h1`, kartice »Kaj si zapomniti«, uvod v tabelo »Isti trg«, začetno besedilo v `slabV`/`slabS` (13.383 € namesto izračunanih 13.384 €) | Veljajo le za privzete vnose |
-| 16 | Kalkulator | Najmanjši mesečni vložek je 25 € | Ni možno izračunati samo enkratnega vložka |
-| 17 | Kalkulator | Graf `ch2` in ploščice razmikov upoštevajo samo mesečni vložek (brez začetnega); os `ch2` gre do 1.000 €, vnos do 5.000 € | Delno neskladje z glavnim izračunom |
-| 18 | Kalkulator | Tabela provizij uporablja znesek, omejen z mejo INR, tudi za IBKR | Pri IBKR nad 417 € prikaz ni točen (na strani je opomba) |
-| 19 | Koda | `renderText()` ponovno izračuna `freqInr` in `freqIb` (dvakrat za vsakega); drsniki nimajo zamika (debounce); `data2()` ob spremembi `Y` ali `g` izvede okoli 720 simulacij | Lahko počasno na starejših telefonih; ni bilo izmerjeno |
-| 20 | Dostopnost | Grafa sta SVG z `role="img"` in `aria-label`; okence z vrednostmi deluje samo z miško ali dotikom; za `ch2` ni tabelnega prikaza | Slabša dostopnost s tipkovnico in bralniki zaslona |
-| 21 | Zasebnost | Javna stran naloži pisavo z Google Fonts | Zunanji zahtevek do Googla |
-| 22 | Vzdrževanje | Dve različici se usklajujeta ročno; ni testov; `README.md` je skoraj prazen; ni licence | Tveganje za neskladje in napake ob spremembah |
+| 1 | Podatki Ilirika | Odstotek vzdrževanja stanj (0,0096 % ali 0,054 % po FinPortal), 0,05 % tujega partnerja in izplačilo 1,20 € niso potrjeni v uradnem ceniku (PDF ni berljiv) | Pri velikih zneskih je skrbnina lahko podcenjena |
+| 2 | Podatki OTP | Tuji partner (0,02 %, najmanj 10 €) in izplačilo 1,9 % sta iz primerjalnikov, ne iz izvlečka cenika; ali se fiksni del 12 € (domači VP pri KDD) zaračuna tudi brez domačih VP, ni jasno | Možna manjša napaka |
+| 3 | IBKR stopnjevani | Uporabljena borzna tarifa Xetra za standardna naročila; za »retail« naročila je lahko nižja ali je ni | Stopnjevani cenik je morda nekoliko precenjen |
+| 4 | Sava Infond | Ali se pri sredstvih nad 100.000 € 50 % popust varčevalnega načrta prišteje lestvici, ni jasno; uporabljen je nižji od obeh | Možna manjša napaka |
+| 5 | Model ETF | Košarica treh ETF-jev je en ETF; ni celih enot in ni rotacije | Pri majhnih zneskih optimistično |
+| 6 | Ilirika Modro | TER ETF-jev v portfelju ni preverjen (v izračunu 0,05 %); če Modro vlaga v sklad WORLD, so stroški višji | Rezultat za Modro je lahko previsok |
+| 7 | Model splošno | Enak donos za vse; dejanski zaostanek skladov za trgom je bil 1,6–4,7 točke na leto | Razlika do skladov podcenjena |
+| 8 | Model splošno | Ni nihanja, delnih dvigov, obresti na gotovino, spreada, davka na tuje dividende v skladih | Poenostavljeno |
+| 9 | INR | Posebni podračun (5.000 € za slovenske naložbe) ni modeliran; predlog novele ZINR (Vlada 26. 11. 2026: 40.000 / 20.000 / 300.000 €) ni upoštevan, ker še ni sprejet | Ob sprejetju novele posodobi `INR_FIRST`, `INR_YEAR`, `INR_LIFE` |
+| 10 | Podatki | Tabela 10-letnih donosov (extraETF) ni bila ponovno preverjena in ima drugo obdobje kot 15-letna primerjava; ostali 15-letni donosi niso bili posamično ponovno preverjeni | Označeno na strani |
+| 11 | Podatki | Razpoložljivost ETF-jev na Trading212 ni preverjena | Opomba na strani |
+| 12 | Kalkulator | Najmanjši mesečni vložek je 25 €; graf `ch2` brez začetnega vložka in do 1.000 € | – |
+| 13 | Koda | Drsniki brez zamika (debounce); `data2()` ob spremembi `Y`, `g` ali `om` izvede okoli 1.000 simulacij | Lahko počasno na starejših telefonih |
+| 14 | Dostopnost | Grafa nimata tabelnega prikaza; okence deluje samo z miško ali dotikom | – |
+| 15 | Zasebnost | Pisava z Google Fonts | Zunanji zahtevek |
+| 16 | Vzdrževanje | Ceniki so zapisani v kodi; ni licence; Claude artefakt ni usklajen | Ročna letna posodobitev |
 
 ## 10. Načrt nadaljnjega razvoja
 
-Nič od spodaj naštetega še ni implementirano. Vrstni red je predlog: najprej pravilnost in vzdrževanje, nato nove funkcije, na koncu izboljšave uporabniške izkušnje. Pred vsako spremembo številk preveri cenik ponudnika in posodobi vir ter datum na strani.
+Nič od spodaj naštetega še ni implementirano (implementirano je opisano v razdelkih 2–9). Pred vsako spremembo številk preveri cenik ponudnika in posodobi vir ter datum na strani in v tabeli virov.
 
 **Prednost 1: pravilnost in vzdrževanje**
 
-- [ ] V repozitorij dodaj ta dokument (`HANDOFF.md`) in `CLAUDE.md` (pripravljeno 28. 11. 2026; preveri, ali sta že v repozitoriju).
+- [x] `HANDOFF.md` in `CLAUDE.md` v repozitoriju (28. 11. 2026).
+- [x] Testi modela (`tests/model.test.js`, 28. 11. 2026).
 - [ ] Odloči, ali je GitHub edini vir ali se vzdržuje tudi Claude artefakt (odprto vprašanje za uporabnika).
-- [ ] Izloči podatke iz kode: cenike (`OTP`, `ILI`, `ibFee`, `ETF_TER`, Infond) in donose (`RET`, `PAIRS`) v en objekt ali datoteko JSON z virom in datumom za vsako vrednost.
-- [ ] Dodaj teste modela (Node.js) z referenčnimi vrednostmi iz razdelka 4, preden spremeniš karkoli v `normal`, `inrSim`, `ibkr`, `modro`, `withCap` ali `runAll`.
-- [ ] Preveri stroške Ilirike za tuje ETF-je v INR (tuji trg, skrbnina tujih VP) in po potrebi popravi `ILI`.
-- [ ] Preveri, ali Ilirika Modro varčevanje lahko drži poceni ETF-je, in popravi `modro()` ali opis.
-- [ ] Preveri, ali so SPYL, LYP6 in LCUJ ter ETF-ji iz lestvice 15 let na voljo na Trading212.
-- [ ] V model INR dodaj omejitev 150.000 € in opombo za presežek v prvem letu brez začetnega vložka.
-- [ ] Statične številke (naslov, kartice, uvod v tabelo »Isti trg«) označi kot »pri 100 € na mesec, 20 let, 8 %« ali jih računaj dinamično.
-- [ ] Po 1. 1. 2027 posodobi 15-letno obdobje na 2012–2026 (fynup, strani Sava Infond).
+- [ ] Pridobi berljiv uradni cenik Ilirike za INR in potrdi vzdrževanje stanj, tujega partnerja in izplačilo.
+- [ ] Potrdi OTP provizijo tujega partnerja in izplačilo v celotnem ceniku (točka 2.2).
+- [ ] Preveri, v kaj vlaga Ilirika Modro varčevanje, in popravi `modro()`.
+- [ ] Preveri razpoložljivost ETF-jev na Trading212.
+- [ ] Ko bo novela ZINR sprejeta (40.000 / 20.000 / 300.000 €, ukinitev posebnega podračuna), posodobi konstante `INR_*`, besedila in vire; predvidi tudi prehodno določbo za že odprte račune.
+- [ ] Po 1. 1. 2027 posodobi 15-letno obdobje na 2012–2026 in na novo preveri vse donose.
+- [ ] Odloči o tabeli 10-letnih donosov: preveri in uskladi ali odstrani.
+- [ ] Izloči cenike in donose v en objekt z virom in datumom za vsako vrednost.
 
 **Prednost 2: nove funkcije**
 
-- [ ] Način z zgodovinskimi mesečnimi donosi (simulacija na dejanskih tečajih zadnjih 10 ali 15 let, s padci, npr. 2020 in 2022). Ponujeno v pogovoru, ni bilo naročeno.
-- [ ] Izbira za realne vrednosti (inflacija).
+- [ ] Način z zgodovinskimi mesečnimi donosi (s padci, npr. 2020 in 2022).
 - [ ] Scenarij dviga pred 15 leti in delnih dvigov v INR.
-- [ ] Izbira »en ETF za cel svet« (npr. VWCE, TER 0,14 %) za Trading212 in IBKR namesto treh ETF-jev.
+- [ ] Izbira »en ETF za cel svet« (VWCE, TER 0,14 %) za Trading212 in IBKR.
 - [ ] Mesečni vložek 0 €, ko je vpisan začetni vložek.
-- [ ] Dodatnih 5.000 € na leto za slovenske izdajatelje v INR.
-- [ ] Odločitev o tabeli 10-letnih donosov: odstraniti ali uskladiti z obdobjem 15-letnih donosov.
 
 **Prednost 3: uporabniška izkušnja in tehnika**
 
-- [ ] Zamik (debounce) pri drsnikih in odstranitev podvojenih klicev `freqInr` in `freqIb` v `renderText()`.
-- [ ] Dostopnost grafov: tabelni prikaz za `ch2`, upravljanje okenca s tipkovnico.
-- [ ] Pisava Manrope lokalno v repozitoriju namesto Google Fonts.
-- [ ] Povezava za deljenje z vnosi v naslovu (npr. `#c100-L0-Y20-g8`).
-- [ ] Izpolnjen `README.md` (namen, kako objaviti, viri) in licenca.
+- [ ] Zamik (debounce) pri drsnikih.
+- [ ] Dostopnost grafov: tabelni prikaz, upravljanje okenca s tipkovnico.
+- [ ] Pisava Manrope lokalno.
+- [ ] Povezava za deljenje z vnosi v naslovu.
+- [ ] Licenca.
 
 ## Viri
 

@@ -43,6 +43,7 @@ p{margin:0 0 12px;max-width:68ch}
 .field output{font-weight:800;white-space:nowrap}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 input[type=number]{font:inherit;font-size:16px;font-weight:700;width:120px;height:44px;padding:0 10px;border:1px solid var(--axis);border-radius:6px;background:var(--bg);color:var(--ink)}
+select{font:inherit;font-size:16px;font-weight:700;height:44px;padding:0 10px;border:1px solid var(--axis);border-radius:6px;background:var(--bg);color:var(--ink);min-width:160px}
 input[type=range]{width:100%;height:32px;accent-color:var(--ink);margin:0}
 button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 10px;border:1px solid var(--axis);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
 button:hover{background:var(--panel)}
@@ -117,7 +118,7 @@ details{margin-top:18px;border-top:1px solid var(--rule);padding-top:10px}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
 .sbar{display:none}
 @media(max-width:900px){.calc{grid-template-columns:minmax(0,1fr)}.chartbox{order:-1}.split{grid-template-columns:minmax(0,1fr)}.sbar{display:block;position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;padding:8px 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:600px){#fig1{min-height:320px}#feeT th:last-child,#feeT td:last-child{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td.n{text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;white-space:normal}.stack td.name{display:block;font-size:15px;padding-bottom:4px}.stack td.name::before{content:none}.br{grid-template-columns:minmax(0,1fr) auto}.br .t{grid-column:1/-1;grid-row:2}.fig{min-height:320px}.fr{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}}
+@media(max-width:600px){#fig1{min-height:320px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td.n{text-align:left}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;white-space:normal}.stack td.name{display:block;font-size:15px;padding-bottom:4px}.stack td.name::before{content:none}.br{grid-template-columns:minmax(0,1fr) auto}.br .t{grid-column:1/-1;grid-row:2}.fig{min-height:320px}.fr{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:no-preference){.br .t i,.fr .t i{transition:width .35s ease}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -128,8 +129,8 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <header class="band" style="padding-bottom:0">
 <div class="wrap">
 <h1>Poceni ETF-ji v 20 letih prinesejo tretjino več kot vzajemni skladi</h1>
-<p class="lead">Primerjava šestih načinov mesečnega vlaganja v delnice v Sloveniji. Pri Trading212, Interactive Brokers, OTP INR in Ilirika INR so v izračunu isti trije poceni ETF-ji, zato se razlikujejo le stroški ponudnika in davki. Vsem je pripisan enak donos trga. Vpiši svoj mesečni znesek in začetni vložek ter poglej, kaj ti ostane. Spodaj so še dejanski donosi ETF-jev in skladov v zadnjih 15 letih.</p>
-<p class="small" style="margin-top:4px">Pripravljeno s pomočjo umetne inteligence (Claude), ceniki veljajo za november 2026. Ni finančni nasvet.</p>
+<p class="lead">Primerjava šestih načinov mesečnega vlaganja v delnice v Sloveniji. Pri Trading212, Interactive Brokers, OTP INR in Ilirika INR so v izračunu isti trije poceni ETF-ji, zato se razlikujejo le stroški ponudnika in davki. Vsem je pripisan enak donos trga. Vpiši svoj mesečni znesek in začetni vložek ter poglej, kaj ti ostane. Naslov velja za 100&nbsp;€ na mesec in 8&nbsp;% letnega donosa trga. Spodaj so še dejanski donosi ETF-jev in skladov v zadnjih 15 letih.</p>
+<p class="small" style="margin-top:4px">Pripravljeno s pomočjo umetne inteligence (Claude). Ceniki in zakonodaja preverjeni 28. 11. 2026. Ni finančni nasvet.</p>
 </div>
 </header>
 
@@ -138,13 +139,14 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div class="calc">
 <div class="ctl">
 <div class="slab" aria-live="polite">
-<div class="k" id="slabK">Največ ostane pri: Ilirika INR + ETF-ji</div>
-<div class="big" id="slabV">54.228&nbsp;€</div>
-<div class="sub" id="slabS">to je 13.383&nbsp;€ več kot pri možnosti Sava Infond</div>
+<div class="k" id="slabK">Največ ostane pri: …</div>
+<div class="big" id="slabV">–</div>
+<div class="sub" id="slabS">Izračun se nalaga …</div>
+<div class="sub" id="slabR" style="font-weight:500"></div>
 </div>
 <div class="field">
 <label for="c">Mesečni vložek</label>
-<div class="row"><input type="number" id="c" min="25" max="5000" step="25" value="100" inputmode="numeric"><span class="unit">€ na mesec</span></div>
+<div class="row"><input type="number" id="c" min="25" max="5000" step="5" value="100" inputmode="numeric"><span class="unit">€ na mesec</span></div>
 <input type="range" id="cr" min="25" max="1500" step="25" value="100" aria-label="Mesečni vložek, drsnik">
 <div class="row" role="group" aria-label="Hitra izbira zneska">
 <button class="pre" data-v="50">50&nbsp;€</button><button class="pre" data-v="100">100&nbsp;€</button><button class="pre" data-v="250">250&nbsp;€</button><button class="pre" data-v="400">400&nbsp;€</button><button class="pre" data-v="1000">1.000&nbsp;€</button>
@@ -152,7 +154,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 </div>
 <div class="field">
 <label for="L">Začetni vložek <span class="unit">enkratno, na začetku</span></label>
-<div class="row"><input type="number" id="L" min="0" max="500000" step="500" value="0" inputmode="numeric"><span class="unit">€</span></div>
+<div class="row"><input type="number" id="L" min="0" max="500000" step="50" value="0" inputmode="numeric"><span class="unit">€</span></div>
 <input type="range" id="Lr" min="0" max="50000" step="500" value="0" aria-label="Začetni vložek, drsnik">
 </div>
 <div class="field">
@@ -161,9 +163,19 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 </div>
 <div class="field">
 <label for="g">Letni donos trga pred stroški <output id="gv">8,0&nbsp;%</output></label>
-<input type="range" id="g" min="3" max="11" step="0.5" value="8">
+<input type="range" id="g" min="0" max="11" step="0.5" value="8">
 </div>
-<div class="row"><button id="reset">Ponastavi na 100&nbsp;€ na mesec, brez začetnega vložka, 20 let, 8&nbsp;%</button></div>
+<div class="field">
+<label for="inf">Inflacija na leto <output id="infv">2,0&nbsp;%</output></label>
+<input type="range" id="inf" min="0" max="5" step="0.5" value="2">
+<p class="small" style="margin:4px 0 0">Vpliva samo na stolpec »V današnjih evrih«. 2&nbsp;% je srednjeročni cilj ECB.</p>
+</div>
+<div class="field">
+<label for="om">Mesec odprtja INR</label>
+<select id="om"></select>
+<p class="small" style="margin:4px 0 0">V koledarskem letu odprtja INR sprejme do 20.000&nbsp;€, nato do 5.000&nbsp;€ na koledarsko leto. Pri odprtju decembra je prvo leto le en mesec.</p>
+</div>
+<div class="row"><button id="reset">Ponastavi na 100&nbsp;€ na mesec, brez začetnega vložka, 20 let, 8&nbsp;%, inflacija 2&nbsp;%, odprtje januarja</button></div>
 </div>
 
 <div class="chartbox">
@@ -178,7 +190,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 <div class="scroll" style="margin-top:18px">
 <table class="stack" id="res">
-<thead><tr><th>Možnost</th><th class="n">Vplačano</th><th class="n">Vrednost ob koncu</th><th class="n">Prodaja in davek</th><th class="n">Neto v žep</th><th class="n">Zaostanek za najboljšo</th><th>Kako pogosto kupuješ</th></tr></thead>
+<thead><tr><th>Možnost</th><th class="n">Vplačano</th><th class="n">Vrednost pred prodajo</th><th class="n">Prodaja, izplačilo in davek</th><th class="n">Neto v žep</th><th class="n">V današnjih evrih</th><th class="n">Zaostanek za najboljšo</th><th>Kako pogosto kupuješ</th></tr></thead>
 <tbody id="resb"></tbody>
 </table>
 </div>
@@ -193,12 +205,13 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <section class="band" id="na-kratko">
 <div class="wrap">
 <h2>Kaj si zapomniti</h2>
+<p class="small">Številke v tem razdelku veljajo za 100&nbsp;€ na mesec, 20 let in 8&nbsp;% letnega donosa trga pred stroški. Za druge zneske poglej kalkulator.</p>
 <div class="cols five">
-<div><h3>Odločajo stroški</h3><p>Vseh šest možnosti vlaga v delnice velikih podjetij. Letni stroški 2,5&nbsp;% pri vzajemnih skladih v 20 letih pojedo več kot četrtino končnega zneska, pri poceni ETF-jih le 5 do 7&nbsp;%.</p></div>
+<div><h3>Odločajo stroški</h3><p>Vseh šest možnosti vlaga v delnice velikih podjetij. Letni stroški 2,5&nbsp;% pri vzajemnih skladih v 20 letih pojedo več kot četrtino končnega zneska, pri poceni ETF-jih pa skupaj z davkom 5 do 7&nbsp;%.</p></div>
 <div><h3>Isti ETF-ji, podoben rezultat</h3><p>Pri Trading212, IBKR, OTP INR in Ilirika INR so ETF-ji isti. Pri 100&nbsp;€ na mesec se v 20 letih razlikujejo za manj kot 900&nbsp;€. Bolj kot izbira posrednika šteje, da vlagaš v poceni ETF-je.</p></div>
-<div><h3>INR ali navaden račun</h3><p>V INR po 15 letih ni davka, a letno vplačaš največ 5.000&nbsp;€, ETF-jev za cel svet ni in imaš lahko le en račun. Trading212 in IBKR teh omejitev nimata, ob prodaji pa plačaš davek na vplačila zadnjih 15 let.</p></div>
-<div><h3>Kupuj pametno, ne pogosto</h3><p>Kjer ima nakup fiksni del (OTP in Ilirika okoli 10&nbsp;€, IBKR 3&nbsp;€), zbiraj denar in kupuj na nekaj mesecev. Večji kot je vložek, pogosteje se splača kupiti. Na Trading212 nakup nič ne stane.</p></div>
-<div><h3>Udobje se plača</h3><p>Pri Modrem varčevanju Ilirika vlaga namesto tebe, a za to vzame 1,525&nbsp;% na leto. Pri 100&nbsp;€ na mesec to v 20 letih stane okoli 6.500&nbsp;€.</p></div>
+<div><h3>INR ali navaden račun</h3><p>V INR je prvo izplačilo po 15 letih brez davka. V letu odprtja vplačaš največ 20.000&nbsp;€, nato 5.000&nbsp;€ na leto, skupaj največ 150.000&nbsp;€. ETF-jev za cel svet tam ni. Na Trading212 in IBKR teh omejitev ni, ob prodaji pa plačaš davek od vplačil zadnjih 15 let.</p></div>
+<div><h3>Kupuj pametno, ne pogosto</h3><p>Kjer ima nakup fiksni del (OTP najmanj okoli 10&nbsp;€, Ilirika najmanj okoli 16&nbsp;€, IBKR 2 do 3&nbsp;€), zbiraj denar in kupuj na nekaj mesecev. Večji kot je vložek, pogosteje se splača kupiti. Na Trading212 nakup nič ne stane.</p></div>
+<div><h3>Udobje se plača</h3><p>Pri Modrem varčevanju Ilirika vlaga namesto tebe, a za to vzame 1,525&nbsp;% na leto. Pri 100&nbsp;€ na mesec to v 20 letih stane okoli 6.500&nbsp;€ v primerjavi z najcenejšo možnostjo.</p></div>
 </div>
 </div>
 </section>
@@ -212,13 +225,14 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div><dt>ETF</dt><dd>Sklad, ki samodejno kupi vse delnice nekega indeksa. Z njim trguješ na borzi kot z delnico. Ker ga ne vodi ekipa analitikov, je zelo poceni.</dd></div>
 <div><dt>Vzajemni sklad</dt><dd>Sklad, ki ga aktivno upravlja družba, na primer Sava Infond. Enote kupuješ neposredno pri njej. Upravljanje je dražje, a dolgoročno večina aktivnih skladov ne prehiti indeksa.</dd></div>
 <div><dt>TER ali letni stroški sklada</dt><dd>Odstotek, ki ga sklad vsako leto odšteje od tvojega premoženja. Na izpisku ga ne vidiš, pokaže se v nižjem donosu. Pri 10.000&nbsp;€ pomeni TER 0,07&nbsp;% 7&nbsp;€ na leto, TER 2,5&nbsp;% pa 250&nbsp;€.</dd></div>
-<div><dt>Vstopna provizija</dt><dd>Odstotek od vsakega vplačila. Pri Sava Infond s trajnikom je 1,5&nbsp;%, zato se od 100&nbsp;€ naloži 98,52&nbsp;€.</dd></div>
-<div><dt>Provizija za nakup</dt><dd>Plačilo borznemu posredniku za vsak nakup ETF-ja. Pri OTP je del fiksen (najmanj 10&nbsp;€ na borzi Xetra), zato so majhni nakupi dragi.</dd></div>
+<div><dt>Vstopna provizija</dt><dd>Strošek ob vsakem vplačilu v vzajemni sklad. Pri Sava Infond s trajnikom je 1,5&nbsp;% in se obračuna od vrednosti kupljenih enot: od 100&nbsp;€ se naloži 98,52&nbsp;€, provizija pa je 1,48&nbsp;€ (1,5&nbsp;% od 98,52&nbsp;€). Tako računa tudi Infondov dokument s ključnimi informacijami.</dd></div>
+<div><dt>Provizija za nakup</dt><dd>Plačilo borznemu posredniku za vsak nakup ETF-ja. Pri OTP in Iliriki je del fiksen (na borzi Xetra najmanj okoli 10&nbsp;€ oziroma 16&nbsp;€), zato so majhni nakupi dragi.</dd></div>
 <div><dt>Skrbnina</dt><dd>Letni strošek, ki ga posrednik zaračuna za hrambo tvojih vrednostnih papirjev.</dd></div>
 <div><dt>Obrestno obrestovanje</dt><dd>Donos se nalaga naprej in prinaša nov donos. Zato tudi majhna razlika v stroških v 20 letih zraste v desettisoče evrov.</dd></div>
-<div><dt>Davek na dobiček (navaden račun)</dt><dd>Ob prodaji z dobičkom plačaš 25&nbsp;%, po 5 letih 20&nbsp;%, po 10 letih 15&nbsp;% in po 15 letih 0&nbsp;%. Šteje se za vsako vplačilo posebej, zato zadnja vplačila vedno nosijo višji davek.</dd></div>
-<div><dt>INR</dt><dd>Individualni naložbeni račun, na voljo od marca 2026. Dobiček se obdavči šele ob izplačilu (15&nbsp;%), prvo izplačilo po 15 letih od odprtja pa je brez davka.</dd></div>
+<div><dt>Davek na dobiček (navaden račun)</dt><dd>Ob prodaji z dobičkom plačaš 25&nbsp;%, po dopolnjenih 5 letih 20&nbsp;%, po 10 letih 15&nbsp;% in po 15 letih 0&nbsp;%. Šteje se za vsako vplačilo posebej, zato zadnja vplačila vedno nosijo višji davek. Dobiček se zmanjša za normirane stroške (1&nbsp;% nakupne in 1&nbsp;% prodajne vrednosti). Pri tujem posredniku (Trading212, IBKR) napoved Doh-KDVP oddaš sam do 28. februarja naslednjega leta.</dd></div>
+<div><dt>INR</dt><dd>Individualni naložbeni račun, na voljo od 5. marca 2026. Dobiček se obdavči šele ob izplačilu (15&nbsp;% od donosa). Prvo izplačilo po najmanj 15 letih od odprtja je brez davka, prav tako izplačilo, ki je najmanj 15 let po prejšnjem.</dd></div>
 <div><dt>Borzni posrednik</dt><dd>Podjetje, prek katerega kupuješ ETF-je: Trading212, Interactive Brokers (IBKR), OTP ali Ilirika. Isti ETF je pri vseh enak, razlikujejo se provizije in skrbnina.</dd></div>
+<div><dt>Inflacija in realna vrednost</dt><dd>Inflacija pomeni, da cene rastejo in za isti znesek kupiš manj. Kalkulator zato pokaže tudi, koliko bi bil končni znesek vreden v današnjih evrih.</dd></div>
 <div><dt>Akumulacijski ETF (Acc)</dt><dd>Dividende samodejno vloži nazaj. V INR pri OTP je to bolje, ker banka zaračuna provizijo za vsako izplačilo dividend.</dd></div>
 </dl>
 </div>
@@ -229,7 +243,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <h2 id="costH">Koliko pojedo stroški in davki</h2>
 <p id="costP">Primerjava z idealnim primerom brez stroškov in davkov.</p>
 <div class="bars" id="costs" style="margin-top:14px"></div>
-<p class="small" style="margin-top:12px">Dolžina pasu je denar, ki ga zaradi letnih stroškov, provizij, stroškov prodaje in davka nimaš v žepu. Spremeni znesek ali obdobje v kalkulatorju na vrhu.</p>
+<p class="small" style="margin-top:12px">Dolžina pasu je denar, ki ga zaradi letnih stroškov, provizij, čakanja na nakup, stroškov prodaje in davka nimaš v žepu. Zneski so nominalni. Spremeni znesek ali obdobje v kalkulatorju na vrhu.</p>
 </div>
 </section>
 
@@ -238,11 +252,11 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <h2>Kjer nakup nekaj stane, se z večjim vložkom splača kupovati pogosteje</h2>
 <div class="split">
 <div>
-<p>Pri OTP in Iliriki vsak nakup ETF-ja na borzi Xetra stane okoli 0,3&nbsp;% zneska in še najmanj okoli 10&nbsp;€. Pri Interactive Brokers stane 0,05&nbsp;%, a najmanj 3&nbsp;€. Ta fiksni del je enak, ne glede na to, ali kupiš za 100&nbsp;€ ali za 1.000&nbsp;€. Če kupuješ redkeje in z večjimi zneski, manj boli.</p>
+<p>Pri OTP vsak nakup ETF-ja na borzi Xetra stane 0,3&nbsp;% zneska in še najmanj 10&nbsp;€, pri Iliriki 0,3&nbsp;% (najmanj 1&nbsp;€) in še najmanj 15&nbsp;€. Pri Interactive Brokers stane 0,05&nbsp;%, a najmanj 3&nbsp;€ (fiksni cenik) ali okoli 2,20&nbsp;€ (stopnjevani cenik). Ta fiksni del je enak, ne glede na to, ali kupiš za 100&nbsp;€ ali za 1.000&nbsp;€. Če kupuješ redkeje in z večjimi zneski, manj boli.</p>
 <p>A tudi čakanje ima ceno: denar, ki leži na računu, ne raste. Najboljši razmik med nakupi je tam, kjer sta oba stroška v ravnotežju. Večji kot je mesečni vložek, manjši delež je fiksni strošek, zato je najboljši razmik krajši.</p>
 <p>Na Trading212 nakup ni plačljiv, zato je tam najbolje kupiti takoj, vsak mesec.</p>
 <div class="scroll" style="margin-top:6px">
-<table id="feeT"><thead><tr><th>Razmik</th><th class="n">Nakup</th><th class="n">OTP</th><th class="n">Ilirika</th><th class="n">IBKR</th><th class="n">Čakanje</th></tr></thead><tbody id="feeB"></tbody></table>
+<table id="feeT" class="stack"><thead><tr><th>Razmik</th><th class="n">Nakup</th><th class="n">OTP</th><th class="n">Ilirika</th><th class="n">IBKR fiksni</th><th class="n">IBKR stopnjevani</th><th class="n">Izgubljen donos zaradi čakanja</th></tr></thead><tbody id="feeB"></tbody></table>
 </div>
 <p class="small" style="margin-top:8px" id="feeNote"></p>
 </div>
@@ -250,7 +264,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <h3>Najboljši razmik med nakupi glede na mesečni vložek</h3>
 <div class="legend"><span><i class="sw" style="background:var(--s4)"></i>OTP INR</span><span><i class="sw" style="background:var(--s5)"></i>Ilirika INR</span><span><i class="sw" style="background:var(--s6)"></i>Interactive Brokers</span></div>
 <div class="fig short" id="fig2"><svg id="ch2" role="img" aria-label="Najboljši razmik med nakupi glede na mesečni vložek"></svg></div>
-<p class="small" style="margin:6px 0 0">V INR po prvem letu ne gre več kot 417&nbsp;€ na mesec (5.000&nbsp;€ na leto), zato se razmik pri OTP in Iliriki ne krajša več. IBKR te omejitve nima, zato pri višjih zneskih pride do nakupa vsak mesec.</p>
+<p class="small" style="margin:6px 0 0">Graf velja brez začetnega vložka. V INR po letu odprtja ne gre več kot 5.000&nbsp;€ na leto (povprečno 417&nbsp;€ na mesec), zato se razmik pri OTP in Iliriki ne krajša več. IBKR te omejitve nima, zato pri višjih zneskih pride do nakupa vsak mesec.</p>
 </div>
 </div>
 <div class="cols" style="margin-top:28px">
@@ -266,26 +280,27 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <h2>Šest možnosti na enem mestu</h2>
 <div class="scroll">
 <table class="stack">
-<thead><tr><th>Možnost</th><th>Kaj kupuješ</th><th>Letni stroški</th><th>Ob vplačilu ali nakupu</th><th>Davek</th><th>Za in proti</th></tr></thead>
+<thead><tr><th>Možnost</th><th>Kaj kupuješ</th><th>Letni stroški</th><th>Ob vplačilu, nakupu ali izplačilu</th><th>Davek</th><th>Za in proti</th></tr></thead>
 <tbody>
-<tr><td class="name"><i class="sw" style="background:var(--s1)"></i>Trading212 (navaden račun)</td><td>Tri ETF-je: SPYL, Stoxx Europe 600, MSCI Japan</td><td>TER 0,05&nbsp;% (tehtano); brez skrbnine</td><td>Brez provizij; nakazilo z bančnim prenosom je brezplačno</td><td>25&nbsp;% do 0&nbsp;%, za vsako vplačilo posebej</td><td>Brez stroškov nakupa, kupuješ lahko vsak mesec. Davek na vplačila zadnjih 15 let, napoved oddaš sam.</td></tr>
-<tr><td class="name"><i class="sw" style="background:var(--s6)"></i>Interactive Brokers (navaden račun)</td><td>Iste tri ETF-je</td><td>TER 0,05&nbsp;%; brez skrbnine</td><td>0,05&nbsp;% na nakup, najmanj 3&nbsp;€ (fiksni cenik)</td><td>25&nbsp;% do 0&nbsp;%, za vsako vplačilo posebej</td><td>Velik izbor borz in ETF-jev. Pri majhnih zneskih je 3&nbsp;€ opazen strošek, napoved oddaš sam.</td></tr>
-<tr><td class="name"><i class="sw" style="background:var(--s4)"></i>OTP INR</td><td>Iste tri ETF-je</td><td>TER 0,05&nbsp;%; skrbnina 0,0996&nbsp;% (najmanj 6&nbsp;€ na leto)</td><td>0,3&nbsp;% + najmanj 10&nbsp;€ na nakup; izplačilo 1,9&nbsp;% (4–120&nbsp;€)</td><td>INR: 0&nbsp;% po 15 letih</td><td>Po 15 letih brez davka, davke uredi banka. Višja skrbnina in izplačilo kot pri Iliriki.</td></tr>
-<tr><td class="name"><i class="sw" style="background:var(--s5)"></i>Ilirika INR</td><td>Iste tri ETF-je</td><td>TER 0,05&nbsp;%; vodenje 0,0096&nbsp;% (najmanj 8,40&nbsp;€) + KDD 4,80&nbsp;€ na leto</td><td>0,3&nbsp;% (najmanj 1&nbsp;€) + tuji trg 6&nbsp;€ in 0,05&nbsp;% (najmanj 9&nbsp;€); izplačilo 1,20&nbsp;€</td><td>INR: 0&nbsp;% po 15 letih</td><td>Najnižje vodenje med INR, nakup podobno drag kot pri OTP. Stroške za tuje ETF-je preveri pri Iliriki.</td></tr>
-<tr><td class="name"><i class="sw" style="background:var(--s3)"></i>Ilirika Modro varčevanje (INR)</td><td>Podobne ETF-je, izbira jih Ilirika</td><td>1,525&nbsp;% upravljanje (1,25&nbsp;% + DDV) + TER ETF-jev</td><td>0,12&nbsp;% na transakcijo; najmanj 50&nbsp;€ na mesec</td><td>INR: 0&nbsp;% po 15 letih</td><td>Vse naredijo namesto tebe. Upravljanje stane okoli 30-krat več kot ETF-ji.</td></tr>
-<tr><td class="name"><i class="sw" style="background:var(--s2)"></i>Sava Infond (trajnik pri OTP)</td><td>Aktivno upravljani vzajemni skladi</td><td>TER okoli 2,5&nbsp;%</td><td>Vstopna provizija 1,5&nbsp;% (trajnik 25–1.000&nbsp;€), izstopna 0&nbsp;%</td><td>25&nbsp;% do 0&nbsp;%, za vsako vplačilo posebej</td><td>Enostavno, vse prek banke. Daleč najdražje.</td></tr>
+<tr><td class="name"><i class="sw" style="background:var(--s1)"></i>Trading212 (navaden račun)</td><td>Tri ETF-je: SPYL, LYP6, LCUJ</td><td>TER 0,05&nbsp;% (tehtano); brez skrbnine</td><td>Brez provizij; bančno nakazilo brezplačno; menjava valute 0,15&nbsp;% (ETF-ji v izračunu kotirajo v evrih, zato je ni)</td><td>25&nbsp;% do 0&nbsp;% za vsako vplačilo posebej; napoved Doh-KDVP oddaš sam do 28. februarja</td><td>Brez stroškov nakupa, kupuješ lahko vsak mesec. Davek na vplačila zadnjih 15 let.</td></tr>
+<tr><td class="name"><i class="sw" style="background:var(--s6)"></i>Interactive Brokers (navaden račun)</td><td>Iste tri ETF-je</td><td>TER 0,05&nbsp;%; brez skrbnine</td><td>Fiksni cenik: 0,05&nbsp;%, najmanj 3&nbsp;€. Stopnjevani: 0,05&nbsp;% (1,25–29&nbsp;€) + borza in kliring, pri majhnih nakupih okoli 2,20&nbsp;€. Izračun vzame cenejšega.</td><td>25&nbsp;% do 0&nbsp;% za vsako vplačilo posebej; napoved Doh-KDVP oddaš sam</td><td>Velik izbor borz in ETF-jev. Pri majhnih zneskih je 2 do 3&nbsp;€ na nakup opazen strošek.</td></tr>
+<tr><td class="name"><i class="sw" style="background:var(--s4)"></i>OTP INR</td><td>Iste tri ETF-je</td><td>TER 0,05&nbsp;%; skrbnina tujih VP 0,0996&nbsp;% (skupaj najmanj 6&nbsp;€ na leto); vodenje INR brez nadomestila</td><td>0,3&nbsp;% + tuji partner 0,02&nbsp;% (najmanj 10&nbsp;€) na nakup ali prodajo; izplačilo 1,9&nbsp;% (4–120&nbsp;€)*</td><td>INR: 15&nbsp;% od donosa, prvo izplačilo po 15 letih 0&nbsp;%</td><td>Davke uredi banka. Višja skrbnina in izplačilo kot pri Iliriki, cenejši majhni nakupi.</td></tr>
+<tr><td class="name"><i class="sw" style="background:var(--s5)"></i>Ilirika INR</td><td>Iste tri ETF-je</td><td>TER 0,05&nbsp;%; vzdrževanje stanj najmanj 8,40&nbsp;€ na leto + ležarina tujega skrbnika okoli 0,01&nbsp;%</td><td>0,3&nbsp;% (najmanj 1&nbsp;€) + tuji partner (najmanj 9&nbsp;€) + poravnava 6&nbsp;€, torej najmanj okoli 16&nbsp;€ na nakup; izplačilo 1,20&nbsp;€*</td><td>INR: 15&nbsp;% od donosa, prvo izplačilo po 15 letih 0&nbsp;%</td><td>Nizka skrbnina in izplačilo, a najdražji majhni nakupi. Pri samo tujih VP Ilirika ne zaračuna stroškov KDD.</td></tr>
+<tr><td class="name"><i class="sw" style="background:var(--s3)"></i>Ilirika Modro varčevanje (INR)</td><td>ETF-je, ki jih izbira Ilirika</td><td>1,525&nbsp;% upravljanje (1,25&nbsp;% + DDV) + stroški ETF-jev (nepreverjeno, v izračunu 0,05&nbsp;%)</td><td>0,12&nbsp;% na transakcijo; najmanj 50&nbsp;€ na mesec; brez vstopnih in izstopnih stroškov</td><td>INR: 15&nbsp;% od donosa, prvo izplačilo po 15 letih 0&nbsp;%</td><td>Vse naredijo namesto tebe. Upravljanje stane okoli 30-krat več kot ETF-ji.</td></tr>
+<tr><td class="name"><i class="sw" style="background:var(--s2)"></i>Sava Infond (trajnik pri OTP)</td><td>Aktivno upravljani vzajemni skladi</td><td>Tekoči stroški okoli 2,5&nbsp;% (npr. Infond ZDA 2,52&nbsp;% za leto 2025)</td><td>Vstopni stroški: trajnik 25–1.000&nbsp;€ 1,5&nbsp;%, enkratna vplačila po lestvici od 3&nbsp;% do 0,25&nbsp;%; izstopnih ni</td><td>25&nbsp;% do 0&nbsp;% za vsako vplačilo posebej</td><td>Enostavno, vse prek banke. Daleč najdražje.</td></tr>
 </tbody>
 </table>
 </div>
+<p class="small" style="margin-top:8px">* Podatek iz primerjalnikov FinPortal.si in Obrestuj.si (november 2026), ki ga v uradnem izvlečku cenika nismo našli. Vsi štirje ponudniki INR v letu 2026 dajejo 50&nbsp;% popusta na posredniško provizijo. Ker je popust začasen, ga izračun ne upošteva.</p>
 </div>
 </section>
 
 <section class="band alt" id="donosi">
 <div class="wrap">
 <h2>V zadnjih 15 letih so največ prinesli ameriški tehnološki ETF-ji</h2>
-<p>Povprečni letni donos v evrih od 1. 1. 2011 do 31. 12. 2025, po odbitih letnih stroških skladov in z vštetimi dividendami. Vstopne provizije, stroški nakupa in davki niso všteti. Za vsak indeks je naveden en ETF. Upoštevani so samo ETF-ji in skladi s celotnimi 15 leti zgodovine, brez ETF-jev z vzvodom.</p>
+<p>Povprečni letni donos v evrih od 1. 1. 2011 do 31. 12. 2025, po odbitih letnih stroških skladov in z vštetimi dividendami. Donosi so nominalni, inflacija ni odšteta. Vstopne provizije, stroški nakupa in davki niso všteti. To so pretekli donosi, ki ne napovedujejo prihodnjih. Za vsak indeks je naveden en ETF. Upoštevani so samo ETF-ji in skladi s celotnimi 15 leti zgodovine, brez ETF-jev z vzvodom.</p>
 <div class="tiles" id="retTiles"></div>
-<p class="small" style="margin-bottom:10px"><span class="refkey"></span>črtkana črta pomeni 8&nbsp;% na leto, privzeti donos trga v kalkulatorju. Ta je pred stroški, donosi spodaj pa so že po stroških skladov.</p>
+<p class="small" style="margin-bottom:10px"><span class="refkey"></span>črtkana črta pomeni 8&nbsp;% na leto, privzeti donos trga v kalkulatorju. To je predpostavka pred stroški, donosi spodaj pa so pretekli in že po stroških skladov.</p>
 <div class="rcols" id="retCols"></div>
 <h3 style="margin-top:30px">Isti trg: Sava Infond proti ETF-ju</h3>
 <p>Pri vseh šestih trgih je ETF prinesel več. Razlika je največja pri ZDA, kjer je sklad zaostal skoraj 5 odstotnih točk na leto.</p>
@@ -305,7 +320,8 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <li>Donosi Sava Infond so po letnih stroških okoli 2,5&nbsp;%. Vstopna provizija od 1,5 do 3&nbsp;% jih še zmanjša.</li>
 <li>Vsi ETF-ji iz prvega stolpca so na voljo pri Interactive Brokers. Na Trading212 je izbor manjši, zato posamezen ETF preveri v aplikaciji.</li>
 <li>Stolpec INR vsebuje ETF-je z OTP-jevega seznama za INR. Seznam pri Iliriki se lahko nekoliko razlikuje. Pri INR so izbrani akumulacijski razredi, kjer obstajajo.</li>
-<li>Vira: fynup.at (podatki FWW, letni donosi v evrih) in Sava Infond (spremembe vrednosti enote po koledarskih letih).</li>
+<li>Primerjava v tabeli »Isti trg« je približna. Aktivni sklad lahko vlaga drugače kot indeks (druge države, sektorji, deleži), zato tveganje ni povsem enako. Infond Globalni uravnoteženi je mešani sklad (delnice in obveznice) in ima manjše tveganje kot delniški ETF-ji, zato ga ne primerjaj neposredno z njimi.</li>
+<li>Vira: fynup.at (podatki FWW, letni donosi v evrih) in Sava Infond (spremembe vrednosti enote po koledarskih letih). Pri pregledu 28. 11. 2026 sta bila na fynup.at ponovno preverjena dva podatka (iShares Core S&amp;P 500 14,63&nbsp;%, Invesco Technology 21,02&nbsp;%) in se ujemata. Drugi podatki so povzeti iz prvotne priprave (28. 11. 2026) in niso bili posamično ponovno preverjeni.</li>
 </ul>
 </div>
 </section>
@@ -315,25 +331,43 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <h2>Trije ETF-ji, ki so v izračunu pri vseh ponudnikih</h2>
 <div class="split">
 <div>
-<p>ETF-ji v INR morajo vlagati v podjetja iz EU, EGP ali držav OECD, zato ETF-ji za cel svet (npr. VWCE) tam niso na voljo. Za pošteno primerjavo so pri vseh štirih ponudnikih uporabljeni isti trije ETF-ji, ki skupaj pokrijejo razviti svet:</p>
+<p>ETF-ji v INR morajo vlagati v podjetja iz EU, EGP ali držav OECD, zato ETF-ji za cel svet (npr. VWCE) tam niso na voljo. Za pošteno primerjavo so pri vseh štirih ponudnikih uporabljeni isti trije ETF-ji. Pokrijejo ZDA, Evropo in Japonsko, ne pa celega sveta.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>ETF (oznaka na Xetri)</th><th>ISIN</th><th>Indeks</th><th>Domicil</th><th class="n">Delež</th><th class="n">TER</th></tr></thead>
+<tbody>
+<tr><td class="name">State Street SPDR S&amp;P 500 UCITS ETF (Acc) (SPYL)</td><td>IE000XZSV718</td><td>S&amp;P 500, ZDA</td><td>Irska</td><td class="n">70&nbsp;%</td><td class="n">0,03&nbsp;%</td></tr>
+<tr><td class="name">Amundi Core STOXX Europe 600 UCITS ETF Acc (LYP6)</td><td>LU0908500753</td><td>STOXX Europe 600, Evropa z VB in Švico</td><td>Luksemburg</td><td class="n">20&nbsp;%</td><td class="n">0,07&nbsp;%</td></tr>
+<tr><td class="name">Amundi Core MSCI Japan UCITS ETF Acc (LCUJ)</td><td>LU1781541252</td><td>MSCI Japan</td><td>Luksemburg</td><td class="n">10&nbsp;%</td><td class="n">0,12&nbsp;%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small" style="margin-top:8px">Vsi trije so akumulacijski (dividende vložijo nazaj) in na Xetri kotirajo v evrih. Osnovna valuta SPYL je USD, LCUJ pa JPY, zato je vrednost v evrih odvisna od tečaja. SPYL se je do 19. 2. 2026 imenoval SPDR S&amp;P 500 UCITS ETF (Acc). Viri: State Street in Amundi factsheet (31. 10. 2026), indexfonds.eu (LCUJ, 20. 11. 2026).</p>
+<h3 style="margin-top:20px">Katere regije pokrijejo in katere manjkajo</h3>
 <div class="scroll">
 <table>
-<thead><tr><th>ETF (oznaka na Xetri)</th><th class="n">Delež</th><th class="n">TER</th><th>Pokrije</th></tr></thead>
+<thead><tr><th>Regija</th><th class="n">Košarica v izračunu</th><th class="n">FTSE All-World (30. 10. 2026)</th></tr></thead>
 <tbody>
-<tr><td class="name">SPDR S&amp;P 500 Acc (SPYL)</td><td class="n">70&nbsp;%</td><td class="n">0,03&nbsp;%</td><td>ZDA</td></tr>
-<tr><td class="name">Amundi Core Stoxx Europe 600 Acc (LYP6)</td><td class="n">20&nbsp;%</td><td class="n">0,07&nbsp;%</td><td>Evropa z VB in Švico</td></tr>
-<tr><td class="name">Amundi Core MSCI Japan Acc (LCUJ)</td><td class="n">10&nbsp;%</td><td class="n">0,12&nbsp;%</td><td>Japonska</td></tr>
+<tr><td>ZDA</td><td class="n">70&nbsp;%</td><td class="n">62,7&nbsp;%</td></tr>
+<tr><td>Evropa (z VB in Švico)</td><td class="n">20&nbsp;%</td><td class="n">okoli 13,7&nbsp;%</td></tr>
+<tr><td>Japonska</td><td class="n">10&nbsp;%</td><td class="n">5,9&nbsp;%</td></tr>
+<tr><td>Kanada</td><td class="n">0&nbsp;%</td><td class="n">3,1&nbsp;%</td></tr>
+<tr><td>Južna Koreja (pri FTSE razvit trg)</td><td class="n">0&nbsp;%</td><td class="n">2,3&nbsp;%</td></tr>
+<tr><td>Avstralija</td><td class="n">0&nbsp;%</td><td class="n">1,6&nbsp;%</td></tr>
+<tr><td>Drugi razviti trgi (Hongkong, Izrael, Singapur …)</td><td class="n">0&nbsp;%</td><td class="n">okoli 1,1&nbsp;%</td></tr>
+<tr><td>Trgi v razvoju (Tajvan, Kitajska, Indija …)</td><td class="n">0&nbsp;%</td><td class="n">9,6&nbsp;%</td></tr>
 </tbody>
 </table>
 </div>
 <ul style="margin-top:12px">
-<li>Tehtani TER je okoli 0,05&nbsp;%. Skupaj pokrijejo okoli 82&nbsp;% indeksa All-World.</li>
-<li>Vsakič kupi le en ETF, in sicer tistega, ki najbolj zaostaja za ciljnim deležem. Tako plačaš eno provizijo, razmerje pa se uravnava samo.</li>
-<li>Trgi v razvoju (okoli 10&nbsp;% sveta: Tajvan, Kitajska, Indija) v INR niso dovoljeni. Ta del lahko ostane na Trading212 ali IBKR, npr. iShares MSCI EM Asia.</li>
-<li>Kanada (TER 0,48&nbsp;%) in Koreja (0,65&nbsp;%) sta na seznamu, a sta pri majhnih deležih predragi. Avstralije na seznamu ni.</li>
-<li>Namesto SPYL lahko vzameš VUAA (TER 0,07&nbsp;%, na trgu od 2019), namesto LCUJ pa iShares Core MSCI Japan IMI (EUNN).</li>
-<li>Na Trading212 in IBKR lahko namesto treh kupiš en ETF za cel svet, npr. VWCE (TER 0,14&nbsp;%), ki vključuje tudi trge v razvoju.</li>
-<li>Ilirika Global (TER 1,29&nbsp;%) z enim nakupom pokrije razviti svet, a pri 100&nbsp;€ na mesec v 20 letih prinese okoli 6.000&nbsp;€ manj.</li>
+<li>Tri regije skupaj predstavljajo okoli 82&nbsp;% indeksa FTSE All-World. Manjka okoli 8&nbsp;% razvitih trgov in okoli 10&nbsp;% trgov v razvoju, zato košarica ni enakovredna globalnemu indeksu (FTSE All-World ali MSCI ACWI).</li>
+<li>Razmerje 70/20/10 ni tržno uteženo. Po tržni vrednosti bi bilo med temi tremi regijami okoli 76&nbsp;% ZDA, 17&nbsp;% Evropa in 7&nbsp;% Japonska. Košarica ima torej manj ZDA in več Evrope in Japonske.</li>
+<li>Izračun obravnava košarico kot en ETF s tehtanim TER okoli 0,05&nbsp;%. V praksi kupiš vsakič en ETF, tistega, ki najbolj zaostaja za ciljnim deležem. Tako plačaš eno provizijo, razmerje pa se uravnava samo.</li>
+<li>Trgi v razvoju v INR niso dovoljeni. Ta del lahko ostane na Trading212 ali IBKR.</li>
+<li>Kanada (TER 0,48&nbsp;%) in Koreja (0,65&nbsp;%) sta na OTP seznamu, a sta pri majhnih deležih predragi. Avstralije na seznamu ni.</li>
+<li>Namesto SPYL lahko vzameš VUAA (TER 0,07&nbsp;%, na trgu od maja 2019), namesto LCUJ pa iShares Core MSCI Japan IMI (EUNN).</li>
+<li>Na Trading212 in IBKR lahko namesto treh kupiš en ETF za cel svet, npr. VWCE (Vanguard FTSE All-World, IE00BK5BQT80, TER 0,14&nbsp;% od 28. 7. 2026), ki vključuje tudi trge v razvoju.</li>
+<li>Ilirika Global UCITS ETF (oznaka WORLD, SI0027400025) vlaga v razvite trge držav OECD prek drugih ETF-jev in kotira na Ljubljanski borzi od 28. 7. 2026. Ilirika navaja upravljavsko provizijo 0,60&nbsp;% na leto. Ker sklad še nima celotnih stroškov za celo leto in nima zgodovine donosov, ga v izračunu ni.</li>
 </ul>
 </div>
 <div>
@@ -353,57 +387,65 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 </tbody>
 </table>
 </div>
-<p class="small" style="margin-top:8px">Vir: extraETF, november 2026. Seznami drugih ponudnikov INR, npr. Ilirike, se lahko nekoliko razlikujejo. Pretekli donosi ne zagotavljajo prihodnjih. Najbolj donosni so bili tudi najbolj nihajoči.</p>
+<p class="small" style="margin-top:8px"><b>Nepreverjeno:</b> številke so povzete iz extraETF (november 2026) in jih pri pregledu 28. 11. 2026 nismo ponovno preverili. Obdobje (10 let do novembra 2026) se razlikuje od 15-letne primerjave v razdelku »Donosi 15 let«, zato številk med tabelama ne primerjaj neposredno. Seznami drugih ponudnikov INR, npr. Ilirike, se lahko nekoliko razlikujejo. Pretekli donosi ne zagotavljajo prihodnjih. Najbolj donosni so bili tudi najbolj nihajoči.</p>
 <h3 style="margin-top:20px">Pravila INR</h3>
 <ul>
-<li>Na osebo je dovoljen en INR. Po enem letu ga lahko preneseš k drugemu ponudniku.</li>
-<li>V koledarskem letu odprtja vplačaš do 20.000&nbsp;€, nato do 5.000&nbsp;€ na leto in dodatnih 5.000&nbsp;€ za slovenske naložbe. Skupaj največ 150.000&nbsp;€.</li>
-<li>Ob izplačilu se plača 15&nbsp;% od donosa. Prvo izplačilo po 15 letih od odprtja je brez davka.</li>
-<li>15 let teče od dneva odprtja, zato je račun smiselno odpreti čim prej.</li>
+<li>INR lahko odpre le enkrat vsak davčni rezident Slovenije. Račun lahko preneseš k drugemu ponudniku, prenos ne šteje za izplačilo.</li>
+<li>V koledarskem letu odprtja vplačaš na osnovni podračun do 20.000&nbsp;€, nato do 5.000&nbsp;€ v vsakem naslednjem koledarskem letu. Neporabljena meja se ne prenaša v naslednje leto. Pri odprtju decembra imaš za 20.000&nbsp;€ čas le do 31. decembra (ZINR, 5. člen).</li>
+<li>Od leta po odprtju lahko na posebni podračun vplačaš še 5.000&nbsp;€ na leto, a samo za naložbe slovenskih izdajateljev. Ker ETF-ji v izračunu niso slovenski, tega izračun ne upošteva.</li>
+<li>Vsa vplačila skupaj ne smejo preseči 150.000&nbsp;€. Omejitev velja za vplačila, ne za vrednost računa.</li>
+<li>Ob izplačilu se plača 15&nbsp;% od donosa (vrednost računa minus vplačila). Brez davka je prvo izplačilo, ki je najmanj 15 let po odprtju, če prej ni bilo izplačil, in vsako izplačilo, ki je najmanj 15 let po prejšnjem (ZDoh-2, 104.b člen). Davek obračuna ponudnik, napovedi ne oddajaš.</li>
+<li>Vlada je 26. 11. 2026 sprejela predlog novele ZINR: 40.000&nbsp;€ v letu odprtja, nato 20.000&nbsp;€ na leto, skupaj 300.000&nbsp;€, ukinitev posebnega podračuna. Državni zbor novele še ni sprejel, zato izračun uporablja veljavne meje.</li>
 </ul>
 </div>
 </div>
 </div>
 </section>
 
-
 <section class="band alt" id="predpostavke">
 <div class="wrap">
 <h2>Predpostavke in viri</h2>
 <div class="split">
 <div>
+<h3>Predpostavke izračuna</h3>
 <ul>
-<li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto). V resnici bodo donosi drugačni in bodo nihali.</li>
-<li>Vplačilo je na začetku vsakega meseca, ob koncu obdobja vse prodaš. Inflacija ni upoštevana.</li>
-<li>Začetni vložek je vplačan in kupljen takoj. Pri Sava Infond je zanj upoštevana vstopna provizija 3&nbsp;% (pri večjih zneskih je lahko nižja). V INR gre v prvem letu največ 20.000&nbsp;€ skupaj z mesečnimi vplačili, presežek je na Trading212.</li>
-<li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, Stoxx Europe 600 20&nbsp;%, MSCI Japan 10&nbsp;%, tehtani TER 0,05&nbsp;%. Ilirika Modro: upravljanje + TER 0,05&nbsp;%.</li>
-<li>Navaden račun (Trading212, IBKR, Sava Infond): davek 25/20/15/0&nbsp;% glede na starost vsakega vplačila. INR: 0&nbsp;% pri obdobju vsaj 15 let, sicer 15&nbsp;% od donosa.</li>
-<li>INR sprejme v prvem letu do 20.000&nbsp;€, nato 5.000&nbsp;€ na leto. Presežek je v izračunu vložen na Trading212 v iste ETF-je. Zakon šteje koledarsko leto odprtja, izračun pa prvih 12 mesecev.</li>
-<li>Trading212: brez provizij in skrbnine; ETF-ji kotirajo v evrih, zato ni menjalnega stroška.</li>
-<li>Interactive Brokers: fiksni cenik za Xetro, 0,05&nbsp;% in najmanj 3&nbsp;€ na naročilo, brez skrbnine. Z delnimi enotami je najmanjša provizija 1,25&nbsp;€.</li>
-<li>OTP INR: provizija 0,3&nbsp;% + najmanj 10&nbsp;€, skrbnina 0,0996&nbsp;% (najmanj 6&nbsp;€), prodaja in izplačilo 1,9&nbsp;% (4–120&nbsp;€).</li>
-<li>Ilirika INR: provizija 0,3&nbsp;% (najmanj 1&nbsp;€), tuji trg 6&nbsp;€ + 0,05&nbsp;% (najmanj 9&nbsp;€), vodenje 0,0096&nbsp;% (najmanj 8,40&nbsp;€) in KDD 4,80&nbsp;€ na leto, izplačilo 1,20&nbsp;€. Cenik za tuje trge na Ilirikini strani trenutno ni berljiv, zato ga pred odločitvijo preveri pri njih.</li>
-<li>Ilirika Modro: 1,25&nbsp;% + DDV na leto, 0,12&nbsp;% na transakcijo. Sava Infond: TER 2,5&nbsp;%, vstopna provizija 1,5&nbsp;%.</li>
-<li>Pri OTP, Iliriki in IBKR je za vsak vložek izbran najboljši razmik nakupov. Stroški bančnega računa niso všteti. Ceniki veljajo za november 2026.</li>
+<li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto). To je predpostavka, ne napoved. V resnici bodo donosi drugačni in bodo nihali, tudi negativno.</li>
+<li>Vplačilo je na začetku vsakega meseca, ob koncu obdobja vse prodaš in izplačaš. Začetni vložek je vplačan in kupljen v prvem mesecu.</li>
+<li>Vsi zneski so nominalni. Stolpec »V današnjih evrih« deli neto znesek z (1 + inflacija)<sup>leta</sup>. Privzeta inflacija 2&nbsp;% je srednjeročni cilj ECB, ne napoved.</li>
+<li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, LYP6 20&nbsp;%, LCUJ 10&nbsp;%, tehtani TER 0,05&nbsp;%, akumulacijski razredi, zato ni dividend. Ilirika Modro: upravljanje + predpostavljeni TER 0,05&nbsp;%.</li>
+<li>Navaden račun (Trading212, IBKR, Sava Infond): vsako vplačilo je svoj lot. Od pozitivne razlike se odštejejo normirani stroški (1&nbsp;% nakupne in 1&nbsp;% prodajne vrednosti, največ do razlike). Morebitne izgube zmanjšajo dobičke istega leta. Stopnja je 25&nbsp;%, po dopolnjenih 5 letih 20&nbsp;%, po dopolnjenih 10 letih 15&nbsp;%, po 15 letih 0&nbsp;%. Vplačilo, ki je ob prodaji staro natanko 5 let, se šteje kot 5 let imetništva.</li>
+<li>INR: v koledarskem letu odprtja do 20.000&nbsp;€, nato 5.000&nbsp;€ na koledarsko leto, skupaj 150.000&nbsp;€. Vplačila nad temi mejami so v izračunu na Trading212 v iste ETF-je. Ob izplačilu 15&nbsp;% od donosa, pri obdobju vsaj 15 let 0&nbsp;%.</li>
+<li>Pri OTP, Iliriki in IBKR je izbran najboljši razmik nakupov (1, 2, 3, 4, 6 ali 12 mesecev). Simulacija upošteva tudi donos, ki ga izgubiš, ker denar do nakupa čaka na računu brez obresti. Pri IBKR je izbran cenejši od obeh cenikov.</li>
+<li>Ni upoštevano: obresti na neinvestiran denar, stroški bančnega računa, razlika med nakupno in prodajno ceno (spread), cele enote ETF-jev, začasni popusti v letu 2026, morebitne spremembe zakonov in cenikov.</li>
 </ul>
+<p class="disc">Stran ni finančni nasvet. Gre za izobraževalni pregled stroškov in pravil, ne za priporočilo za nakup. Vlaganje v delnice nosi tveganje izgube. Pretekli donosi ne zagotavljajo prihodnjih. Izračune in besedila je pripravila umetna inteligenca (Claude), zato lahko vsebujejo napake. Pred odločitvijo preveri cenike ponudnikov in veljavno zakonodajo.</p>
 </div>
 <div>
-<h3>Viri</h3>
-<ul class="small">
-<li><a href="https://www.gov.si/novice/2026-03-05-zaziveli-individualni-nalozbeni-racuni/">gov.si – zaživeli individualni naložbeni računi</a></li>
-<li><a href="https://www.gov.si/novice/2026-05-26-odprtih-ze-10-000-individualnih-nalozbenih-racunov-inr/">gov.si – obdavčitev INR</a></li>
-<li><a href="https://www.otpbanka.si/downloadfile.ashx?fileid=339595">OTP banka – seznam finančnih instrumentov za INR</a></li>
-<li><a href="https://obrestuj.si/inr-primerjalnik">Obrestuj.si – primerjalnik INR</a></li>
-<li><a href="https://www.ilirika.si/ceniki-in-akti">Ilirika – ceniki in akti</a></li>
-<li><a href="https://www.interactivebrokers.ie/en/pricing/commissions-stocks-europe.php">Interactive Brokers – provizije za evropske delnice in ETF-je</a></li>
-<li><a href="https://helpcentre.trading212.com/hc/en-us/articles/11471996799517-What-are-the-fees-in-the-Invest-and-ISAs">Trading212 – stroški računa Invest</a></li>
-<li><a href="https://www.infond.si/fund-prices-and-performance">Sava Infond – tečaji in donosi skladov</a></li>
-<li><a href="https://www.infond.si/infond-tehnologija">Sava Infond – letni donosi skladov (primer: Infond Tehnologija)</a></li>
-<li><a href="https://www.fynup.at/f/ie00b3vssl01">fynup – letni in 15-letni donosi ETF-jev (primer: Invesco Technology)</a></li>
-<li><a href="https://www.nl.vanguard/professional/product/etf/equity/9679/ftse-all-world-ucits-etf">Vanguard – FTSE All-World, razporeditev po državah</a></li>
-<li><a href="https://www.justetf.com/en/etf-profile.html?isin=IE000XZSV718">justETF – SPYL</a>, <a href="https://www.justetf.com/en/etf-profile.html?isin=LU0908500753">Stoxx Europe 600</a>, <a href="https://www.justetf.com/en/etf-profile.html?isin=LU1781541252">MSCI Japan</a></li>
-</ul>
-<p class="disc">Stran ni finančni nasvet. Gre za izobraževalni pregled stroškov in pravil, ne za priporočilo za nakup. Vlaganje v delnice nosi tveganje izgube. Izračune in besedila je pripravila umetna inteligenca (Claude), zato lahko vsebujejo napake. Pred odločitvijo preveri cenike ponudnikov.</p>
+<h3>Viri in datum preverjanja</h3>
+<p class="small">Vsi viri so bili preverjeni 28. 11. 2026, razen kjer je navedeno drugače. »Nepreverjeno« pomeni, da podatka v primarnem viru nismo našli.</p>
+<div class="scroll">
+<table class="stack" id="srcT">
+<thead><tr><th>Podatek</th><th>Vrednost v izračunu</th><th>Vir</th></tr></thead>
+<tbody>
+<tr><td>Davčne stopnje, navaden račun</td><td>25&nbsp;%, po dopolnjenih 5 letih 20&nbsp;%, po 10 letih 15&nbsp;%, po 15 letih 0&nbsp;%</td><td>ZDoh-2, 132. in 96. člen (<a href="https://pisrs.si/pregledPredpisa?id=ZAKO4697">PISRS</a>); <a href="https://www.fu.gov.si/zivljenjski_dogodki_prebivalci/odsvojil_sem_vrednostne_papirje_druge_deleze_ali_investicijske_kupone">FURS</a></td></tr>
+<tr><td>Davčna osnova, izgube</td><td>Normirani stroški 1&nbsp;% + 1&nbsp;%, največ do dobička; pobot izgub v istem letu</td><td>ZDoh-2, 97. člen in 96. člen (3. odstavek)</td></tr>
+<tr><td>Napoved Doh-KDVP, FIFO</td><td>Oddaš do 28. februarja za preteklo leto; zaloge po metodi FIFO</td><td><a href="https://edavki.durs.si/edavkiportal/openportal/CommonPages/Opdynp/PageD.aspx?category=vrednostni_papirji_drugi_delezi_investicijski_kuponi">eDavki</a>; ZDoh-2, 103. člen</td></tr>
+<tr><td>Omejitve vplačil INR</td><td>20.000&nbsp;€ v koledarskem letu odprtja, nato 5.000&nbsp;€ na leto, skupaj 150.000&nbsp;€; posebni podračun 5.000&nbsp;€ (ni v izračunu)</td><td>ZINR, 5. člen (Uradni list RS, št. 40/25, <a href="https://pisrs.si/pregledPredpisa?id=ZAKO9154">PISRS</a>); <a href="https://www.gov.si/assets/ministrstva/MF/Financni-sistem/DOKUMENTI/Dodatna-pojasnila-o-Zakonu-o-individualnih-nalozbenih-racunih.pdf">MF, dodatna pojasnila (14. 5. 2026)</a></td></tr>
+<tr><td>Davek INR</td><td>15&nbsp;% od donosa; prvo izplačilo po 15 letih in izplačilo 15 let po prejšnjem 0&nbsp;%</td><td>ZDoh-2, 104.b člen; <a href="https://www.fu.gov.si/davki_in_druge_dajatve/podrocja/dohodnina/dohodnina_dohodek_iz_kapitala">FURS</a></td></tr>
+<tr><td>Predlog novele ZINR</td><td>Ni v izračunu (še ni sprejeta)</td><td><a href="https://www.gov.si/novice/2026-10-19-v-javni-obravnavi-novela-zakona-o-individualnih-nalozbenih-racunih/">MF, 19. 10. 2026</a>; <a href="https://www.rtvslo.si/slovenija/vlada-predlagala-moznost-visjih-vplacil-na-nalozbene-racune/801390">RTV SLO, 26. 11. 2026</a></td></tr>
+<tr><td>Trading212</td><td>Brez provizij in skrbnine; menjava valute 0,15&nbsp;% (ni potrebna)</td><td><a href="https://www.trading212.com/terms/invest">Trading212, Terms and fees</a></td></tr>
+<tr><td>Interactive Brokers (Irska)</td><td>Fiksni: 0,05&nbsp;%, najmanj 3&nbsp;€. Stopnjevani: 0,05&nbsp;% (1,25–29&nbsp;€) + Xetra 0,0072&nbsp;% (0,90–72&nbsp;€) + kliring 0,02&nbsp;€ + 0,0008&nbsp;% + 0,01&nbsp;€</td><td><a href="https://www.interactivebrokers.ie/en/pricing/commissions-stocks-europe.php">IBKR provizije</a>, <a href="https://www.interactivebrokers.ie/en/accounts/fees/IBIS-StkFees.php">IBKR Xetra</a>. Ali se pri malih naročilih uporabi nižja tarifa »retail«, ni preverjeno; izračun uporablja višjo.</td></tr>
+<tr><td>OTP INR</td><td>0,3&nbsp;% + 0,02&nbsp;% (najmanj 10&nbsp;€); skrbnina 0,0996&nbsp;% (najmanj 6&nbsp;€); vodenje 0&nbsp;€; izplačilo 1,9&nbsp;% (4–120&nbsp;€)</td><td><a href="https://www.otpbanka.si/downloadfile.ashx?fileid=341243">OTP, izvleček cenika (21. 9. 2026)</a>. Tuji partner in izplačilo po <a href="https://finportal.si/inr-primerjava">FinPortal.si</a> in <a href="https://obrestuj.si/inr-primerjalnik">Obrestuj.si</a>. Fiksni del 12&nbsp;€ za domače VP pri KDD v izračunu ni, ker so ETF-ji tuji.</td></tr>
+<tr><td>Ilirika INR</td><td>0,3&nbsp;% (najmanj 1&nbsp;€) + 0,05&nbsp;% (najmanj 9&nbsp;€) + 6&nbsp;€; vzdrževanje 0,0096&nbsp;% (najmanj 8,40&nbsp;€) + 0,01&nbsp;%; izplačilo 1,20&nbsp;€</td><td><a href="https://www.ilirika.si/Data/Documents/INR_Tipski_Primeri_Stroskov_ILI.pdf">Ilirika, tipski primeri stroškov INR</a> (cenik 5. 3. 2026). <b>Nepreverjeno:</b> odstotek vzdrževanja stanj (FinPortal navaja 0,054&nbsp;%), 0,05&nbsp;% tujega partnerja in izplačilo 1,20&nbsp;€.</td></tr>
+<tr><td>Ilirika Modro varčevanje</td><td>1,25&nbsp;% + DDV na leto, 0,12&nbsp;% na transakcijo, najmanj 50&nbsp;€</td><td><a href="https://www.ilirika.si/mesecno-varcevanje">Ilirika, mesečno varčevanje</a>. <b>Nepreverjeno:</b> stroški ETF-jev v portfelju.</td></tr>
+<tr><td>Sava Infond</td><td>Tekoči stroški 2,5&nbsp;% (poenostavljeno); vstopni stroški trajnik 1,5&nbsp;%, enkratna vplačila 3&nbsp;% do 0,25&nbsp;%; od 100&nbsp;€ se naloži 98,52&nbsp;€</td><td><a href="https://www.infond.si/infond-zda?tab=6">Infond ZDA, stroški</a>; <a href="https://www.infond.si/prenos-datoteke/13981/dokument-s-kljucnimi-informacijami-marec-2026?inline=true">KID Infond ZDA (11. 3. 2026)</a></td></tr>
+<tr><td>ETF-ji v košarici</td><td>TER 0,03&nbsp;%, 0,07&nbsp;%, 0,12&nbsp;%</td><td><a href="https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-spyl-gy.pdf">SPYL factsheet</a>, <a href="https://www.justetf.com/en/etf-profile.html?isin=LU0908500753">justETF LYP6</a>, <a href="https://indexfonds.eu/en/funds/amundi-core-msci-japan-ucits-etf-acc-lu1781541252">indexfonds.eu LCUJ</a></td></tr>
+<tr><td>Uteži FTSE All-World</td><td>ZDA 62,7&nbsp;%, Japonska 5,9&nbsp;%, trgi v razvoju 9,6&nbsp;% …</td><td><a href="https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=AWORLDS&amp;IsManual=false">FTSE Russell factsheet (30. 10. 2026)</a></td></tr>
+<tr><td>15-letni donosi</td><td>2011–2025, v evrih, po TER</td><td><a href="https://www.fynup.at/f/ie00b3vssl01">fynup.at</a> (dva podatka ponovno preverjena 28. 11. 2026), <a href="https://www.infond.si/fund-prices-and-performance">Sava Infond</a></td></tr>
+<tr><td>Inflacija 2&nbsp;%</td><td>Privzeta vrednost</td><td><a href="https://www.ecb.europa.eu/mopo/strategy/html/index.sl.html">ECB, cilj cenovne stabilnosti</a></td></tr>
+</tbody>
+</table>
+</div>
 </div>
 </div>
 </div>
@@ -411,25 +453,59 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 
 <script>
 {
+// MODEL-START (testi v tests/model.test.js berejo kodo med tema oznakama)
 const FREQS=[1,2,3,4,6,12];
 const ETF_TER=0.0005;
+const INF_TER=0.025;
 const mrate=(g,ter)=>(1+g-ter)**(1/12)-1;
-const capRate=h=>h>=15?0:h>10?0.15:h>5?0.2:0.25;
+// ZDoh-2, 132. člen: 25 %, po dopolnjenih 5 letih 20 %, po dopolnjenih 10 letih 15 %; 96. člen: po 15 letih oproščeno
+const capRate=h=>h>=15?0:h>=10?0.15:h>=5?0.2:0.25;
+// Davek na navadnem računu. lots: [{h: leta imetništva, cost: nabavna vrednost, val: vrednost ob odsvojitvi}]
+// ZDoh-2, 97. člen: pozitivna razlika se zmanjša za normirane stroške (1 % nabavne + 1 % prodajne vrednosti, največ do razlike),
+// izguba zmanjša dobiček istega leta, osnova se sorazmerno razdeli po obdobjih imetništva; 96. člen (3): izguba po 15 letih se ne upošteva.
+function capTax(lots){let pos=0,neg=0,w=0;for(const l of lots){if(l.h>=15)continue;const d=l.val-l.cost;if(d>0){const b=Math.max(d-0.01*(l.cost+l.val),0);pos+=b;w+=b*capRate(l.h);}else neg-=d;}if(pos<=0)return 0;return w*Math.max(pos-neg,0)/pos;}
+// ZDoh-2, 104.b člen: prvo izplačilo z INR po najmanj 15 letih od odprtja je oproščeno, sicer 15 % od donosa
 const inrTax=(n,gain)=>n/12>=15?0:0.15*Math.max(gain,0);
-function normal(con,g,ter,entry,L,le){entry=entry||0;L=L||0;le=le||0;const n=con.length,r=mrate(g,ter);let v=L/(1+le),tax=0;const yr=[];for(let m=0;m<n;m++){v=(v+con[m]/(1+entry))*(1+r);if((m+1)%12===0)yr.push(v);}if(L>0){const lv=L/(1+le)*(1+r)**n;tax+=Math.max(lv-L,0)*capRate(n/12);}for(let m=0;m<n;m++){if(!con[m])continue;const lv=con[m]/(1+entry)*(1+r)**(n-m);tax+=Math.max(lv-con[m],0)*capRate((n-m)/12);}return{value:v,exit:tax,net:v-tax,yr};}
-function inrSplit(c,n,L){L=L||0;const lIn=Math.min(L,20000),rem=20000-lIn,inr=[],over=[];for(let m=0;m<n;m++){const cap=m<12?rem/12:5000/12;const d=Math.min(c,cap);inr.push(d);over.push(c-d);}inr[0]+=lIn;return{inr,over,overL:L-lIn};}
+// Navaden račun brez provizij za nakup (Trading212, presežek nad mejo INR) ali z vstopnimi stroški (entry: Sava Infond)
+function fundSim(con,g,ter,L,entry){const n=con.length,r=mrate(g,ter);let v=0;const yr=[],lots=[];
+const buy=(x,m,isL)=>{if(!(x>0))return;const e=entry?entry(x,v,isL):0;const a=x/(1+e);lots.push({m,cost:x,amt:a});v+=a;};
+for(let m=0;m<n;m++){if(m===0)buy(L,0,true);buy(con[m],m,false);v*=1+r;if((m+1)%12===0)yr.push(v);}
+const tax=capTax(lots.map(l=>({h:(n-l.m)/12,cost:l.cost,val:l.amt*(1+r)**(n-l.m)})));
+return{value:v,exit:tax,net:v-tax,yr};}
+// Sava Infond: vstopni stroški se obračunajo od vrednosti kupljenih enot (KID Infond ZDA, 11. 3. 2026: 244 € pri 10.000 € in 2,5 %).
+// Enkratna vplačila po lestvici, varčevalni načrt (trajnik 25–1.000 €) 50 % nižje od najvišjih = 1,5 %. Nad 100.000 € sredstev velja lestvica po celotnih sredstvih.
+const INF_TIERS=[[4000,0.03],[20000,0.025],[40000,0.02],[100000,0.015],[200000,0.01],[400000,0.005],[Infinity,0.0025]];
+const infTier=x=>INF_TIERS.find(t=>x<t[0])[1];
+function infondFee(x,assets,isL){let e=isL?infTier(x):0.015;if(assets+x>100000)e=Math.min(e,infTier(assets+x));return e;}
+// ZINR, 5. člen: v koledarskem letu odprtja do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj največ 150.000 €.
+// om = mesec odprtja (0 = januar, 11 = december). Simulacija se začne v mesecu odprtja.
+const INR_FIRST=20000,INR_YEAR=5000,INR_LIFE=150000;
+function inrSplit(c,n,L,om){L=L||0;om=om||0;const inr=[],over=[];let yi=-1,usedY=0,usedT=0,overL=0;
+for(let m=0;m<n;m++){const y=Math.floor((om+m)/12);if(y!==yi){yi=y;usedY=0;}const room=Math.max(0,Math.min((y===0?INR_FIRST:INR_YEAR)-usedY,INR_LIFE-usedT));
+let lIn=0;if(m===0){lIn=Math.min(L,room);overL=L-lIn;}const cIn=Math.min(c,room-lIn);inr.push(lIn+cIn);over.push(c-cIn);usedY+=lIn+cIn;usedT+=lIn+cIn;}
+return{inr,over,overL};}
 function inrSim(dep,g,f,o,f0){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0,paid=0;const yr=[];for(let m=0;m<n;m++){cash+=dep[m];paid+=dep[m];if(((m+1)%f===0||(m===0&&f0))&&cash>0){v+=cash-o.buy(cash);cash=0;}v*=1+r;if(v>0)v-=o.cust(v)/12;if((m+1)%12===0)yr.push(v+cash);}const sell=v>0?o.buy(v):0;const after=v-sell;const tax=inrTax(n,after+cash-paid);const net=after+cash-tax-(v>0?o.pay(after-tax):0);return{value:v+cash,exit:v+cash-net,net,yr};}
+// OTP INR: izvleček cenika 21. 9. 2026 (0,3 % spletno, skrbnina tujih VP 0,0996 %, skupaj najmanj 6 € na leto, vodenje INR brez nadomestila);
+// tuji partner na Xetri 0,02 %, najmanj 10 € in izplačilo 1,9 % (4–120 €) po FinPortal.si in Obrestuj.si (22. in 19. 11. 2026).
 const OTP={buy:x=>x*0.003+Math.max(x*0.0002,10),cust:v=>Math.max(v*0.000996,6),pay:x=>Math.min(Math.max(x*0.019,4),120)};
-const ILI={buy:x=>Math.max(x*0.003,1)+Math.max(6+x*0.0005,9),cust:v=>4.8+Math.max(8.4,v*0.000096),pay:()=>1.2};
-const ibFee=x=>Math.max(x*0.0005,3);
-function ibkr(dep,g,f,f0){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0;const lots=[],yr=[];for(let m=0;m<n;m++){cash+=dep[m];if(((m+1)%f===0||(m===0&&f0))&&cash>0){const a=cash-ibFee(cash);lots.push({m,cost:cash,amt:a});v+=a;cash=0;}v*=1+r;if((m+1)%12===0)yr.push(v+cash);}let tot=0;for(const l of lots){l.val=l.amt*(1+r)**(n-l.m);tot+=l.val;}const sf=tot>0?ibFee(tot):0;let tax=0;for(const l of lots)tax+=Math.max(l.val-sf*l.val/tot-l.cost,0)*capRate((n-l.m)/12);return{value:tot+cash,exit:sf+tax,net:tot+cash-sf-tax,yr};}
+// Ilirika INR: tipski primeri stroškov (cenik 5. 3. 2026): 0,3 % (najmanj 1 €) + tuji izvršilni partner (najmanj 9 €) + poravnava na tujih trgih 6 €;
+// vzdrževanje stanj najmanj 8,40 € na leto + ležarina tujega skrbnika (~0,01 %); KDD se pri samo tujih VP ne zaračuna; izplačilo 1,20 €.
+const ILI={buy:x=>Math.max(x*0.003,1)+Math.max(x*0.0005,9)+6,cust:v=>Math.max(8.4,v*0.000096)+v*0.0001,pay:()=>1.2};
+// Interactive Brokers (Irska), Nemčija/Xetra: fiksni 0,05 %, najmanj 3 €; stopnjevani 0,05 % (1,25–29 €) + borza Xetra (ETF, standardna naročila 0,0072 %, 0,90–72 €) + kliring (0,02 € + 0,0008 %, največ 4 €) + regulator 0,01 €.
+const ibFix=x=>Math.max(x*0.0005,3);
+const ibTier=x=>Math.min(Math.max(x*0.0005,1.25),29)+Math.min(Math.max(x*0.000072,0.9),72)+0.02+Math.min(x*0.000008,4)+0.01;
+const IB_PLANS=[{k:'fix',t:'fiksni cenik',fee:ibFix},{k:'tier',t:'stopnjevani cenik',fee:ibTier}];
+// Nabavna vrednost lota je vrednost kupljenih enot (brez provizije); dejanske provizije nadomestijo normirani stroški (97. člen ZDoh-2).
+function ibkr(dep,g,f,f0,fee){const n=dep.length,r=mrate(g,ETF_TER);let cash=0,v=0;const lots=[],yr=[];for(let m=0;m<n;m++){cash+=dep[m];if(((m+1)%f===0||(m===0&&f0))&&cash>0){const a=cash-fee(cash);lots.push({m,amt:a});v+=a;cash=0;}v*=1+r;if((m+1)%12===0)yr.push(v+cash);}let tot=0;for(const l of lots){l.val=l.amt*(1+r)**(n-l.m);tot+=l.val;}const sf=tot>0?fee(tot):0;const tax=capTax(lots.map(l=>({h:(n-l.m)/12,cost:l.amt,val:l.val})));return{value:tot+cash,exit:sf+tax,net:tot+cash-sf-tax,yr};}
+// Ilirika Modro: 1,25 % + 22 % DDV na leto, 0,12 % na transakcijo; TER ETF-jev v portfelju ni preverjen (predpostavka 0,05 %).
 function modro(dep,g){const n=dep.length,r=mrate(g,0.0125*1.22+ETF_TER);let v=0,paid=0;const yr=[];for(let m=0;m<n;m++){v=(v+dep[m]*(1-0.0012))*(1+r);paid+=dep[m];if((m+1)%12===0)yr.push(v);}const tax=inrTax(n,v-paid);return{value:v,exit:tax,net:v-tax,yr};}
 const add=(a,b)=>({value:a.value+b.value,exit:a.exit+b.exit,net:a.net+b.net,yr:a.yr.map((x,i)=>x+b.yr[i])});
-function withCap(c,n,g,fn,L){L=L||0;const sp=inrSplit(c,n,L);return add(fn(sp.inr,L>0),normal(sp.over,g,ETF_TER,0,sp.overL,0));}
+function withCap(c,n,g,fn,L,om){const sp=inrSplit(c,n,L,om);return add(fn(sp.inr,L>0),fundSim(sp.over,g,ETF_TER,sp.overL));}
 function best(all){let b=null;for(const r of all)if(!b||r.net>b.net)b=r;return{best:b,all};}
-function freqInr(c,n,g,o,L){return best(FREQS.map(f=>{const r=withCap(c,n,g,(dep,f0)=>inrSim(dep,g,f,o,f0),L);r.f=f;return r;}));}
-function freqIb(c,n,g,L){L=L||0;const dep=Array(n).fill(c);dep[0]+=L;return best(FREQS.map(f=>{const r=ibkr(dep,g,f,L>0);r.f=f;return r;}));}
-function runAll(c,Y,g,L){const n=Y*12,flat=Array(n).fill(c);return{base:normal(flat,g,0,0,L,0),t212:normal(flat,g,ETF_TER,0,L,0),infond:normal(flat,g,0.025,0.015,L,0.03),modro:c>=50?withCap(c,n,g,dep=>modro(dep,g),L):null,otp:freqInr(c,n,g,OTP,L),ili:freqInr(c,n,g,ILI,L),ibkr:freqIb(c,n,g,L),paid:c*n+L};}
+function freqInr(c,n,g,o,L,om){return best(FREQS.map(f=>{const r=withCap(c,n,g,(dep,f0)=>inrSim(dep,g,f,o,f0),L,om);r.f=f;return r;}));}
+function freqIb(c,n,g,L){L=L||0;const dep=Array(n).fill(c);dep[0]+=L;let out=null;const plans={};for(const p of IB_PLANS){const b=best(FREQS.map(f=>{const r=ibkr(dep,g,f,L>0,p.fee);r.f=f;r.plan=p.t;return r;}));plans[p.k]=b;if(!out||b.best.net>out.best.net)out=b;}return{best:out.best,all:out.all,plans};}
+function runAll(c,Y,g,L,om){L=L||0;om=om||0;const n=Y*12,flat=Array(n).fill(c);const sp=inrSplit(c,n,L,om);return{base:fundSim(flat,g,0,L),t212:fundSim(flat,g,ETF_TER,L),infond:fundSim(flat,g,INF_TER,L,infondFee),modro:c>=50?withCap(c,n,g,dep=>modro(dep,g),L,om):null,otp:freqInr(c,n,g,OTP,L,om),ili:freqInr(c,n,g,ILI,L,om),ibkr:freqIb(c,n,g,L),paid:c*n+L,overInr:sp.over.reduce((s,x)=>s+x,0)+sp.overL};}
+// MODEL-END
 
 const S=[
 {k:'t212',name:'Trading212 (navaden račun)',short:'Trading212',col:'var(--s1)',buy:'vsak mesec'},
@@ -453,29 +529,33 @@ const yl=y=>y===1?'1 leto':y===2?'2 leti':y<5?y+' leta':y+' let';
 const fk=v=>v===0?'0':v>=1e6?nf1.format(v/1e6)+' mio':nf1.format(v/1000)+' tis.';
 const niceStep=v=>{const p=10**Math.floor(Math.log10(v));const q=v/p;return(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*p;};
 const CAP=5000/12;
-const DEF={c:100,L:0,Y:20,g:8};
+const MES=['januar','februar','marec','april','maj','junij','julij','avgust','september','oktober','november','december'];
+const DEF={c:100,L:0,Y:20,g:8,om:0,inf:2};
 let st={...DEF};
-try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.Y>=5&&sv.g>=3)st={c:sv.c,L:sv.L>=0?sv.L:0,Y:sv.Y,g:sv.g};}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.c<=5000&&sv.Y>=5&&sv.Y<=35&&sv.g>=0&&sv.g<=11)st={c:sv.c,L:sv.L>=0&&sv.L<=500000?sv.L:0,Y:sv.Y,g:sv.g,om:sv.om>=0&&sv.om<=11?sv.om:0,inf:sv.inf>=0&&sv.inf<=5?sv.inf:DEF.inf};}catch(e){}
 const save=()=>{try{localStorage.setItem('vlaganje-povzetek',JSON.stringify(st));}catch(e){}};
 let R=null,rows=[];
-function compute(){R=runAll(st.c,st.Y,st.g/100,st.L);rows=S.map(o=>{const r=MULTI.includes(o.k)?R[o.k].best:R[o.k];return r?Object.assign({},o,{r}):null;}).filter(Boolean);}
+function compute(){R=runAll(st.c,st.Y,st.g/100,st.L,st.om);rows=S.map(o=>{const r=MULTI.includes(o.k)?R[o.k].best:R[o.k];return r?Object.assign({},o,{r}):null;}).filter(Boolean);}
 const paidAt=i=>st.L+st.c*12*i;
+const realF=()=>(1+st.inf/100)**st.Y;
+const howBuy=o=>o.buy||(fl(o.r.f)+(o.k==='ibkr'?', '+o.r.plan:''));
 
 function renderText(){
-const by=[...rows].sort((a,b)=>b.r.net-a.r.net),bst=by[0],worst=by[by.length-1];
+const by=[...rows].sort((a,b)=>b.r.net-a.r.net),bst=by[0],worst=by[by.length-1],rf=realF();
 $('slabK').textContent='Največ ostane pri: '+bst.name;
 $('slabV').textContent=eur(bst.r.net);
 $('slabS').textContent='to je '+eur(bst.r.net-worst.r.net)+' več kot pri možnosti '+worst.short;
+$('slabR').textContent=st.inf>0?'V današnjih evrih (inflacija '+nf1.format(st.inf)+' % na leto): '+eur(bst.r.net/rf):'Inflacija ni upoštevana (0 %).';
 $('sbar').textContent=nf.format(st.c)+' € na mesec'+(st.L>0?' + '+nf.format(st.L)+' € na začetku':'')+', '+yl(st.Y)+': največ '+bst.short+' '+eur(bst.r.net);
-$('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}</td><td class="n">${eur(R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${o.buy||fl(o.r.f)}</td></tr>`).join('');
-$('baseLine').textContent='Brez kakršnih koli stroškov in davkov bi imel '+eur(R.base.value)+'. Vplačal bi '+eur(R.paid)+(st.L>0?' (od tega '+eur(st.L)+' na začetku)':'')+', ostalo je donos.';
+$('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}</td><td class="n">${eur(R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${eur(o.r.net/rf)}</td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${howBuy(o)}</td></tr>`).join('');
+$('baseLine').textContent='Brez kakršnih koli stroškov in davkov bi imel '+eur(R.base.value)+'. Vplačal bi '+eur(R.paid)+(st.L>0?' (od tega '+eur(st.L)+' na začetku)':'')+', ostalo je donos. Vse zneske razen stolpca »V današnjih evrih« prikazujemo nominalno, brez upoštevanja inflacije.';
 const notes=[];
-if(st.c>CAP)notes.push('INR po prvem letu sprejme največ 5.000 € na leto (okoli 417 € na mesec). Pri OTP INR, Ilirika INR in Modrem varčevanju je presežek '+eur(st.c-CAP)+' na mesec v izračunu vložen na Trading212 v iste ETF-je, zato je ta del ob prodaji obdavčen.');
-if(st.L+Math.min(st.c,1e9)*12>20000&&st.L>0)notes.push('V prvem letu INR sprejme skupaj največ 20.000 €. Del začetnega vložka ali mesečnih vplačil prvega leta, ki presega to mejo, je v izračunu vložen na Trading212.');
-if(st.L>0)notes.push('Za začetni vložek je pri Sava Infond upoštevana vstopna provizija 3 %, pri IBKR, OTP in Iliriki pa provizija enega nakupa.');
+if(R.overInr>0.5)notes.push('INR sprejme v koledarskem letu odprtja (odprtje: '+MES[st.om]+') skupaj največ 20.000 €, nato največ 5.000 € na koledarsko leto in skupaj največ 150.000 €. Pri OTP INR, Ilirika INR in Modrem varčevanju je '+eur(R.overInr)+' vplačil, ki presegajo te meje, v izračunu vloženih na Trading212 v iste ETF-je, zato je ta del ob prodaji obdavčen kot navaden račun.');
+if(st.L>0)notes.push('Za začetni vložek je pri Sava Infond upoštevana vstopna provizija po lestvici za enkratna vplačila ('+nf1.format(infTier(st.L)*100)+' % pri '+eur(st.L)+'), pri IBKR, OTP in Iliriki pa provizija enega nakupa.');
 if(st.Y<15)notes.push('Pri obdobju, krajšem od 15 let, se v INR ob izplačilu plača 15 % davka od donosa. Na navadnem računu velja lestvica od 25 do 15 %.');
 if(st.c<50)notes.push('Ilirika Modro varčevanje zahteva najmanj 50 € na mesec, zato pri tem znesku ni v primerjavi.');
-if(st.c>1000)notes.push('Pri Sava Infond velja vstopna provizija 1,5 % za trajnik do 1.000 €. Pri višjem znesku je izračun narejen, kot da je vplačilo razdeljeno na več trajnikov.');
+if(st.c>1000)notes.push('Pri Sava Infond velja vstopna provizija 1,5 % za trajnik do 1.000 € na sklad. Pri višjem znesku je izračun narejen, kot da je vplačilo razdeljeno na več trajnikov (npr. v več skladov).');
+if(st.g/100<=INF_TER+0.01)notes.push('Pri tako nizkem donosu trga letni stroški Sava Infond (2,5 %) pojedo skoraj ves donos.');
 $('notes').innerHTML=notes.map(t=>'<p>'+t+'</p>').join('');
 const base=R.base.value;
 const cs=rows.map(o=>({o,lost:base-o.r.net})).sort((a,b)=>a.lost-b.lost);
@@ -483,16 +563,18 @@ const mx=Math.max(...cs.map(x=>x.lost),1);
 $('costH').textContent='Stroški in davki pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' v '+yl(st.Y).replace(/ let$/,' letih').replace(/ leti$/,' letih').replace(/ leta$/,' letih').replace(/^1 leto$/,'1 letu')+' pojedo od '+eur(cs[0].lost)+' do '+eur(cs[cs.length-1].lost);
 $('costP').textContent='Brez stroškov in davkov bi imel '+eur(base)+'. Pri vsaki možnosti je prikazano, koliko od tega izgubiš.';
 $('costs').innerHTML=cs.map(x=>`<div class="br"><span><i class="sw" style="background:${x.o.col};height:10px;width:10px;border-radius:50%;margin-right:8px"></i>${x.o.short}</span><span class="t"><i style="width:${(x.lost/mx*100).toFixed(1)}%;background:${x.o.col}"></i></span><span class="v">${eur(x.lost)} (${nf1.format(x.lost/base*100)} %)</span></div>`).join('');
-const amtM=Math.min(st.c,CAP);
-const cell=(fee,a)=>`<td class="n">${eur2(fee)}<br><span class="small">${nf1.format(fee/a*100)} %</span></td>`;
-$('feeB').innerHTML=[1,3,6,12].map(f=>{const a=amtM*f;return `<tr><td style="white-space:nowrap">${flS(f)}</td><td class="n">${eur(a)}</td>${cell(OTP.buy(a),a)}${cell(ILI.buy(a),a)}${cell(ibFee(a),a)}<td class="n">${f===1?'0 mes.':nf1.format((f-1)/2)+' mes.'}</td></tr>`;}).join('');
-const n=st.Y*12,g=st.g/100,fo=freqInr(st.c,n,g,OTP).best.f,fi=freqInr(st.c,n,g,ILI).best.f,fb=freqIb(st.c,n,g).best.f;
-$('feeNote').textContent='Čakanje pomeni, koliko časa denar v povprečju leži na računu pred nakupom: pri nakupu na 3 mesece 1 mesec, na 6 mesecev 2,5 meseca, enkrat na leto 5,5 meseca.'+(st.c>CAP?' Za primerjavo je vzetih 417 € na mesec, kolikor največ sprejme INR.':'')+' Pri '+nf.format(st.c)+' € na mesec je najboljši razmik pri OTP '+fl(fo)+', pri Iliriki '+fl(fi)+' in pri IBKR '+fl(fb)+'.';
+// Tabela provizij: INR znesek je omejen z letno mejo, IBKR ne. Izgubljen donos med čakanjem: Σ c·((1+r)^k − 1) za k = 0 … f−1.
+const g=st.g/100,rm=mrate(g,ETF_TER),amtM=Math.min(st.c,CAP);
+const cell=(fee,a)=>`<td class="n"><span>${eur2(fee)}<br><span class="small">${nf1.format(fee/a*100)} %</span></span></td>`;
+const wait=(m,f)=>{let s=0;for(let k=0;k<f;k++)s+=m*((1+rm)**k-1);return s;};
+$('feeB').innerHTML=[1,3,6,12].map(f=>{const a=amtM*f,b=st.c*f,w=wait(amtM,f);return `<tr><td style="white-space:nowrap">${flS(f)}</td><td class="n"><span>${eur(a)}${b!==a?'<br><span class="small">IBKR: '+eur(b)+'</span>':''}</span></td>${cell(OTP.buy(a),a)}${cell(ILI.buy(a),a)}${cell(ibFix(b),b)}${cell(ibTier(b),b)}<td class="n"><span>${f===1?'0 €':eur2(w)}<br><span class="small">${f===1?'0 mes.':nf1.format((f-1)/2)+' mes.'}</span></span></td></tr>`;}).join('');
+const fo=R.otp.best.f,fi=R.ili.best.f,fb=R.ibkr.best.f;
+$('feeNote').textContent='Zadnji stolpec pokaže, koliko donosa izgubiš pri enem nakupu, ker denar čaka na računu (pri '+nf1.format(st.g)+' % donosu), in koliko časa v povprečju čaka. Ta strošek je v izračunu vedno upoštevan.'+(st.c>CAP?' Za INR je vzetih 417 € na mesec, kolikor povprečno največ sprejme po prvem letu.':'')+' Pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' je najboljši razmik pri OTP '+fl(fo)+', pri Iliriki '+fl(fi)+' in pri IBKR '+fl(fb)+' ('+R.ibkr.best.plan+').';
 const fr=(el,all)=>{const b=Math.max(...all.map(r=>r.net)),w=Math.min(...all.map(r=>r.net));$(el).innerHTML=all.map(r=>{const d=b-r.net,on=d<0.5;return `<div class="fr${on?' on':''}"><span>${fl(r.f)}</span><span class="t"><i style="width:${(w<b?d/(b-w)*100:0).toFixed(1)}%"></i></span><span class="v">${on?'najboljše':'−'+eur(d)}</span></div>`;}).join('');};
-fr('fqO',freqInr(st.c,n,g,OTP).all);fr('fqI',freqInr(st.c,n,g,ILI).all);fr('fqB',freqIb(st.c,n,g).all);
+fr('fqO',R.otp.all);fr('fqI',R.ili.all);fr('fqB',R.ibkr.all);
 $('fqOH').textContent='OTP INR pri '+nf.format(st.c)+' € na mesec';
 $('fqIH').textContent='Ilirika INR pri '+nf.format(st.c)+' € na mesec';
-$('fqBH').textContent='IBKR pri '+nf.format(st.c)+' € na mesec';
+$('fqBH').textContent='IBKR pri '+nf.format(st.c)+' € na mesec ('+R.ibkr.best.plan+')';
 $('legend').innerHTML=rows.map(o=>`<span><i class="sw" style="background:${o.col}"></i>${o.short}</span>`).join('')+'<span><i class="sw dash"></i>vplačano</span>';
 }
 
@@ -539,7 +621,7 @@ s1.addEventListener('pointerleave',()=>{hov=null;tip.style.display='none';draw1(
 const s2=$('ch2');let C2={key:'',d:[]};
 const CS=Array.from({length:40},(_,i)=>25*(i+1));
 const L2=[{k:'o',t:'OTP INR',col:'var(--s4)',off:-3},{k:'i',t:'Ilirika INR',col:'var(--s5)',off:0},{k:'b',t:'IBKR',col:'var(--s6)',off:3}];
-function data2(){const key=st.Y+'|'+st.g;if(C2.key===key)return C2.d;const n=st.Y*12,g=st.g/100;C2={key,d:CS.map(c=>({c,o:freqInr(c,n,g,OTP).best.f,i:freqInr(c,n,g,ILI).best.f,b:freqIb(c,n,g).best.f}))};return C2.d;}
+function data2(){const key=st.Y+'|'+st.g+'|'+st.om;if(C2.key===key)return C2.d;const n=st.Y*12,g=st.g/100;C2={key,d:CS.map(c=>({c,o:freqInr(c,n,g,OTP,0,st.om).best.f,i:freqInr(c,n,g,ILI,0,st.om).best.f,b:freqIb(c,n,g).best.f}))};return C2.d;}
 function draw2(){
 const W=s2.clientWidth,H=s2.clientHeight;if(!W||!H)return;
 const d=data2(),nar=W<520,ml=nar?78:96,mr=nar?10:100,mt=26,mb=34,pw=W-ml-mr,ph=H-mt-mb;
@@ -605,8 +687,9 @@ $('pairB').innerHTML=PAIRS.map(p=>`<tr><td class="name">${p[0]}</td><td>${p[1]}:
 $('detB').innerHTML=RET.map(gr=>gr.d.map((x,i)=>`<tr><td>${gr.t}</td><td>${i+1}</td><td>${x[0]}</td><td>${x[2]}</td><td>${x[1]}</td><td class="n">${pct(x[3])}</td><td class="n">${eur(grow(x[3]))}</td></tr>`).join('')).join('');
 }
 
-const cIn=$('c'),cR=$('cr'),lIn=$('L'),lR=$('Lr'),yR=$('y'),gR=$('g');
-function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);lIn.value=st.L;lR.value=Math.min(50000,st.L);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
+const cIn=$('c'),cR=$('cr'),lIn=$('L'),lR=$('Lr'),yR=$('y'),gR=$('g'),omS=$('om'),infR=$('inf');
+omS.innerHTML=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);lIn.value=st.L;lR.value=Math.min(50000,st.L);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';omS.value=String(st.om);infR.value=st.inf;$('infv').textContent=nf1.format(st.inf)+(Number.isInteger(st.inf)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
 function upd(){syncInputs();compute();renderText();draw1();draw2();save();}
 function setC(v){v=Math.round((+v||25)/5)*5;st.c=Math.min(5000,Math.max(25,v));upd();}
 function setL(v){v=Math.round((+v||0)/50)*50;st.L=Math.min(500000,Math.max(0,v));upd();}
@@ -618,6 +701,8 @@ lIn.addEventListener('keydown',e=>{if(e.key==='Enter')setL(lIn.value);});
 lR.addEventListener('input',()=>setL(lR.value));
 yR.addEventListener('input',()=>{st.Y=+yR.value;upd();});
 gR.addEventListener('input',()=>{st.g=+gR.value;upd();});
+omS.addEventListener('change',()=>{st.om=+omS.value;upd();});
+infR.addEventListener('input',()=>{st.inf=+infR.value;upd();});
 document.querySelectorAll('.pre').forEach(b=>b.addEventListener('click',()=>setC(b.dataset.v)));
 $('reset').addEventListener('click',()=>{st={...DEF};upd();});
 const ro1=new ResizeObserver(()=>draw1());ro1.observe(s1);
