@@ -38,6 +38,7 @@ p{margin:0 0 12px;max-width:68ch}
 .slab{background:var(--slab);color:var(--slabink);padding:18px 18px 16px;border-radius:6px}
 .slab .k{font-size:14px;font-weight:600}
 .slab .big{font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.slab .big.long{font-size:clamp(26px,2.4vw,30px)}
 .slab .sub{font-size:15px;font-weight:600;margin-top:6px}
 .field label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;margin-bottom:6px}
 .field output{font-weight:800;white-space:nowrap}
@@ -87,6 +88,8 @@ tr.best td{background:var(--hi)}
 .br .t i{display:block;height:100%;border-radius:0 4px 4px 0}
 .br .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:9.5em}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.histband{position:relative;height:8px;margin:2px 8px 0;background:var(--grid);border-radius:2px}
+.histband i{position:absolute;top:0;bottom:0;left:28%;width:12%;background:var(--s6);border-radius:2px}
 .fr{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;padding:3px 0}
 .fr .t{background:var(--grid);height:10px;border-radius:2px;overflow:hidden}
 .fr .t i{display:block;height:100%;background:var(--mute)}
@@ -160,11 +163,13 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 </div>
 <div class="field">
 <label for="y">Koliko let vlagaš <output id="yv">20 let</output></label>
-<input type="range" id="y" min="5" max="35" step="1" value="20">
+<input type="range" id="y" min="5" max="50" step="1" value="20">
 </div>
 <div class="field">
 <label for="g">Letni donos trga pred stroški <output id="gv">8,0&nbsp;%</output></label>
-<input type="range" id="g" min="0" max="11" step="0.5" value="8">
+<input type="range" id="g" min="0" max="25" step="0.5" value="8" aria-describedby="gHint">
+<div class="histband" aria-hidden="true"><i></i></div>
+<p class="small" id="gHint" style="margin:4px 0 0">Označen pas 7–10&nbsp;% je dolgoročno zgodovinsko povprečje delnic.</p>
 </div>
 <div class="field">
 <label for="inf">Inflacija na leto <output id="infv">2,0&nbsp;%</output></label>
@@ -414,7 +419,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div>
 <h3>Predpostavke izračuna</h3>
 <ul>
-<li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto). To je predpostavka, ne napoved. V resnici bodo donosi drugačni in bodo nihali, tudi negativno.</li>
+<li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto, izbira 0–25&nbsp;%). To je predpostavka, ne napoved. Dolgoročno zgodovinsko povprečje delnic je bilo okoli 7–10&nbsp;% na leto (MSCI World od leta 1988 okoli 9&nbsp;%, ZDA od leta 1928 okoli 10&nbsp;%, v USD). V resnici bodo donosi drugačni in bodo nihali, tudi negativno.</li>
 <li>Vplačilo je na začetku vsakega meseca, ob koncu obdobja vse prodaš in izplačaš. Začetni vložek je vplačan in kupljen v prvem mesecu.</li>
 <li>Vsi zneski so nominalni. Stolpec »V današnjih evrih« deli neto znesek z (1 + inflacija)<sup>leta</sup>. Privzeta inflacija 2&nbsp;% je srednjeročni cilj ECB, ne napoved.</li>
 <li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, LYP6 20&nbsp;%, LCUJ 10&nbsp;%, tehtani TER 0,05&nbsp;%, akumulacijski razredi, zato ni dividend. Ilirika Modro: upravljanje + predpostavljeni TER 0,05&nbsp;%.</li>
@@ -447,6 +452,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <tr><td>ETF-ji v košarici</td><td>TER 0,03&nbsp;%, 0,07&nbsp;%, 0,12&nbsp;%</td><td><a href="https://www.ssga.com/library-content/products/factsheets/etfs/emea/factsheet-emea-en_gb-spyl-gy.pdf">SPYL factsheet</a>, <a href="https://www.justetf.com/en/etf-profile.html?isin=LU0908500753">justETF LYP6</a>, <a href="https://indexfonds.eu/en/funds/amundi-core-msci-japan-ucits-etf-acc-lu1781541252">indexfonds.eu LCUJ</a></td></tr>
 <tr><td>Uteži FTSE All-World</td><td>ZDA 62,7&nbsp;%, Japonska 5,9&nbsp;%, trgi v razvoju 9,6&nbsp;% …</td><td><a href="https://research.ftserussell.com/Analytics/FactSheets/Home/DownloadSingleIssue?issueName=AWORLDS&amp;IsManual=false">FTSE Russell factsheet (30. 10. 2026)</a></td></tr>
 <tr><td>15-letni donosi</td><td>2011–2025, v evrih, po TER</td><td><a href="https://www.fynup.at/f/ie00b3vssl01">fynup.at</a> (dva podatka ponovno preverjena 28. 11. 2026), <a href="https://www.infond.si/fund-prices-and-performance">Sava Infond</a></td></tr>
+<tr><td>Dolgoročni donos delnic (pas 7–10&nbsp;% ob drsniku)</td><td>Samo oznaka, izračun uporablja izbrani donos</td><td><a href="https://www.msci.com/documents/10199/255599/msci-world-index.pdf">MSCI World factsheet (30. 10. 2026)</a>: 8,98&nbsp;% na leto od 31. 12. 1987; <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html">Damodaran, NYU Stern</a>: S&amp;P 500 1928–2025 okoli 10,0&nbsp;% na leto. Obe v USD, nominalno, pred stroški.</td></tr>
 <tr><td>Inflacija 2&nbsp;%</td><td>Privzeta vrednost</td><td><a href="https://www.ecb.europa.eu/mopo/strategy/html/index.sl.html">ECB, cilj cenovne stabilnosti</a></td></tr>
 </tbody>
 </table>
@@ -534,13 +540,13 @@ const pct=v=>nf2.format(v)+' %';
 const fl=f=>f===1?'vsak mesec':f===12?'enkrat na leto':f===2?'na 2 meseca':f<5?'na '+f+' mesece':'na '+f+' mesecev';
 const flS=f=>f===1?'vsak mesec':f===12?'1× na leto':'na '+f+' mes.';
 const yl=y=>y===1?'1 leto':y===2?'2 leti':y<5?y+' leta':y+' let';
-const fk=v=>v===0?'0':v>=1e6?nf1.format(v/1e6)+' mio':nf1.format(v/1000)+' tis.';
+const fk=v=>v===0?'0':v>=1e9?nf1.format(v/1e9)+' mrd':v>=1e6?nf1.format(v/1e6)+' mio':nf1.format(v/1000)+' tis.';
 const niceStep=v=>{const p=10**Math.floor(Math.log10(v));const q=v/p;return(q<=1?1:q<=2?2:q<=2.5?2.5:q<=5?5:10)*p;};
 const CAP=5000/12;
 const MES=['januar','februar','marec','april','maj','junij','julij','avgust','september','oktober','november','december'];
 const DEF={c:100,L:0,Y:20,g:8,om:0,inf:2};
 let st={...DEF};
-try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.c<=5000&&sv.Y>=5&&sv.Y<=35&&sv.g>=0&&sv.g<=11)st={c:sv.c,L:sv.L>=0&&sv.L<=500000?sv.L:0,Y:sv.Y,g:sv.g,om:sv.om>=0&&sv.om<=11?sv.om:0,inf:sv.inf>=0&&sv.inf<=5?sv.inf:DEF.inf};}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.c<=5000&&sv.Y>=5&&sv.Y<=50&&sv.g>=0&&sv.g<=25)st={c:sv.c,L:sv.L>=0&&sv.L<=500000?sv.L:0,Y:sv.Y,g:sv.g,om:sv.om>=0&&sv.om<=11?sv.om:0,inf:sv.inf>=0&&sv.inf<=5?sv.inf:DEF.inf};}catch(e){}
 const save=()=>{try{localStorage.setItem('vlaganje-povzetek',JSON.stringify(st));}catch(e){}};
 let R=null,rows=[];
 function compute(){R=runAll(st.c,st.Y,st.g/100,st.L,st.om);rows=S.map(o=>{const r=MULTI.includes(o.k)?R[o.k].best:R[o.k];return r?Object.assign({},o,{r}):null;}).filter(Boolean);}
@@ -551,7 +557,7 @@ const howBuy=o=>o.buy||(fl(o.r.f)+(o.k==='ibkr'?', '+o.r.plan:''));
 function renderText(){
 const by=[...rows].sort((a,b)=>b.r.net-a.r.net),bst=by[0],worst=by[by.length-1],rf=realF();
 $('slabK').textContent='Največ ostane pri: '+bst.name;
-$('slabV').textContent=eur(bst.r.net);
+$('slabV').textContent=eur(bst.r.net);$('slabV').classList.toggle('long',$('slabV').textContent.length>12);
 $('slabS').textContent='to je '+eur(bst.r.net-worst.r.net)+' več kot pri možnosti '+worst.short;
 $('slabR').textContent=st.inf>0?'V današnjih evrih (inflacija '+nf1.format(st.inf)+' % na leto): '+eur(bst.r.net/rf):'Inflacija ni upoštevana (0 %).';
 $('sbar').textContent=nf.format(st.c)+' € na mesec'+(st.L>0?' + '+nf.format(st.L)+' € na začetku':'')+', '+yl(st.Y)+': največ '+bst.short+' '+eur(bst.r.net);
@@ -563,6 +569,7 @@ if(st.L>0)notes.push('Za začetni vložek je pri Sava Infond upoštevana vstopna
 if(st.Y<15)notes.push('Pri obdobju, krajšem od 15 let, se v INR ob izplačilu plača 15 % davka od donosa. Na navadnem računu velja lestvica od 25 do 15 %.');
 if(st.c<50)notes.push('Ilirika Modro varčevanje zahteva najmanj 50 € na mesec, zato pri tem znesku ni v primerjavi.');
 if(st.c>1000)notes.push('Pri Sava Infond velja vstopna provizija 1,5 % za trajnik do 1.000 € na sklad. Pri višjem znesku je izračun narejen, kot da je vplačilo razdeljeno na več trajnikov (npr. v več skladov).');
+if(st.g>10)notes.push('Izbrani donos '+nf1.format(st.g)+' % na leto je nad dolgoročnim zgodovinskim povprečjem delnic (7–10 % na leto). Tako visok donos skozi dolga obdobja je redek, zato so rezultati lahko močno precenjeni.');
 if(st.g/100<=INF_TER+0.01)notes.push('Pri tako nizkem donosu trga letni stroški Sava Infond (2,5 %) pojedo skoraj ves donos.');
 $('notes').innerHTML=notes.map(t=>'<p>'+t+'</p>').join('');
 const base=R.base.value;
@@ -598,7 +605,7 @@ const x=i=>ml+pw*i/Y,y=v=>mt+ph*(1-v/top);
 G={ml,pw,Y,x,y,W};
 let h='';
 for(let t=0;t<=top+1e-6;t+=step)h+=`<line class="grid" x1="${ml}" x2="${ml+pw}" y1="${y(t)}" y2="${y(t)}"/><text class="tick" x="${ml-8}" y="${y(t)+4}" text-anchor="end">${fk(t)}</text>`;
-const xs=Y<=10?1:Y<=20?(nar?5:2):5;
+const xs=Y<=10?1:Y<=20?(nar?5:2):Y<=35||!nar?5:10;
 for(let i=0;i<=Y;i+=xs)h+=`<text class="tick" x="${x(i)}" y="${mt+ph+20}" text-anchor="middle">${i}</text>`;
 if(!nar)h+=`<text class="tick" x="${ml+pw}" y="${mt+ph+20}" dx="30" text-anchor="end">let</text>`;
 h+=`<line class="axis" x1="${ml}" x2="${ml+pw}" y1="${y(0)}" y2="${y(0)}"/>`;
@@ -697,7 +704,7 @@ $('detB').innerHTML=RET.map(gr=>gr.d.map((x,i)=>`<tr><td>${gr.t}</td><td>${i+1}<
 
 const cIn=$('c'),cR=$('cr'),lIn=$('L'),lR=$('Lr'),yR=$('y'),gR=$('g'),omS=$('om'),infR=$('inf');
 omS.innerHTML=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
-function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);lIn.value=st.L;lR.value=Math.min(50000,st.L);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';omS.value=String(st.om);infR.value=st.inf;$('infv').textContent=nf1.format(st.inf)+(Number.isInteger(st.inf)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
+function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);lIn.value=st.L;lR.value=Math.min(50000,st.L);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';$('gHint').textContent=st.g<7?'Pod dolgoročnim povprečjem delnic (označen pas 7–10 %): previdna predpostavka.':st.g>10?'Nad dolgoročnim povprečjem delnic (označen pas 7–10 %): optimistična predpostavka.':'V okviru dolgoročnega povprečja delnic (označen pas 7–10 %).';omS.value=String(st.om);infR.value=st.inf;$('infv').textContent=nf1.format(st.inf)+(Number.isInteger(st.inf)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
 function upd(){syncInputs();compute();renderText();draw1();draw2();save();}
 function setC(v){v=Math.round((+v||25)/5)*5;st.c=Math.min(5000,Math.max(25,v));upd();}
 function setL(v){v=Math.round((+v||0)/50)*50;st.L=Math.min(500000,Math.max(0,v));upd();}

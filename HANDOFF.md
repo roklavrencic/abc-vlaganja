@@ -52,8 +52,8 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 | --- | --- | --- | --- | --- |
 | Mesečni vložek | `#c` (število), `#cr` (drsnik), gumbi `.pre` | 25–5.000 €, zaokroženo na 5 €; drsnik do 1.500 € | 100 € | `st.c` |
 | Začetni vložek | `#L`, `#Lr` | 0–500.000 €, zaokroženo na 50 €; drsnik do 50.000 € | 0 € | `st.L` |
-| Obdobje | `#y` | 5–35 let | 20 let | `st.Y` |
-| Letni donos trga pred stroški | `#g` | 0–11 %, korak 0,5 | 8 % | `st.g` (v odstotkih) |
+| Obdobje | `#y` | 5–50 let | 20 let | `st.Y` |
+| Letni donos trga pred stroški | `#g` | 0–25 %, korak 0,5; pod drsnikom označen pas 7–10 % (`.histband`) in besedilo `gHint` (pod, v okviru, nad dolgoročnim povprečjem) | 8 % | `st.g` (v odstotkih) |
 | Inflacija | `#inf` | 0–5 %, korak 0,5 | 2 % | `st.inf` |
 | Mesec odprtja INR | `#om` (seznam) | januar–december | januar | `st.om` (0–11) |
 
@@ -125,7 +125,7 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 **Splošne predpostavke (implementirane):**
 
 - Vplačilo je na začetku vsakega meseca; začetni vložek `L` je vplačan in kupljen v mesecu 0. Simulacija se začne v mesecu odprtja INR `om` (0 = januar).
-- Donos trga je konstanten: `g` na leto pred stroški, enak za vse možnosti, brez nihanja. `g` je lahko 0–11 %.
+- Donos trga je konstanten: `g` na leto pred stroški, enak za vse možnosti, brez nihanja. `g` je lahko 0–25 %, obdobje 5–50 let. Pas 7–10 % je samo oznaka (vir: MSCI World 8,98 % na leto od 31. 12. 1987, factsheet 30. 10. 2026; S&P 500 1928–2025 okoli 10,0 %, izračun iz tabele Damodaran, NYU Stern).
 - Ob koncu obdobja (`n = Y × 12` mesecev) se vse proda in izplača. Prodaja je natanko `Y` let po prvem vplačilu.
 - Inflacija `inf` (0–5 %, privzeto 2 %) vpliva samo na prikaz: realni neto = `net / (1 + inf)^Y`.
 - Pri ETF-jih je povsod isti tehtani TER `ETF_TER = 0.0005`, ETF-ji so akumulacijski (ni dividend).
@@ -160,7 +160,7 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 
 **Prikaz:** `compute()` → `rows`; `renderText()` uporablja rezultate iz `runAll` (z začetnim vložkom) tudi za razmike in opombe; `draw2()` / `data2()` (40 zneskov 25–1.000 €, brez začetnega vložka, predpomnjeno po `Y|g|om`).
 
-**Opombe pod grafom** (`notes`): presežek nad mejami INR (`overInr > 0`); `L > 0` (stopnja Infond po lestvici); `Y < 15`; `c < 50`; `c > 1.000`; zelo nizek donos (`g ≤ 3,5 %`).
+**Opombe pod grafom** (`notes`): presežek nad mejami INR (`overInr > 0`); `L > 0` (stopnja Infond po lestvici); `Y < 15`; `c < 50`; `c > 1.000`; zelo nizek donos (`g ≤ 3,5 %`); donos nad dolgoročnim povprečjem (`g > 10 %`).
 
 **Referenčne vrednosti** (neto €, 20 let, 8 %, model 29. 11. 2026; v oklepaju najboljši razmik v mesecih). Iste vrednosti preverja `tests/model.test.js`.
 
@@ -360,6 +360,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | P12 | Ilirika Global »TER 1,29 %, okoli 6.000 € manj« brez vira | Nadomeščeno s preverjenimi podatki o skladu WORLD (od 28. 7. 2026, upravljavska provizija 0,60 %) | Ilirika, Ljubljanska borza |
 | P13 | Viri brez datumov, nekateri podatki brez vira | Tabela virov z datumom, oznake »nepreverjeno« | – |
 | P14 | Statični začetni znesek 13.383 € | Polje se napolni iz izračuna | – |
+| P16 | Donos trga samo do 11 %, obdobje do 35 let | Donos 0–25 % z označenim zgodovinskim pasom 7–10 % in opozorilom nad 10 %; obdobje do 50 let; številke nad milijardo (»mrd«) in manjša pisava dolgih zneskov v rumenem polju (29. 11. 2026) | MSCI, Damodaran |
 | P15 | Graf »Najboljši razmik« je pri INR nad 417 € skakal med 2 in 3 meseci (polna vplačila do meje, nato nič; denar je čakal na nakup do naslednjega termina; izenačenja) | Enakomerna razporeditev vplačil v letu, takojšnji nakup, ko vplačil ni več, toleranca 0,01 % (29. 11. 2026) | – |
 
 **Preverjeno in ohranjeno:** 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.

@@ -183,7 +183,7 @@ test('najboljši razmik se z višjim zneskom ne podaljša (graf razmikov je mono
 });
 
 test('robni primeri: kratko in zelo dolgo obdobje, najnižji in najvišji vnosi', () => {
-  for (const [c, Y, g, L, om] of [[25, 5, 0, 0, 0], [25, 5, 0.03, 0, 11], [5000, 35, 0.11, 500000, 0], [1000, 35, 0, 0, 6], [50, 15, 0.08, 0, 0]]) {
+  for (const [c, Y, g, L, om] of [[25, 5, 0, 0, 0], [25, 5, 0.03, 0, 11], [5000, 35, 0.11, 500000, 0], [1000, 35, 0, 0, 6], [50, 15, 0.08, 0, 0], [100, 50, 0.25, 0, 0], [5000, 50, 0.25, 500000, 11]]) {
     const R = M.runAll(c, Y, g, L, om);
     for (const k of ['t212', 'infond', 'modro']) if (R[k]) {
       assert.ok(Number.isFinite(R[k].net), k);
