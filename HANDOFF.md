@@ -35,7 +35,7 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 | --- | --- | --- | --- | --- |
 | 1 | Glava (brez id) | `h1` »ABC Vlaganja« (enako v `<title>`); štirje uvodni odstavki z razredom `lead` in krepkimi uvodnimi besedami: »Kaj je sklad?«, »Kaj je ETF?«, »Razlika?« (vzajemni sklad proti ETF, povezava na `#pojmi`) in »Kaj pokaže ta stran?«; opomba o umetni inteligenci | – | statično |
 | 2 | Lepljiva vrstica | Na zaslonih do 900 px prikaže vložek, obdobje in najboljšo možnost | `sbar` | dinamično |
-| 3 | Kalkulator (`kalkulator`) | Rumeno polje z najboljšim rezultatom in realno vrednostjo (`slabR`); vnosi (tudi inflacija `inf` in mesec odprtja INR `om`); črtni graf vrednosti skozi leta s pojasnilom ob dotiku; opombe; tabela rezultatov | `slabK`, `slabV`, `slabS`, `c`, `cr`, gumbi `.pre` (50, 100, 250, 400, 1.000 €), `L`, `Lr`, `y`/`yv`, `g`/`gv`, `reset`, `legend`, `fig1` > `ch1`, `tip1`, `notes`, `res`/`resb`, `baseLine` | dinamično |
+| 3 | Kalkulator (`kalkulator`) | Rumeno polje z najboljšim rezultatom in realno vrednostjo (`slabR`); pod njim okvir `inrWarn` (»Pozor: INR ne sprejme celotnega zneska«), viden samo, ko vplačila presežejo meje INR; vnosi (tudi inflacija `inf` in mesec odprtja INR `om`); črtni graf vrednosti skozi leta s pojasnilom ob dotiku; opombe; tabela rezultatov | `slabK`, `slabV`, `slabS`, `c`, `cr`, gumbi `.pre` (50, 100, 250, 400, 1.000 €), `L`, `Lr`, `y`/`yv`, `g`/`gv`, `reset`, `legend`, `fig1` > `ch1`, `tip1`, `notes`, `res`/`resb`, `baseLine` | dinamično |
 | 4 | Navigacija (`nav.nav`) | Povezave na razdelke 5–12 | – | statično |
 | 5 | Kaj si zapomniti (`na-kratko`) | Pet kratkih kartic s sklepi; številke v njih veljajo za 100 € na mesec, 20 let, 8 % | – | statično |
 | 6 | Osnovni pojmi (`pojmi`) | Slovar 14 pojmov (delnica, indeks, ETF, vzajemni sklad, TER, vstopna provizija, provizija za nakup, skrbnina, obrestno obrestovanje, davek na dobiček z normiranimi stroški in Doh-KDVP, INR, borzni posrednik, inflacija in realna vrednost, akumulacijski ETF) | – | statično |
@@ -160,7 +160,7 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 
 **Prikaz:** `compute()` → `rows`; `renderText()` uporablja rezultate iz `runAll` (z začetnim vložkom) tudi za razmike in opombe; `draw2()` / `data2()` (40 zneskov 25–1.000 €, brez začetnega vložka, predpomnjeno po `Y|g|om`).
 
-**Opombe pod grafom** (`notes`): presežek nad mejami INR (`overInr > 0`); `L > 0` (stopnja Infond po lestvici); `Y < 15`; `c < 50`; `c > 1.000`; zelo nizek donos (`g ≤ 3,5 %`); donos nad dolgoročnim povprečjem (`g > 10 %`).
+**Opozorilo pod rumenim poljem** (`inrWarn`, od 29. 11. 2026): presežek nad mejami INR (`overInr > 0`): koliko je izračunano do meje in koliko ni upoštevano. **Opombe pod grafom** (`notes`): `L > 0` (stopnja Infond po lestvici); `Y < 15`; `c < 50`; `c > 1.000`; zelo nizek donos (`g ≤ 3,5 %`); donos nad dolgoročnim povprečjem (`g > 10 %`).
 
 **Referenčne vrednosti** (neto €, 20 let, 8 %, model po drugi reviziji 29. 11. 2026; v oklepaju najboljši razmik v mesecih). Iste vrednosti preverja `tests/model.test.js`.
 

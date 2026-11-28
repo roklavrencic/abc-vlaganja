@@ -68,6 +68,8 @@ svg .axis{stroke:var(--axis);stroke-width:1}
 .tip b{display:block;margin-bottom:4px}
 .tip div{display:flex;align-items:center;gap:8px;justify-content:space-between;white-space:nowrap}
 .tip div span:first-child{display:inline-flex;align-items:center;gap:6px}
+.inrwarn{margin-top:12px;padding:12px 14px;border:2px solid var(--s4);border-left-width:8px;border-radius:6px;background:var(--panel);font-size:15px;line-height:1.45}
+.inrwarn b{display:block;font-size:16px;margin-bottom:4px}
 .notes{font-size:15px;color:var(--ink);display:grid;gap:6px}
 .notes p{margin:0;padding:8px 12px;background:var(--panel);border-radius:6px;max-width:none}
 .scroll{overflow-x:auto}
@@ -150,6 +152,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div class="sub" id="slabS">Izračun se nalaga …</div>
 <div class="sub" id="slabR" style="font-weight:500"></div>
 </div>
+<div class="inrwarn" id="inrWarn" role="note" hidden></div>
 <div class="field">
 <label for="c">Mesečni vložek</label>
 <div class="row"><input type="number" id="c" min="25" max="5000" step="5" value="100" inputmode="numeric"><span class="unit">€ na mesec</span></div>
@@ -571,7 +574,8 @@ $('sbar').textContent=nf.format(st.c)+' € na mesec'+(st.L>0?' + '+nf.format(st
 $('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}${o.r.dropped>0.5?'<br><span class="small">samo do meje INR</span>':''}</td><td class="n">${eur(o.r.paid??R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${eur(o.r.net/rf)}</td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${howBuy(o)}</td></tr>`).join('');
 $('baseLine').textContent='Brez kakršnih koli stroškov in davkov bi imel '+eur(R.base.value)+'. Vplačal bi '+eur(R.paid)+(st.L>0?' (od tega '+eur(st.L)+' na začetku)':'')+', ostalo je donos. Vse zneske razen stolpca »V današnjih evrih« prikazujemo nominalno, brez upoštevanja inflacije.';
 const notes=[];
-if(R.overInr>0.5)notes.push('INR sprejme v koledarskem letu odprtja (odprtje: '+MES[st.om]+') skupaj največ 20.000 €, nato največ 5.000 € na koledarsko leto (416,67 € na mesec) in skupaj največ 150.000 €. Za OTP INR, Ilirika INR in Modro varčevanje je zato izračunano samo '+eur(R.paid-R.overInr)+' vplačil do teh mej, '+eur(R.overInr)+' pa v teh vrsticah ni upoštevanih. Zato imajo te vrstice manj vplačanega denarja in niso neposredno primerljive z drugimi.');
+const w=$('inrWarn');w.hidden=!(R.overInr>0.5);
+if(R.overInr>0.5)w.innerHTML='<b>Pozor: INR ne sprejme celotnega zneska</b>V INR lahko v letu odprtja (odprtje: '+MES[st.om]+') vplačaš največ 20.000 €, nato največ 5.000 € na leto (416,67 € na mesec), skupaj največ 150.000 €. Pri <b style="display:inline;font-size:inherit">OTP INR, Ilirika INR in Modro</b> je zato izračunano samo '+eur(R.paid-R.overInr)+' vplačil, '+eur(R.overInr)+' pa ni upoštevanih nikjer. Te vrstice imajo manj vplačanega denarja in niso neposredno primerljive z drugimi možnostmi.';
 if(st.L>0)notes.push('Za začetni vložek je pri Sava Infond upoštevana vstopna provizija po lestvici za enkratna vplačila ('+nf1.format(infTier(st.L)*100)+' % pri '+eur(st.L)+'), pri IBKR, OTP in Iliriki pa provizija enega nakupa.');
 if(st.Y<15)notes.push('Pri obdobju, krajšem od 15 let, se v INR ob izplačilu plača 15 % davka od donosa. Na navadnem računu velja lestvica od 25 do 15 %.');
 if(st.c<50)notes.push('Ilirika Modro varčevanje zahteva najmanj 50 € na mesec, zato pri tem znesku ni v primerjavi.');
