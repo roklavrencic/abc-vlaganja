@@ -33,7 +33,7 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 
 | # | Razdelek (id) | Kaj vsebuje | Ključni elementi (id) | Vrsta |
 | --- | --- | --- | --- | --- |
-| 1 | Glava (brez id) | `h1` »ABC Vlaganja« (enako v `<title>`); dva uvodna odstavka z razredom `lead` in krepkima uvodnima besedama: »Kaj je sklad?« (razlaga sklada, ETF in vzajemnega sklada, povezava na `#pojmi`) in »Kaj pokaže ta stran?«; opomba o umetni inteligenci | – | statično |
+| 1 | Glava (brez id) | `h1` »ABC Vlaganja« (enako v `<title>`); trije uvodni odstavki z razredom `lead` in krepkimi uvodnimi besedami: »Kaj je sklad?«, »Kaj je ETF?« (ETF in vzajemni sklad, povezava na `#pojmi`) in »Kaj pokaže ta stran?«; opomba o umetni inteligenci | – | statično |
 | 2 | Lepljiva vrstica | Na zaslonih do 900 px prikaže vložek, obdobje in najboljšo možnost | `sbar` | dinamično |
 | 3 | Kalkulator (`kalkulator`) | Rumeno polje z najboljšim rezultatom in realno vrednostjo (`slabR`); vnosi (tudi inflacija `inf` in mesec odprtja INR `om`); črtni graf vrednosti skozi leta s pojasnilom ob dotiku; opombe; tabela rezultatov | `slabK`, `slabV`, `slabS`, `c`, `cr`, gumbi `.pre` (50, 100, 250, 400, 1.000 €), `L`, `Lr`, `y`/`yv`, `g`/`gv`, `reset`, `legend`, `fig1` > `ch1`, `tip1`, `notes`, `res`/`resb`, `baseLine` | dinamično |
 | 4 | Navigacija (`nav.nav`) | Povezave na razdelke 5–12 | – | statično |
