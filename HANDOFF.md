@@ -1,6 +1,6 @@
 # ABC vlaganja – tehnični dokument za predajo projekta
 
-Stanje: 28. 11. 2026, posodobljeno po strokovnem pregledu in popravkih istega dne (razdelki 2, 3, 4, 5, 6, 9, 10). Izvorni dokument: Claude Docs »ABC vlaganja – tehnični dokument za predajo projekta«.
+Stanje: 28. 11. 2026, posodobljeno po strokovnem pregledu in popravkih istega dne (razdelki 2, 3, 4, 5, 6, 9, 10) ter po drugi reviziji 29. 11. 2026 (razdelki 4, 5, 6, 9, 10). Izvorni dokument: Claude Docs »ABC vlaganja – tehnični dokument za predajo projekta«.
 
 ## 0. Povzetek za Claude Code
 
@@ -143,16 +143,16 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 - Trading212 in presežek INR: brez `entry`.
 - Sava Infond (`infondFee`): mesečno 1,5 % (varčevalni načrt), začetni vložek po lestvici `INF_TIERS` (3 % do 0,25 %); ko sredstva z vplačilom presežejo 100.000 €, velja `min(stopnja, lestvica(sredstva))`. Stopnja se obračuna od vrednosti kupljenih enot (`x/(1+e)`): od 100 € se naloži 98,52 € (potrjeno s KID Infond ZDA: 244 € pri 10.000 € in 2,5 %). TER `INF_TER = 0.025`.
 
-**INR omejitve** (`inrSplit(c, n, L, om)`, `withCap(c, n, g, fn, L, om)`; ZINR, 5. člen): koledarsko leto `y = floor((om + m)/12)`; v letu 0 do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj do 150.000 €. Začetni vložek ima prednost v mesecu 0. Mesečna vplačila so enakomerno razporejena: v letu odprtja največ `(20.000 − L_INR)/(12 − om)`, nato največ `5.000/12` na mesec (od 29. 11. 2026; prej so šla polna vplačila do dosežene meje, kar je povzročalo skakanje grafa razmikov). Meja se ne prenaša. Presežek (`over`, `overL`) gre v `fundSim(…, ETF_TER, …)` (Trading212). `runAll` vrne tudi `overInr` (skupni presežek) za opombo.
+**INR omejitve** (`inrSplit(c, n, L, om)`, `withCap(c, n, g, fn, L, om)`; ZINR, 5. člen): koledarsko leto `y = floor((om + m)/12)`; v letu 0 do 20.000 €, nato do 5.000 € na koledarsko leto, skupaj do 150.000 €. Začetni vložek ima prednost v mesecu 0. Mesečna vplačila so enakomerno razporejena: v letu odprtja največ `(20.000 − L_INR)/(12 − om)`, nato največ `5.000/12` na mesec (od 29. 11. 2026; prej so šla polna vplačila do dosežene meje, kar je povzročalo skakanje grafa razmikov). Meja se ne prenaša. To je predpostavka o razporedu: kdor vplačuje cel mesečni znesek do dosežene meje, ima v INR enako letno vsoto, le prej; rezultat INR bi bil do okoli 0,3 % višji (preverjeno 29. 11. 2026), graf razmikov pa ne bi bil monoton. Presežek (`over`, `overL`) gre v `fundSim(…, ETF_TER, …)` (Trading212). `runAll` vrne tudi `overInr` (skupni presežek) za opombo.
 
 **INR z nakupi na `f` mesecev** (`inrSim(dep, g, f, o, f0)`): denar se zbira v `cash`, nakup, ko se nabere `f` vplačil, ko naslednji mesec ni vplačila (npr. dosežena skupna meja) ali v mesecu 0 pri začetnem vložku; skrbnina `o.cust(v)/12` mesečno; ob koncu prodaja `o.buy(v)`, davek `inrTax(n, after + cash − paid)` (15 %, 0 % pri `Y ≥ 15`; ZDoh-2, 104.b člen), izplačilo `o.pay`.
 
 - `OTP.buy(x) = 0,003x + max(0,0002x, 10)`, `OTP.cust(v) = max(0,000996v, 6)`, `OTP.pay(x) = min(max(0,019x, 4), 120)`.
-- `ILI.buy(x) = max(0,003x, 1) + max(0,0005x, 9) + 6`, `ILI.cust(v) = max(8,40, 0,000096v) + 0,0001v`, `ILI.pay = 1,20`.
+- `ILI.buy(x) = max(0,003x, 1) + max(0,0005x, 9) + 6`, `ILI.cust(v) = max(8,40, 0,00054v) + 0,0001v` (0,0045 % povprečne mesečne vrednosti tujih FI = 0,054 % letno, najmanj 8,40 €, + ležarina tujega skrbnika ~0,01 %), `ILI.pay(x) = x > 50.000 ? 8,50 : 1,20`. Vir: Ilirika, cenik za INR (5. 3. 2026), točke 2.2, 2.3, 3.1, 4.2, 8.2.1.
 
 **Interactive Brokers** (`ibkr(dep, g, f, f0, fee)`, `freqIb`): oba cenika, `ibFix(x) = max(0,0005x, 3)` in `ibTier(x) = min(max(0,0005x, 1,25), 29) + min(max(0,000072x, 0,90), 72) + 0,02 + min(0,000008x, 4) + 0,01`. `freqIb` izbere cenik in razmik z najvišjim neto; rezultat ima `plan`. Provizija ob prodaji `fee(tot)`, davek `capTax`.
 
-**Ilirika Modro** (`modro(dep, g)`): letni strošek `0,0125·1,22 + ETF_TER`, vsako vplačilo −0,12 %, davek kot INR, skozi `withCap`; samo pri `c ≥ 50`.
+**Ilirika Modro** (`modro(dep, g)`): letni strošek `0,006·1,22 + ETF_TER` (0,60 % + DDV po ceniku za INR, točka 7.2; prej 1,25 % + DDV iz oglasov 2025), vsako vplačilo in končna prodaja −0,12 %, mesečno `ILI.cust(v)/12`, davek kot INR, izplačilo `ILI.pay`, skozi `withCap`; samo pri `c ≥ 50`.
 
 **Najboljši razmik** (`freqInr`, `freqIb`, `best`): simulacija za `FREQS = [1, 2, 3, 4, 6, 12]`; razlike pod 0,01 % neto zneska štejejo kot izenačenje in izbere se pogostejši nakup (graf razmikov je zato monoton). Izgubljen donos med čakanjem je v simulaciji vedno vključen (`cash` ne raste); tabela provizij ga prikaže kot `Σ_{k=0}^{f−1} c·((1+r)^k − 1)`.
 
@@ -162,19 +162,19 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 
 **Opombe pod grafom** (`notes`): presežek nad mejami INR (`overInr > 0`); `L > 0` (stopnja Infond po lestvici); `Y < 15`; `c < 50`; `c > 1.000`; zelo nizek donos (`g ≤ 3,5 %`); donos nad dolgoročnim povprečjem (`g > 10 %`).
 
-**Referenčne vrednosti** (neto €, 20 let, 8 %, model 29. 11. 2026; v oklepaju najboljši razmik v mesecih). Iste vrednosti preverja `tests/model.test.js`.
+**Referenčne vrednosti** (neto €, 20 let, 8 %, model po drugi reviziji 29. 11. 2026; v oklepaju najboljši razmik v mesecih). Iste vrednosti preverja `tests/model.test.js`.
 
 | Mesečno | Začetni | Odprtje | Brez stroškov | Trading212 | Sava Infond | Ilirika Modro | OTP INR | Ilirika INR | IBKR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 € | 0 € | jan | 57.266 | 54.327 | 40.935 | 47.749 | 53.921 (6) | 53.820 (6) | 53.540 (3, stopnjevani) |
-| 100 € | 10.000 € | jan | 103.876 | 100.507 | 69.401 | 82.451 | 98.937 (6) | 99.556 (6) | 99.693 (3, stopnjevani) |
-| 400 € | 25.000 € | jan | 345.588 | 332.760 | 235.562 | 288.707 | 334.023 (3) | 336.373 (3) | 331.459 (1, stopnjevani) |
-| 475 € | 0 € | jan | 272.014 | 258.055 | 194.643 | 229.885 | 260.991 (3) | 262.265 (3) | 256.818 (1, stopnjevani) |
-| 2.000 € | 20.000 € | dec | 1.238.539 | 1.178.909 | 881.164 | 1.129.021 | 1.179.612 (3) | 1.182.278 (3) | 1.177.562 (1, stopnjevani) |
+| 100 € | 0 € | jan | 57.266 | 54.327 | 40.935 | 51.651 | 53.921 (6) | 53.689 (6) | 53.540 (3, stopnjevani) |
+| 100 € | 10.000 € | jan | 103.876 | 100.507 | 69.401 | 91.469 | 98.937 (6) | 99.076 (6) | 99.693 (3, stopnjevani) |
+| 400 € | 25.000 € | jan | 345.588 | 332.760 | 235.562 | 312.602 | 334.023 (3) | 334.642 (3) | 331.459 (1, stopnjevani) |
+| 475 € | 0 € | jan | 272.014 | 258.055 | 194.643 | 247.030 | 260.991 (3) | 261.097 (3) | 256.818 (1, stopnjevani) |
+| 2.000 € | 20.000 € | dec | 1.238.539 | 1.178.909 | 881.164 | 1.155.657 | 1.179.612 (3) | 1.180.317 (3) | 1.177.562 (1, stopnjevani) |
 
 Prejšnje referenčne vrednosti (do 28. 11. 2026, pred popravki) so bile npr. za 100 €/0 €: 54.221 / 40.845 / 47.749 / 53.921 / 54.228 / 53.339.
 
-**Testi:** `node --test tests/model.test.js` (Node.js 18+). Pokrivajo zaprto formulo obrestnega obrestovanja, ničelni donos, davčne prehode pri 5, 10 in 15 letih, normirane stroške (primer FURS), pobot izgub, INR pri odprtju januarja, julija in decembra, ponastavitev letne meje, mejo 150.000 €, monotonost grafa razmikov, cenike, izgubljen donos med čakanjem, referenčne vrednosti in robne primere.
+**Testi:** `node --test tests/model.test.js` (Node.js 18+). Pokrivajo zaprto formulo obrestnega obrestovanja, ničelni donos, davčne prehode pri 5, 10 in 15 letih, normirane stroške (primer FURS), pobot izgub, INR pri odprtju januarja, julija in decembra, ponastavitev letne meje, mejo 150.000 €, monotonost grafa razmikov, odprtje sredi leta in oktobra, ohranitev vsote pri prenosu presežka, neodvisno simulacijo nakupov OTP, pravilo izenačenja, cenike (Ilirika, OTP, IBKR), izgubljen donos med čakanjem, referenčne vrednosti in robne primere.
 
 ## 5. Finančna in davčna logika
 
@@ -199,11 +199,11 @@ Stran upošteva dva davčna režima: navaden trgovalni račun z lestvico po leti
 | V koledarskem letu odprtja do 20.000 €, nato do 5.000 € na koledarsko leto (osnovni podračun) | ZINR, 5. člen (1); MF, dodatna pojasnila 14. 5. 2026 | da, `inrSplit` z mesecem odprtja |
 | Dodatnih 5.000 € na leto (od leta po odprtju) samo za slovenske izdajatelje | ZINR, 5. člen (2) | ne (ETF-ji niso slovenski) |
 | Skupaj največ 150.000 € vplačil | ZINR, 5. člen (3) | da, `INR_LIFE` |
-| 15 % od donosa (vrednost − vplačila) ob izplačilu, dokončni davek, obračuna ponudnik | ZDoh-2, 104.a–104.b člen; FURS | da, `inrTax` |
+| 15 % od izplačanega donosa; donos = vrednost na INR − vplačila na dan izplačila; izplačilo nad donosom je vračilo vplačil (ni obdavčeno) | ZDoh-2, 104.a in 104.c člen; FURS | da, `inrTax`, vendar samo za eno končno izplačilo celotnega računa (delna in vmesna izplačila niso modelirana) |
 | Prvo izplačilo po najmanj 15 letih od odprtja brez davka, če prej ni bilo izplačil; prav tako izplačilo najmanj 15 let po prejšnjem | ZDoh-2, 104.b člen | prvo da (`Y ≥ 15`), naslednja samo v besedilu |
 | En INR na osebo; prenos k drugemu ponudniku ni izplačilo | gov.si; ZDoh-2 | samo besedilo |
-| ETF-ji morajo vlagati v podjetja iz EU, EGP ali OECD | ZINR | vpliva na izbor ETF-jev |
-| Predlog novele ZINR-A (Vlada 26. 11. 2026): 40.000 € / 20.000 € / 300.000 €, ukinitev posebnega podračuna | MF, RTV SLO | ne (še ni sprejeta) |
+| ETF mora kotirati na organiziranem trgu ali MTF v EU, EGP ali OECD in po naložbeni politiki vlagati samo v izdajatelje s sedežem v EU, EGP ali OECD; ponudnik presodi, katere ETF-je ponuja (novela predvideva presojo ob vsaki pridobitvi po dejanski sestavi) | ZINR, 7. člen (1., 2. odst.); predlog ZINR-A | vpliva na izbor ETF-jev |
+| Predlog novele ZINR-A: 40.000 € / 20.000 € / 300.000 €, ukinitev posebnega podračuna. Status 28. 11. 2026: javna obravnava 19. 10.–2. 11. 2026, vlada sprejela predlog 26. 11. 2026 (nujni postopek), DZ ni sprejel, ni objave v UL, ne velja | MF, RTV SLO | ne |
 
 **ETF-ji**
 
@@ -240,21 +240,21 @@ Preverjeno 28. 11. 2026. Stolpec »V kodi« pove, ali in kako je postavka v mode
 | IBKR | Kliring, regulator | 0,02 € + 0,0008 % (največ 4 €), 0,01 € | da, `ibTier` | isti |
 | IBKR | Skrbnina | 0 € | da | |
 | OTP INR | Posredniška provizija (spletno) | 0,3 %, brez minimuma | da, `OTP.buy` | [OTP izvleček cenika 21. 9. 2026](https://www.otpbanka.si/downloadfile.ashx?fileid=341243) |
-| OTP INR | Tuji izvršilni partner (Baader, Xetra) | 0,02 %, najmanj 10 € | da, `OTP.buy` | FinPortal.si (22. 11. 2026); nepreverjeno v izvlečku |
+| OTP INR | Tuji izvršilni partner (Baader, Xetra) | 0,02 %, najmanj 10 € (poravnava vključena v minimum) | da, `OTP.buy` | [OTP celoten cenik 21. 9. 2026](https://www.otpbanka.si/downloadfile.ashx?fileid=333212), točka 2.2 b |
 | OTP INR | Skrbnina tujih VP | 0,0996 % na leto, skupaj najmanj 6 € | da, `OTP.cust` | izvleček cenika |
 | OTP INR | Vodenje INR | brez nadomestila | da (0) | izvleček cenika |
 | OTP INR | Domači VP pri KDD | 12 € + 0,0276 % | ne (ni domačih VP) | izvleček cenika |
 | OTP INR | Izplačilo | 1,9 %, 4–120 € | da, `OTP.pay` | FinPortal.si, Obrestuj.si; nepreverjeno v izvlečku |
 | OTP INR | Popust 2026 | 50 % na posredniško provizijo | ne (začasen) | izvleček cenika |
-| Ilirika INR | Posredniška provizija (spletno) | 0,3 %, najmanj 1 € | da, `ILI.buy` | [Ilirika, tipski primeri](https://www.ilirika.si/Data/Documents/INR_Tipski_Primeri_Stroskov_ILI.pdf) |
+| Ilirika INR | Posredniška provizija (spletno) | 0,3 %, najmanj 1 € | da, `ILI.buy` | [Ilirika, cenik za INR 5. 3. 2026](https://www.ilirika.si/Data/Documents/CENIK%20STORITEV%20ILIRIKE%20D.D.%20LJUBLJANA%20-%20INR.pdf), točka 3.1 |
 | Ilirika INR | Tuji izvršilni partner | najmanj 9 € (0,05 % po FinPortal, nepreverjeno) | da, `ILI.buy` | isti |
-| Ilirika INR | Poravnava na tujih trgih | 6 € na posel | da, `ILI.buy` | isti |
-| Ilirika INR | Vzdrževanje stanj | najmanj 8,40 € na leto (0,0096 % po Obrestuj, 0,054 % po FinPortal; nepreverjeno) | da, `ILI.cust` | isti |
+| Ilirika INR | Poravnava na tujih trgih | 6 € na posel | da, `ILI.buy` | cenik za INR, točka 4.2 |
+| Ilirika INR | Vzdrževanje stanj tujih FI | 0,0045 % povprečne mesečne vrednosti (≈ 0,054 % letno), najmanj 8,40 € na leto (0,0096 % velja za domače VP v KDD) | da, `ILI.cust` | cenik za INR, točki 2.2, 2.3 |
 | Ilirika INR | Ležarina tujega skrbnika | okoli 0,01 % (0,50 € pri 5.000 €) | da, `ILI.cust` | isti |
 | Ilirika INR | KDD | pri samo tujih VP se ne zaračuna | ne | isti |
-| Ilirika INR | Izplačilo | 1,20 € | da, `ILI.pay` | FinPortal.si; nepreverjeno |
+| Ilirika INR | Nakazilo (izplačilo) | 1,20 € do 50.000 €, nad tem 8,50 €; vodenje INR brezplačno | da, `ILI.pay` | cenik za INR, točki 1 in 8.2.1 |
 | Ilirika | Ilirika Global UCITS ETF (WORLD, SI0027400025) | upravljavska provizija 0,60 %, kotira od 28. 7. 2026 | ne | Ilirika, Ljubljanska borza |
-| Ilirika | Modro varčevanje | 1,25 % + DDV na leto, 0,12 % na transakcijo, najmanj 50 € | da, `modro()` (TER naložb nepreverjen) | [Ilirika](https://www.ilirika.si/mesecno-varcevanje) |
+| Ilirika | Modro varčevanje (v INR) | 0,60 % + DDV na leto, 0,12 % na transakcijo, vzdrževanje stanj po točki 2, najmanj 50 € na mesec | da, `modro()` (TER naložb nepreverjen) | cenik za INR, točka 7.2 |
 | Sava Infond | Tekoči stroški 2025 | ZDA 2,52 %, Globalni delniški okoli 2,4–2,5 % | da, poenostavljeno 2,5 % | [infond.si](https://www.infond.si/infond-zda?tab=6) |
 | Sava Infond | Vstopni stroški | lestvica 3 % do 0,25 %; varčevalni načrt 25–1.000 € polovični (1,5 %) | da, `infondFee` | isti, KID |
 | Sava Infond | Izstopni stroški | 0 % | da | isti |
@@ -361,24 +361,32 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | P13 | Viri brez datumov, nekateri podatki brez vira | Tabela virov z datumom, oznake »nepreverjeno« | – |
 | P14 | Statični začetni znesek 13.383 € | Polje se napolni iz izračuna | – |
 | P16 | Donos trga samo do 11 %, obdobje do 35 let | Donos 0–25 % z označenim zgodovinskim pasom 7–10 % in opozorilom nad 10 %; obdobje do 50 let; številke nad milijardo (»mrd«) in manjša pisava dolgih zneskov v rumenem polju (29. 11. 2026) | MSCI, Damodaran |
+| P17 | »Davek na vplačila zadnjih 15 let« (napačno: davek je od dobička) | Besedila: davek od dobička vsakega nakupa, normirani stroški, FIFO, stopnje po letih (29. 11. 2026) | ZDoh-2, 96., 97., 103., 132. člen |
+| P18 | Ilirika: vzdrževanje stanj 0,0096 % (to je stopnja za domače VP); izplačilo vedno 1,20 € | 0,054 % letno za tuje FI, najmanj 8,40 €; nakazilo nad 50.000 € 8,50 € | Ilirika, cenik za INR 5. 3. 2026 |
+| P19 | Ilirika Modro: 1,25 % + DDV, brez skrbnine in prodajnih stroškov | 0,60 % + DDV, skrbnina, 0,12 % ob prodaji, nakazilo | Ilirika, cenik za INR 5. 3. 2026, točka 7.2 |
+| P20 | »Več kot četrtino« pri skladih: TER sam poje 24,8 %, skupaj s stroški in davkom 28,5 % | Natančnejše besedilo z razčlenitvijo | izračun modela |
+| P21 | IBKR stopnjevani »okoli 2,20 €« | Točni zneski po velikosti nakupa, prelom okoli 4.000 € | IBKR |
+| P22 | »Trgi v razvoju v INR niso dovoljeni«, VWCE »zaradi trgov v razvoju« | Natančno pravilo iz ZINR 7. člena (sedež izdajateljev, kotacija, seznam ponudnika) | ZINR |
+| P23 | Tabela 10-letnih donosov (extraETF, do 11/2026, padec 5 let) nepreverljiva | Nadomeščena s fynup (2016–2025, leto 2022) z ISIN | fynup.at |
+| P24 | Pari »Isti trg« brez ISIN; status novele nejasen | ISIN dodani; status po korakih | fynup, MF |
 | P15 | Graf »Najboljši razmik« je pri INR nad 417 € skakal med 2 in 3 meseci (polna vplačila do meje, nato nič; denar je čakal na nakup do naslednjega termina; izenačenja) | Enakomerna razporeditev vplačil v letu, takojšnji nakup, ko vplačil ni več, toleranca 0,01 % (29. 11. 2026) | – |
 
-**Preverjeno in ohranjeno:** 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
+**Preverjeno in ohranjeno (tudi 29. 11. 2026):** vseh 24 ETF-jev s fynup in 11 skladov Sava Infond (CAGR preračunan iz letnih sprememb VEP) se ujema na dve decimalki; OTP tuji partner v celotnem ceniku; IBKR fiksni/stopnjevani; davčna pravila. 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
 
 **Odprte težave in nepreverjeni podatki:**
 
 | # | Področje | Težava | Posledica |
 | --- | --- | --- | --- |
-| 1 | Podatki Ilirika | Odstotek vzdrževanja stanj (0,0096 % ali 0,054 % po FinPortal), 0,05 % tujega partnerja in izplačilo 1,20 € niso potrjeni v uradnem ceniku (PDF ni berljiv) | Pri velikih zneskih je skrbnina lahko podcenjena |
-| 2 | Podatki OTP | Tuji partner (0,02 %, najmanj 10 €) in izplačilo 1,9 % sta iz primerjalnikov, ne iz izvlečka cenika; ali se fiksni del 12 € (domači VP pri KDD) zaračuna tudi brez domačih VP, ni jasno | Možna manjša napaka |
+| 1 | Podatki Ilirika | Cenik navaja »0,0045 % povprečne mesečne vrednosti« (razlaga: mesečno, ≈ 0,054 % letno); 0,05 % tujega partnerja in odstotek ležarine tujega skrbnika (Priloga 1) nista potrjena | Možna manjša napaka |
+| 2 | Podatki OTP | Izplačilo 1,9 % (4–120 €) je iz primerjalnikov, v ceniku ga nismo našli; ali se fiksni del 12 € (domači VP pri KDD) zaračuna tudi brez domačih VP, ni jasno; Priloga cenika navaja tudi pristojbino Xetra 0,0036 % (min. 0,60 €), za katero ni jasno, ali velja pri Baader | Možna manjša napaka |
 | 3 | IBKR stopnjevani | Uporabljena borzna tarifa Xetra za standardna naročila; za »retail« naročila je lahko nižja ali je ni | Stopnjevani cenik je morda nekoliko precenjen |
 | 4 | Sava Infond | Ali se pri sredstvih nad 100.000 € 50 % popust varčevalnega načrta prišteje lestvici, ni jasno; uporabljen je nižji od obeh | Možna manjša napaka |
 | 5 | Model ETF | Košarica treh ETF-jev je en ETF; ni celih enot in ni rotacije | Pri majhnih zneskih optimistično |
-| 6 | Ilirika Modro | TER ETF-jev v portfelju ni preverjen (v izračunu 0,05 %); če Modro vlaga v sklad WORLD, so stroški višji | Rezultat za Modro je lahko previsok |
+| 6 | Ilirika Modro | TER ETF-jev v portfelju ni preverjen (v izračunu 0,05 %); če Modro vlaga v Ilirikine ETF-je (npr. WORLD, provizija 0,60 %), so stroški višji | Rezultat za Modro je lahko previsok |
 | 7 | Model splošno | Enak donos za vse; dejanski zaostanek skladov za trgom je bil 1,6–4,7 točke na leto | Razlika do skladov podcenjena |
 | 8 | Model splošno | Ni nihanja, delnih dvigov, obresti na gotovino, spreada, davka na tuje dividende v skladih | Poenostavljeno |
 | 9 | INR | Posebni podračun (5.000 € za slovenske naložbe) ni modeliran; predlog novele ZINR (Vlada 26. 11. 2026: 40.000 / 20.000 / 300.000 €) ni upoštevan, ker še ni sprejet | Ob sprejetju novele posodobi `INR_FIRST`, `INR_YEAR`, `INR_LIFE` |
-| 10 | Podatki | Tabela 10-letnih donosov (extraETF) ni bila ponovno preverjena in ima drugo obdobje kot 15-letna primerjava; ostali 15-letni donosi niso bili posamično ponovno preverjeni | Označeno na strani |
+| 10 | Podatki | Da so ETF-ji iz 10-letne tabele (npr. iShares MSCI Korea) še na OTP seznamu za INR, ni bilo ponovno preverjeno | Opomba na strani |
 | 11 | Podatki | Razpoložljivost ETF-jev na Trading212 ni preverjena | Opomba na strani |
 | 12 | Kalkulator | Najmanjši mesečni vložek je 25 €; graf `ch2` brez začetnega vložka in do 1.000 € | – |
 | 13 | Koda | Drsniki brez zamika (debounce); `data2()` ob spremembi `Y`, `g` ali `om` izvede okoli 1.000 simulacij | Lahko počasno na starejših telefonih |
@@ -395,13 +403,16 @@ Nič od spodaj naštetega še ni implementirano (implementirano je opisano v raz
 - [x] `HANDOFF.md` in `CLAUDE.md` v repozitoriju (28. 11. 2026).
 - [x] Testi modela (`tests/model.test.js`, 28. 11. 2026).
 - [ ] Odloči, ali je GitHub edini vir ali se vzdržuje tudi Claude artefakt (odprto vprašanje za uporabnika).
-- [ ] Pridobi berljiv uradni cenik Ilirike za INR in potrdi vzdrževanje stanj, tujega partnerja in izplačilo.
-- [ ] Potrdi OTP provizijo tujega partnerja in izplačilo v celotnem ceniku (točka 2.2).
+- [x] Uradni cenik Ilirike za INR (5. 3. 2026) prebran; vzdrževanje stanj, poravnava, nakazilo in Modro popravljeni (29. 11. 2026).
+- [ ] Preberi Ilirikino Prilogo 1 (tuji partner, ležarina tujega skrbnika).
+- [x] OTP tuji partner potrjen v celotnem ceniku (29. 11. 2026).
+- [ ] Potrdi OTP strošek izplačila z INR (1,9 %).
 - [ ] Preveri, v kaj vlaga Ilirika Modro varčevanje, in popravi `modro()`.
 - [ ] Preveri razpoložljivost ETF-jev na Trading212.
 - [ ] Ko bo novela ZINR sprejeta (40.000 / 20.000 / 300.000 €, ukinitev posebnega podračuna), posodobi konstante `INR_*`, besedila in vire; predvidi tudi prehodno določbo za že odprte račune.
 - [ ] Po 1. 1. 2027 posodobi 15-letno obdobje na 2012–2026 in na novo preveri vse donose.
-- [ ] Odloči o tabeli 10-letnih donosov: preveri in uskladi ali odstrani.
+- [x] Tabela 10-letnih donosov nadomeščena s preverjenimi podatki fynup (29. 11. 2026).
+- [ ] Odloči, ali naj INR vplačila sledijo celotnemu mesečnemu znesku do meje (natančneje, a graf razmikov ni monoton) ali enakomerni razporeditvi (zdaj).
 - [ ] Izloči cenike in donose v en objekt z virom in datumom za vsako vrednost.
 
 **Prednost 2: nove funkcije**
