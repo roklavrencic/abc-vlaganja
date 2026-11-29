@@ -205,7 +205,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <tbody id="resb"></tbody>
 </table>
 </div>
-<p class="small" style="margin-top:8px" id="baseLine"></p>
+<p class="small" style="margin-top:8px"><span id="baseLine"></span> <a href="#predpostavke-izracuna">Predpostavke izračuna</a></p>
 </div>
 </section>
 
@@ -361,7 +361,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <h2>Predpostavke in viri</h2>
 <div class="split">
 <div>
-<h3>Predpostavke izračuna</h3>
+<h3 id="predpostavke-izracuna" style="scroll-margin-top:60px">Predpostavke izračuna</h3>
 <ul>
 <li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto, izbira 0–25&nbsp;%). To je predpostavka, ne napoved. Dolgoročno zgodovinsko povprečje delnic je bilo okoli 7–10&nbsp;% na leto (MSCI World od leta 1988 okoli 9&nbsp;%, ZDA od leta 1928 okoli 10&nbsp;%, v USD). V resnici bodo donosi drugačni in bodo nihali, tudi negativno.</li>
 <li>Vplačilo je na začetku vsakega meseca, začetni vložek je vplačan in kupljen v prvem mesecu. Kalkulator predpostavlja eno samo izplačilo celotnega zneska ob koncu izbranega obdobja. Delna ali večkratna izplačila niso modelirana.</li>
@@ -369,7 +369,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, LYP6 20&nbsp;%, LCUJ 10&nbsp;%, tehtani TER 0,05&nbsp;%, akumulacijski razredi, zato ni dividend. Ilirika Modro: upravljanje + predpostavljeni TER 0,05&nbsp;%.</li>
 <li>Navaden račun (Trading212, IBKR, Sava Infond): vsako vplačilo je svoj lot. Od pozitivne razlike se odštejejo normirani stroški (1&nbsp;% nakupne in 1&nbsp;% prodajne vrednosti, največ do razlike). Morebitne izgube zmanjšajo dobičke istega leta. Stopnja je 25&nbsp;%, po dopolnjenih 5 letih 20&nbsp;%, po dopolnjenih 10 letih 15&nbsp;%, po 15 letih 0&nbsp;%. Vplačilo, ki je ob prodaji staro natanko 5 let, se šteje kot 5 let imetništva.</li>
 <li>INR: v koledarskem letu odprtja do 20.000&nbsp;€, nato 5.000&nbsp;€ na koledarsko leto, skupaj 150.000&nbsp;€. Izračun letno mejo enakomerno razporedi po preostalih mesecih koledarskega leta: v letu odprtja (20.000&nbsp;€ − začetni vložek) / število mesecev do konca leta, nato 416,67&nbsp;€ na mesec. Kdor v INR vplačuje cel mesečni znesek, dokler meja ni dosežena, ima v INR enako vsoto, le prej v letu. Rezultat za INR je tako lahko do okoli 0,3&nbsp;% višji. Vplačila nad mejami v vrsticah INR niso upoštevana, zato je pri višjih zneskih tam vplačano manj kot pri drugih možnostih. Ko INR ne prejema več vplačil, se zbrani denar kupi takoj. Ob izplačilu se plača 15&nbsp;% od donosa (vrednost računa minus vplačila, ZDoh-2, 104.c člen), pri obdobju vsaj 15 let pa 0&nbsp;%. Kalkulator predpostavlja eno samo izplačilo celotnega zneska ob koncu izbranega obdobja. Delna ali večkratna izplačila niso modelirana.</li>
-<li>Model šteje en nakup kot eno naročilo. To ustreza vlagatelju, ki vsakič kupi samo en ETF, in sicer tistega, ki je najbolj pod ciljnim deležem. Kdor ob vsakem nakupu kupi vse tri, plača pri OTP in Iliriki približno trikrat več fiksnih provizij.</li>
+<li>Model šteje en nakup kot eno naročilo. To ustreza vlagatelju, ki vsakič kupi samo en ETF, in sicer tistega, ki je najbolj pod ciljnim deležem. Kdor ob vsakem nakupu kupi vse tri, plača pri OTP in Iliriki približno trikrat več fiksnih provizij. Primer za 20 let in 8&nbsp;% donosa, ko je vsak nakup razdeljen na tri naročila (70/20/10&nbsp;%) in je razmik med nakupi ponovno izbran: pri 100&nbsp;€ na mesec ostane pri OTP INR 1.485&nbsp;€ (2,8&nbsp;%) manj, pri Ilirika INR 1.712&nbsp;€ (3,2&nbsp;%) manj; pri 417&nbsp;€ na mesec 3.043&nbsp;€ (1,3&nbsp;%) oziroma 3.569&nbsp;€ (1,6&nbsp;%) manj. Najboljši razmik se pri tem podaljša, npr. pri 100&nbsp;€ s 6 na 12 mesecev. Vir: izračun z modelom te strani, 29. 11. 2026.</li>
 <li>Pri OTP, Iliriki in IBKR je izbran najboljši razmik nakupov (1, 2, 3, 4, 6 ali 12 mesecev). Če je razlika med razmiki manjša od 0,01&nbsp;%, je izbran pogostejši nakup. Simulacija upošteva tudi donos, ki ga izgubiš, ker denar do nakupa čaka na računu brez obresti. Pri IBKR je izbran cenejši od obeh cenikov.</li>
 <li>Ni upoštevano: obresti na neinvestiran denar, stroški bančnega računa, razlika med nakupno in prodajno ceno (spread), cele enote ETF-jev, začasni popusti v letu 2026, morebitne spremembe zakonov in cenikov.</li>
 </ul>
