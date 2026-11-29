@@ -1,5 +1,5 @@
 // Testi modela kalkulatorja ABC vlaganja.
-// Zagon: node --test tests/
+// Zagon: node --test tests/model.test.js
 // Koda modela se prebere neposredno iz index.html (med oznakama MODEL-START in MODEL-END),
 // zato testi vedno preverjajo isto kodo, kot jo uporablja objavljena stran.
 const test = require('node:test');
