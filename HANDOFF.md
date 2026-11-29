@@ -1,6 +1,6 @@
 # ABC vlaganja – tehnični dokument za predajo projekta
 
-Stanje: 28. 11. 2026, posodobljeno po strokovnem pregledu in popravkih istega dne (razdelki 2, 3, 4, 5, 6, 9, 10) ter po drugi reviziji 29. 11. 2026 (razdelki 4, 5, 6, 9, 10). Izvorni dokument: Claude Docs »ABC vlaganja – tehnični dokument za predajo projekta«.
+Stanje: 28. 11. 2026, posodobljeno po strokovnem pregledu in popravkih istega dne (razdelki 2, 3, 4, 5, 6, 9, 10) ter po drugi reviziji 29. 11. 2026 (razdelki 4, 5, 6, 9, 10) in tretjem pregledu 29. 11. 2026 (usklajena besedila, viri in dokumentacija z neodvisno revizijo in preverjanjem cenikov; model in številke nespremenjeni; razdelki 6, 9, 10). Izvorni dokument: Claude Docs »ABC vlaganja – tehnični dokument za predajo projekta«.
 
 ## 0. Povzetek za Claude Code
 
@@ -229,7 +229,7 @@ Stran upošteva dva davčna režima: navaden trgovalni račun z lestvico po leti
 
 ## 6. Ponudniki in stroški
 
-Preverjeno 28. 11. 2026. Stolpec »V kodi« pove, ali in kako je postavka v modelu. »Nepreverjeno« pomeni, da podatka ni bilo mogoče potrditi v primarnem viru.
+Preverjeno 28. 11. 2026, ceniki OTP in Ilirike ter OTP seznam instrumentov za INR ponovno 29. 11. 2026. Stolpec »V kodi« pove, ali in kako je postavka v modelu. »Nepreverjeno« pomeni, da podatka ni bilo mogoče potrditi v primarnem viru.
 
 | Ponudnik | Postavka | Vrednost | V kodi | Vir |
 | --- | --- | --- | --- | --- |
@@ -241,13 +241,18 @@ Preverjeno 28. 11. 2026. Stolpec »V kodi« pove, ali in kako je postavka v mode
 | IBKR | Xetra borza (ETF, standardna naročila) | 0,0072 %, 0,90–72 € | da, `ibTier` (retail tarifa nepreverjena) | [IBKR Xetra](https://www.interactivebrokers.ie/en/accounts/fees/IBIS-StkFees.php) |
 | IBKR | Kliring, regulator | 0,02 € + 0,0008 % (največ 4 €), 0,01 € | da, `ibTier` | isti |
 | IBKR | Skrbnina | 0 € | da | |
-| OTP INR | Posredniška provizija (spletno) | 0,3 %, brez minimuma | da, `OTP.buy` | [OTP izvleček cenika 21. 9. 2026](https://www.otpbanka.si/downloadfile.ashx?fileid=341243) |
+| OTP INR | Posredniška provizija (spletno) | 0,3 %, brez minimuma | da, `OTP.buy` | [OTP izvleček cenika 21. 9. 2026](https://www.otpbanka.si/downloadfile.ashx?fileid=341243) (preverjeno 29. 11. 2026) |
+| OTP INR | Posredniška provizija (spletno), paket Premium ali Private Banking | 0,20 %, brez minimuma | ne (izračun uporablja 0,30 %) | izvleček in celoten cenik 21. 9. 2026 (preverjeno 29. 11. 2026) |
+| OTP INR | Tuji partner Baader, Gettex | 3,00 € na transakcijo (na OTP seznamu za INR je na Gettexu samo SPYL; LYP6 in LCUJ samo Xetra) | ne (izračun uporablja Xetro) | celoten cenik 21. 9. 2026, točka 2.2; [OTP seznam instrumentov za INR](https://www.otpbanka.si/downloadfile.ashx?fileid=339595) (oba preverjena 29. 11. 2026) |
+| OTP INR | Prenos tujih vrednostnih papirjev | 20,00 € + strošek skrbniške banke (splošna postavka; posebne postavke za prenos INR ni) | ne | celoten cenik 21. 9. 2026 |
 | OTP INR | Tuji izvršilni partner (Baader, Xetra) | 0,02 %, najmanj 10 € (poravnava vključena v minimum) | da, `OTP.buy` | [OTP celoten cenik 21. 9. 2026](https://www.otpbanka.si/downloadfile.ashx?fileid=333212), točka 2.2 b |
 | OTP INR | Skrbnina tujih VP | 0,0996 % na leto, skupaj najmanj 6 € | da, `OTP.cust` | izvleček cenika |
 | OTP INR | Vodenje INR | brez nadomestila | da (0) | izvleček cenika |
 | OTP INR | Domači VP pri KDD | 12 € + 0,0276 % | ne (ni domačih VP) | izvleček cenika |
-| OTP INR | Izplačilo | 1,9 %, 4–120 € | da, `OTP.pay` | FinPortal.si, Obrestuj.si; nepreverjeno v izvlečku |
+| OTP INR | Izplačilo | 1,9 %, 4–120 € | da, `OTP.pay` (vpliv največ 120 € v celotnem obdobju) | Postavka je bila v prejšnjem izvlečku cenika (razdelek 7.1 »Nadomestilo za obdelavo izplačila povezanega z INR«: 1,90 %, najmanj 4 €, največ 120 €; za izplačilo na zahtevo imetnika, ob mirovanju INR in dediču). V veljavnem izvlečku (razdelki 1–5) in celotnem ceniku od 21. 9. 2026 je ni. Sekundarno: FinPortal.si, Obrestuj.si. Preverjeno 29. 11. 2026 |
 | OTP INR | Popust 2026 | 50 % na posredniško provizijo | ne (začasen) | izvleček cenika |
+| Ilirika INR | Obračun nadomestil | na posamezno naročilo; več transakcij z istim instrumentom v istem dnevu ima eno poravnavo; najmanjša posredniška provizija se računa na vse transakcije v dnevu | model: en nakup = eno naročilo | cenik za INR 5. 3. 2026, točki 3 in 4 (preverjeno 29. 11. 2026) |
+| Ilirika INR | Prenos k novemu ponudniku INR | brez nadomestila Ilirike (prenos FI in nakazilo denarja); neposredni stroški po Prilogi 1 niso preverjeni | ne | cenik za INR, točki 5.1.2 in 8.2.1 |
 | Ilirika INR | Posredniška provizija (spletno) | 0,3 %, najmanj 1 € | da, `ILI.buy` | [Ilirika, cenik za INR 5. 3. 2026](https://www.ilirika.si/Data/Documents/CENIK%20STORITEV%20ILIRIKE%20D.D.%20LJUBLJANA%20-%20INR.pdf), točka 3.1 |
 | Ilirika INR | Tuji izvršilni partner | najmanj 9 € (0,05 % po FinPortal, nepreverjeno) | da, `ILI.buy` | isti |
 | Ilirika INR | Poravnava na tujih trgih | 6 € na posel | da, `ILI.buy` | cenik za INR, točka 4.2 |
@@ -375,6 +380,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | P25 | Presežek nad mejami INR je bil v vrsticah INR vložen na Trading212, zato vrstica INR ni kazala samo INR | Vrstice INR upoštevajo samo vplačila do mej; vplačano, stroški in opomba po vrsticah (29. 11. 2026, na željo uporabnika) | ZINR, 5. člen |
 | P26 | Razdelek »Trije ETF-ji, ki so v izračunu pri vseh ponudnikih« (tabela ETF-jev, regije proti FTSE All-World, alternative) in tabela »Donosi širokih indeksov v zadnjih 10 letih« sta podvajala vsebino zgoraj | Odstranjeno; razdelek `etf` se zdaj imenuje »Pravila INR«, pravilo ZINR 7. člena je ena od točk; iz tabele virov odstranjeni uteži FTSE All-World in 10-letni donosi (29. 11. 2026, uporabnik) | – |
 | P27 | Graf »Najboljši razmik med nakupi« je kazal samo OTP INR, Ilirika INR in IBKR | Dodani Trading212, Sava Infond in Ilirika Modro (simulacija z zbiranjem vplačil; pri vseh je najboljši nakup vsak mesec); večji zgornji rob grafa, zadnja oznaka osi na telefonu ni več odrezana (29. 11. 2026, uporabnik) | – |
+| P28 | OTP izplačilo 1,9 % označeno samo kot podatek iz primerjalnikov; ni bilo omenjeno OTP Premium 0,20 % ne Gettex; model brez pojasnila, da je en nakup eno naročilo; neenotno besedilo o enem končnem izplačilu; datumi preverjanja | Besedila in viri usklajeni (izplačilo iz prejšnjega izvlečka, Premium, Gettex, Ilirika »na posamezno naročilo« in prenos, predpostavka o enem naročilu, enotno besedilo o enem izplačilu, datumi in »zadnji poskus« pri nepreverjenih podatkih); vsebina celic tabele virov ovita v `<span>`, da se na telefonu besedilo s povezavami ne razbije v stolpce; model nespremenjen (29. 11. 2026, tretji pregled) | OTP cenik in izvleček 21. 9. 2026, OTP seznam za INR, Ilirika cenik za INR 5. 3. 2026 |
 
 **Preverjeno in ohranjeno (tudi 29. 11. 2026):** vseh 24 ETF-jev s fynup in 11 skladov Sava Infond (CAGR preračunan iz letnih sprememb VEP) se ujema na dve decimalki; OTP tuji partner v celotnem ceniku; IBKR fiksni/stopnjevani; davčna pravila. 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
 
@@ -383,10 +389,10 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | # | Področje | Težava | Posledica |
 | --- | --- | --- | --- |
 | 1 | Podatki Ilirika | Cenik navaja »0,0045 % povprečne mesečne vrednosti« (razlaga: mesečno, ≈ 0,054 % letno); 0,05 % tujega partnerja in odstotek ležarine tujega skrbnika (Priloga 1) nista potrjena | Možna manjša napaka |
-| 2 | Podatki OTP | Izplačilo 1,9 % (4–120 €) je iz primerjalnikov, v ceniku ga nismo našli; ali se fiksni del 12 € (domači VP pri KDD) zaračuna tudi brez domačih VP, ni jasno; Priloga cenika navaja tudi pristojbino Xetra 0,0036 % (min. 0,60 €), za katero ni jasno, ali velja pri Baader | Možna manjša napaka |
+| 2 | Podatki OTP | Izplačilo 1,9 % (4–120 €) je bilo v prejšnjem izvlečku cenika (7.1), v veljavnem izvlečku in celotnem ceniku od 21. 9. 2026 ga ni (preverjeno 29. 11. 2026); izračun ga zaenkrat upošteva, vpliv največ 120 €; ali se fiksni del 12 € (domači VP pri KDD) zaračuna tudi brez domačih VP, ni jasno; Priloga cenika navaja tudi pristojbino Xetra 0,0036 % (min. 0,60 €), za katero ni jasno, ali velja pri Baader | Možna manjša napaka |
 | 3 | IBKR stopnjevani | Uporabljena borzna tarifa Xetra za standardna naročila; za »retail« naročila je lahko nižja ali je ni | Stopnjevani cenik je morda nekoliko precenjen |
 | 4 | Sava Infond | Ali se pri sredstvih nad 100.000 € 50 % popust varčevalnega načrta prišteje lestvici, ni jasno; uporabljen je nižji od obeh | Možna manjša napaka |
-| 5 | Model ETF | Košarica treh ETF-jev je en ETF; ni celih enot in ni rotacije | Pri majhnih zneskih optimistično |
+| 5 | Model ETF | Košarica treh ETF-jev je en ETF in en nakup je eno naročilo (ustreza nakupu samo enega ETF-ja, najbolj pod ciljnim deležem); ni celih enot. Pri OTP in Iliriki se nadomestila obračunajo na naročilo, zato kdor ob vsakem nakupu kupi vse tri, plača približno trikrat več fiksnih provizij (Ilirika, cenik za INR, točka 4) | Pri majhnih zneskih in nakupu vseh treh ETF-jev optimistično |
 | 6 | Ilirika Modro | TER ETF-jev v portfelju ni preverjen (v izračunu 0,05 %); če Modro vlaga v Ilirikine ETF-je (npr. WORLD, provizija 0,60 %), so stroški višji | Rezultat za Modro je lahko previsok |
 | 7 | Model splošno | Enak donos za vse; dejanski zaostanek skladov za trgom je bil 1,6–4,7 točke na leto | Razlika do skladov podcenjena |
 | 8 | Model splošno | Ni nihanja, delnih dvigov, obresti na gotovino, spreada, davka na tuje dividende v skladih | Poenostavljeno |
@@ -398,6 +404,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | 14 | Dostopnost | Grafa nimata tabelnega prikaza; okence deluje samo z miško ali dotikom | – |
 | 15 | Zasebnost | Pisava z Google Fonts | Zunanji zahtevek |
 | 16 | Vzdrževanje | Ceniki so zapisani v kodi; ni licence; Claude artefakt ni usklajen | Ročna letna posodobitev |
+| 17 | Podatki OTP | Stroški prenosa INR z OTP k drugemu ponudniku: cenik nima posebne postavke; splošna postavka za prenos tujih vrednostnih papirjev je 20 € in strošek skrbniške banke. Ni jasno, ali velja za INR in ali se zaračuna za vsak ETF posebej | Ni v izračunu (izračun ne modelira prenosa) |
 
 ## 10. Načrt nadaljnjega razvoja
 
@@ -419,6 +426,7 @@ Nič od spodaj naštetega še ni implementirano (implementirano je opisano v raz
 - [x] Tabela 10-letnih donosov nadomeščena s preverjenimi podatki fynup (29. 11. 2026).
 - [ ] Odloči, ali naj INR vplačila sledijo celotnemu mesečnemu znesku do meje (natančneje, a graf razmikov ni monoton) ali enakomerni razporeditvi (zdaj).
 - [ ] Izloči cenike in donose v en objekt z virom in datumom za vsako vrednost.
+- [ ] Potrdi pri OTP, ali izplačilo z INR še stane 1,9 % (4–120 €), in ali se pri prenosu INR k drugemu ponudniku zaračuna 20 € (in za vsak ETF posebej).
 
 **Prednost 2: nove funkcije**
 
@@ -426,6 +434,8 @@ Nič od spodaj naštetega še ni implementirano (implementirano je opisano v raz
 - [ ] Scenarij dviga pred 15 leti in delnih dvigov v INR.
 - [ ] Izbira »en ETF za cel svet« (VWCE, TER 0,14 %) za Trading212 in IBKR.
 - [ ] Mesečni vložek 0 €, ko je vpisan začetni vložek.
+- [ ] Možnost Gettex za SPYL pri OTP (Baader 3,00 € na transakcijo namesto 0,02 %, najmanj 10 € na Xetri).
+- [ ] Izbira »vsi trije ETF-ji ob vsakem nakupu« (tri naročila, pri OTP in Iliriki trikrat fiksne provizije).
 
 **Prednost 3: uporabniška izkušnja in tehnika**
 
