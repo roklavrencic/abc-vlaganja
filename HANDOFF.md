@@ -69,7 +69,7 @@ Projekt je ena statična datoteka `index.html` z vgrajenim CSS in JavaScriptom, 
 - **Shranjevanje:** `localStorage`, ključ `vlaganje-povzetek`, vrednost JSON `{c, L, Y, g, om, inf}` (ob branju se preverijo spodnje in zgornje meje). Branje in pisanje sta v `try/catch`, zato stran deluje tudi brez shrambe. Drugih podatkov ne shranjuje in ničesar ne pošilja.
 - **Podatki:** vsi ceniki in donosi so zapisani neposredno v kodi: konstante `OTP`, `ILI`, `ETF_TER`, `INF_TER`, `INF_TIERS`, `INR_FIRST`, `INR_YEAR`, `INR_LIFE`, funkciji `ibFix` in `ibTier`, polji `RET` in `PAIRS` ter besedilo v HTML.
 - **Testi:** `tests/model.test.js` (Node.js, vgrajeni `node:test`, brez knjižnic); zagon `node --test tests/model.test.js`.
-- **Teme:** svetla in temna po `prefers-color-scheme` ali atributu `data-theme` na `<html>`.
+- **Tema:** od 30. 11. 2026 samo temna, na vseh zaslonih (uporabnik: na računalniku se graf na beli podlagi ni videl dobro). Barve so v `:root` zapisane neposredno (brez `light-dark()`), `color-scheme: dark`, `<meta name="color-scheme" content="dark">`. Svetle vrednosti so ohranjene v tabeli barv v razdelku 7, če bi se svetla tema vrnila.
 - **Dva skripta:** v `<head>` je `MutationObserver`, ki celicam tabel z razredom `.stack` doda `data-l` (oznaka stolpca za mobilni prikaz). Glavni skript je na koncu `<body>`, ovit v blok `{ … }`.
 
 **Datoteke v repozitoriju `roklavrencic/abc-vlaganja` (stanje po pregledu 28. 11. 2026):**
@@ -280,7 +280,7 @@ Razpoložljivost teh treh ETF-jev na Trading212 ni bila preverjena; na OTP sezna
 
 Stran je oblikovana kot finančno poročilo: najprej ime strani in kratka razlaga, takoj pod njo delujoč kalkulator z velikim grafom, nato tabele. Na začetku `<style>` je komentar z zasnovo (VOICE, IDEA, PICTURE, COLOUR, TYPE, LAYOUT).
 
-**Barve** (CSS spremenljivke v `:root`, oblika `light-dark(svetla, temna)`):
+**Barve** (CSS spremenljivke v `:root`; od 30. 11. 2026 se uporablja samo stolpec »Temna«, `--grid` je #2c353f; stolpec »Svetla« je za morebitno vrnitev svetle teme):
 
 | Spremenljivka | Svetla | Temna | Uporaba |
 | --- | --- | --- | --- |
@@ -317,7 +317,7 @@ Stran je oblikovana kot finančno poročilo: najprej ime strani in kratka razlag
 | pod 560 px (graf `ch1`) | brez oznak na koncu črt, manj oznak na osi |
 | pod 520 px (graf `ch2`) | krajše oznake, manj oznak na osi |
 
-Preverjeno z zaslonskimi posnetki v brskalniku Chrome brez glave pri 1280 px (svetla tema) in 390 px (temna tema): brez napak v konzoli in brez vodoravnega drsenja strani.
+Preverjeno z zaslonskimi posnetki v brskalniku Chrome brez glave pri 1280 px in 390 px (od 30. 11. 2026 samo temna tema, tudi ko ima sistem svetlo): brez napak v konzoli in brez vodoravnega drsenja strani.
 
 ## 8. Doslej sprejete odločitve
 
@@ -381,6 +381,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | P26 | Razdelek »Trije ETF-ji, ki so v izračunu pri vseh ponudnikih« (tabela ETF-jev, regije proti FTSE All-World, alternative) in tabela »Donosi širokih indeksov v zadnjih 10 letih« sta podvajala vsebino zgoraj | Odstranjeno; razdelek `etf` se zdaj imenuje »Pravila INR«, pravilo ZINR 7. člena je ena od točk; iz tabele virov odstranjeni uteži FTSE All-World in 10-letni donosi (29. 11. 2026, uporabnik) | – |
 | P27 | Graf »Najboljši razmik med nakupi« je kazal samo OTP INR, Ilirika INR in IBKR | Dodani Trading212, Sava Infond in Ilirika Modro (simulacija z zbiranjem vplačil; pri vseh je najboljši nakup vsak mesec); večji zgornji rob grafa, zadnja oznaka osi na telefonu ni več odrezana (29. 11. 2026, uporabnik) | – |
 | P28 | OTP izplačilo 1,9 % označeno samo kot podatek iz primerjalnikov; ni bilo omenjeno OTP Premium 0,20 % ne Gettex; model brez pojasnila, da je en nakup eno naročilo; neenotno besedilo o enem končnem izplačilu; datumi preverjanja | Besedila in viri usklajeni (izplačilo iz prejšnjega izvlečka, Premium, Gettex, Ilirika »na posamezno naročilo« in prenos, predpostavka o enem naročilu, enotno besedilo o enem izplačilu, datumi in »zadnji poskus« pri nepreverjenih podatkih); primer vpliva treh naročil v predpostavkah (100 € na mesec: OTP −1.485 €, Ilirika −1.712 €; 417 € na mesec: −3.043 € in −3.569 €; 20 let, 8 %, razmik ponovno izbran); pod tabelo rezultatov povezava »Predpostavke izračuna« (`#predpostavke-izracuna`); vsebina celic tabele virov ovita v `<span>`, da se na telefonu besedilo s povezavami ne razbije v stolpce; model nespremenjen (29. 11. 2026, tretji pregled) | OTP cenik in izvleček 21. 9. 2026, OTP seznam za INR, Ilirika cenik za INR 5. 3. 2026 |
+| P29 | Na računalniku s svetlo temo se graf kalkulatorja na beli podlagi ni videl dobro | Stran je zdaj vedno v temni temi (barve brez `light-dark()`), mreža grafa nekoliko svetlejša (`--grid` #2c353f) (30. 11. 2026, uporabnik) | – |
 
 **Preverjeno in ohranjeno (tudi 29. 11. 2026):** vseh 24 ETF-jev s fynup in 11 skladov Sava Infond (CAGR preračunan iz letnih sprememb VEP) se ujema na dve decimalki; OTP tuji partner v celotnem ceniku; IBKR fiksni/stopnjevani; davčna pravila. 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
 

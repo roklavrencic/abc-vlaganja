@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101418">
 <title>ABC Vlaganja</title>
 <meta name="description" content="ABC Vlaganja: preprosta primerjava stroškov mesečnega vlaganja v Sloveniji (Trading212, Interactive Brokers, OTP INR, Ilirika INR, Ilirika Modro, Sava Infond) in donosi ETF-jev ter skladov v zadnjih 15 letih.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,12 +14,10 @@
 /* VOICE work: a money tool and explainer for a beginner, calm like a newspaper graphics desk
    IDEA an audit-report spread: live figure first, finding as title, ruled tables after
    PICTURE live line chart of five ways of investing growing over the chosen years
-   COLOUR white / ink #101418, one warm-yellow slab behind the key figure, slate rules; night #101418
+   COLOUR dark only (night #101418, ink #eef1f4) for chart contrast on every screen; one warm-yellow slab behind the key figure, slate rules
    TYPE Manrope 800 for titles and figures + Manrope for text
    LAYOUT laptop: title across, controls+slab left, chart right, results table under; phone: title, chart, controls, table */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#57626d,#a1abb5);--rule:light-dark(#e2e5e9,#283039);--panel:light-dark(#f3f4f6,#171d24);--grid:light-dark(#eceef1,#222a32);--axis:light-dark(#b9c0c7,#4a535c);--slab:#ffd84a;--slabink:#101418;--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--link:light-dark(#1b64be,#6aabf1);--hi:light-dark(#fff3c4,#2f2b16)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#101418;--ink:#eef1f4;--mute:#a1abb5;--rule:#283039;--panel:#171d24;--grid:#222a32;--axis:#4a535c;--slab:#ffd84a;--slabink:#101418;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--link:#6aabf1;--hi:#2f2b16}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
