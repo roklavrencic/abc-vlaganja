@@ -50,10 +50,10 @@ Stran nima podstrani: je ena dolga stran z navigacijo na sidra (`#id`). Spodnja 
 
 | Vnos | Element | Obseg | Privzeto | Spremenljivka |
 | --- | --- | --- | --- | --- |
-| Mesečni vložek | `#c` (število), `#cr` (drsnik), gumbi `.pre` | 25–5.000 €, zaokroženo na 5 €; drsnik do 1.500 € | 100 € | `st.c` |
+| Mesečni vložek | `#c` (število), `#cr` (drsnik), gumbi `.pre` | 0–5.000 €, zaokroženo na 5 €; drsnik do 1.500 € (0 € od 30. 11. 2026) | 100 € | `st.c` |
 | Začetni vložek | `#L`, `#Lr` | 0–500.000 €, zaokroženo na 50 €; drsnik do 50.000 € | 0 € | `st.L` |
 | Obdobje | `#y` | 5–50 let | 20 let | `st.Y` |
-| Letni donos trga pred stroški | `#g` | 0–25 %, korak 0,5; pod drsnikom označen pas 7–10 % (`.histband`) in besedilo `gHint` (pod, v okviru, nad dolgoročnim povprečjem) | 8 % | `st.g` (v odstotkih) |
+| Letni donos trga pred stroški | `#g` | 0–15 % (od 30. 11. 2026; prej do 25 %), korak 0,5; pod drsnikom označen pas 7–10 % (`.histband`) in besedilo `gHint` (pod, v okviru, nad dolgoročnim povprečjem) | 8 % | `st.g` (v odstotkih) |
 | Inflacija | `#inf` | 0–5 %, korak 0,5 | 2 % | `st.inf` |
 | Mesec odprtja INR | `#om` (seznam) | januar–december | januar | `st.om` (0–11) |
 
@@ -125,7 +125,7 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 **Splošne predpostavke (implementirane):**
 
 - Vplačilo je na začetku vsakega meseca; začetni vložek `L` je vplačan in kupljen v mesecu 0. Simulacija se začne v mesecu odprtja INR `om` (0 = januar).
-- Donos trga je konstanten: `g` na leto pred stroški, enak za vse možnosti, brez nihanja. `g` je lahko 0–25 %, obdobje 5–50 let. Pas 7–10 % je samo oznaka (vir: MSCI World 8,98 % na leto od 31. 12. 1987, factsheet 30. 10. 2026; S&P 500 1928–2025 okoli 10,0 %, izračun iz tabele Damodaran, NYU Stern).
+- Donos trga je konstanten: `g` na leto pred stroški, enak za vse možnosti, brez nihanja. `g` je lahko 0–15 % (od 30. 11. 2026; prej 0–25 %), obdobje 5–50 let. Mesečni vložek je lahko 0 € (samo začetni vložek, en nakup v mesecu 0). Pas 7–10 % je samo oznaka (vir: MSCI World 8,98 % na leto od 31. 12. 1987, factsheet 30. 10. 2026; S&P 500 1928–2025 okoli 10,0 %, izračun iz tabele Damodaran, NYU Stern).
 - Ob koncu obdobja (`n = Y × 12` mesecev) se vse proda in izplača. Prodaja je natanko `Y` let po prvem vplačilu.
 - Inflacija `inf` (0–5 %, privzeto 2 %) vpliva samo na prikaz: realni neto = `net / (1 + inf)^Y`.
 - Pri ETF-jih je povsod isti tehtani TER `ETF_TER = 0.0005`, ETF-ji so akumulacijski (ni dividend).
@@ -176,7 +176,7 @@ Kalkulator simulira vsak mesec posebej za vseh šest možnosti in vrne vrednost 
 
 Prejšnje referenčne vrednosti (do 28. 11. 2026, pred popravki) so bile npr. za 100 €/0 €: 54.221 / 40.845 / 47.749 / 53.921 / 54.228 / 53.339.
 
-**Testi:** `node --test tests/model.test.js` (Node.js 18+). Pokrivajo zaprto formulo obrestnega obrestovanja, ničelni donos, davčne prehode pri 5, 10 in 15 letih, normirane stroške (primer FURS), pobot izgub, INR pri odprtju januarja, julija in decembra, ponastavitev letne meje, mejo 150.000 €, monotonost grafa razmikov, odprtje sredi leta in oktobra, ohranitev vsote pri prenosu presežka, neodvisno simulacijo nakupov OTP, pravilo izenačenja, cenike (Ilirika, OTP, IBKR), izgubljen donos med čakanjem, referenčne vrednosti in robne primere.
+**Testi:** `node --test tests/model.test.js` (Node.js 18+). Pokrivajo zaprto formulo obrestnega obrestovanja, ničelni donos, davčne prehode pri 5, 10 in 15 letih, normirane stroške (primer FURS), pobot izgub, INR pri odprtju januarja, julija in decembra, ponastavitev letne meje, mejo 150.000 €, monotonost grafa razmikov, odprtje sredi leta in oktobra, ohranitev vsote pri prenosu presežka, neodvisno simulacijo nakupov OTP, pravilo izenačenja, cenike (Ilirika, OTP, IBKR), izgubljen donos med čakanjem, referenčne vrednosti, mesečni vložek 0 € in robne primere.
 
 ## 5. Finančna in davčna logika
 
@@ -382,6 +382,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | P27 | Graf »Najboljši razmik med nakupi« je kazal samo OTP INR, Ilirika INR in IBKR | Dodani Trading212, Sava Infond in Ilirika Modro (simulacija z zbiranjem vplačil; pri vseh je najboljši nakup vsak mesec); večji zgornji rob grafa, zadnja oznaka osi na telefonu ni več odrezana (29. 11. 2026, uporabnik) | – |
 | P28 | OTP izplačilo 1,9 % označeno samo kot podatek iz primerjalnikov; ni bilo omenjeno OTP Premium 0,20 % ne Gettex; model brez pojasnila, da je en nakup eno naročilo; neenotno besedilo o enem končnem izplačilu; datumi preverjanja | Besedila in viri usklajeni (izplačilo iz prejšnjega izvlečka, Premium, Gettex, Ilirika »na posamezno naročilo« in prenos, predpostavka o enem naročilu, enotno besedilo o enem izplačilu, datumi in »zadnji poskus« pri nepreverjenih podatkih); primer vpliva treh naročil v predpostavkah (100 € na mesec: OTP −1.485 €, Ilirika −1.712 €; 417 € na mesec: −3.043 € in −3.569 €; 20 let, 8 %, razmik ponovno izbran); pod tabelo rezultatov povezava »Predpostavke izračuna« (`#predpostavke-izracuna`); vsebina celic tabele virov ovita v `<span>`, da se na telefonu besedilo s povezavami ne razbije v stolpce; model nespremenjen (29. 11. 2026, tretji pregled) | OTP cenik in izvleček 21. 9. 2026, OTP seznam za INR, Ilirika cenik za INR 5. 3. 2026 |
 | P29 | Na računalniku s svetlo temo se graf kalkulatorja na beli podlagi ni videl dobro | Stran je zdaj vedno v temni temi (barve brez `light-dark()`), mreža grafa nekoliko svetlejša (`--grid` #2c353f) (30. 11. 2026, uporabnik) | – |
+| P30 | Mesečni vložek najmanj 25 €; donos do 25 % (nerealno) | Mesečni vložek 0–5.000 € (pri 0 €: »enkrat na začetku«, tabela provizij »–«, sporočilo, če sta oba vložka 0 €, graf brez deljenja z 0); donos 0–15 %, pas 7–10 % na drsniku premaknjen; shramba sprejme `c ≥ 0` in `g ≤ 15`; nov test za 0 € (30. 11. 2026, uporabnik) | – |
 
 **Preverjeno in ohranjeno (tudi 29. 11. 2026):** vseh 24 ETF-jev s fynup in 11 skladov Sava Infond (CAGR preračunan iz letnih sprememb VEP) se ujema na dve decimalki; OTP tuji partner v celotnem ceniku; IBKR fiksni/stopnjevani; davčna pravila. 98,52 € pri 100 € in 1,5 % vstopnih stroških je pravilno (KID Infond ZDA: 244 € pri 10.000 € in 2,5 %, torej provizija od vrednosti enot). OTP cenik (izvleček 21. 9. 2026). TER treh ETF-jev. 15-letna donosa iShares Core S&P 500 (14,63 %) in Invesco Technology (21,02 %) na fynup.at.
 
@@ -400,7 +401,7 @@ Vse odločitve so bile sprejete 28. 11. 2026 v pogovoru med avtorjem in Claudom;
 | 9 | INR | Posebni podračun (5.000 € za slovenske naložbe) ni modeliran; predlog novele ZINR (Vlada 26. 11. 2026: 40.000 / 20.000 / 300.000 €) ni upoštevan, ker še ni sprejet | Ob sprejetju novele posodobi `INR_FIRST`, `INR_YEAR`, `INR_LIFE` |
 | 10 | Podatki | Da so ETF-ji iz 10-letne tabele (npr. iShares MSCI Korea) še na OTP seznamu za INR, ni bilo ponovno preverjeno | Opomba na strani |
 | 11 | Podatki | Razpoložljivost ETF-jev na Trading212 ni preverjena | Opomba na strani |
-| 12 | Kalkulator | Najmanjši mesečni vložek je 25 €; graf `ch2` brez začetnega vložka in do 1.000 € | – |
+| 12 | Kalkulator | Graf `ch2` je brez začetnega vložka in za 25–1.000 € (pri mesečnem vložku 0 € oznaka stoji pri 25 €) | – |
 | 13 | Koda | Drsniki brez zamika (debounce); `data2()` ob spremembi `Y`, `g` ali `om` izvede okoli 1.000 simulacij | Lahko počasno na starejših telefonih |
 | 14 | Dostopnost | Grafa nimata tabelnega prikaza; okence deluje samo z miško ali dotikom | – |
 | 15 | Zasebnost | Pisava z Google Fonts | Zunanji zahtevek |
@@ -434,7 +435,7 @@ Nič od spodaj naštetega še ni implementirano (implementirano je opisano v raz
 - [ ] Način z zgodovinskimi mesečnimi donosi (s padci, npr. 2020 in 2022).
 - [ ] Scenarij dviga pred 15 leti in delnih dvigov v INR.
 - [ ] Izbira »en ETF za cel svet« (VWCE, TER 0,14 %) za Trading212 in IBKR.
-- [ ] Mesečni vložek 0 €, ko je vpisan začetni vložek.
+- [x] Mesečni vložek 0 € (30. 11. 2026).
 - [ ] Možnost Gettex za SPYL pri OTP (Baader 3,00 € na transakcijo namesto 0,02 %, najmanj 10 € na Xetri).
 - [ ] Izbira »vsi trije ETF-ji ob vsakem nakupu« (tri naročila, pri OTP in Iliriki trikrat fiksne provizije).
 

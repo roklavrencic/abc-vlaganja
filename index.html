@@ -91,7 +91,7 @@ tr.best td{background:var(--hi)}
 .br .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;min-width:9.5em}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
 .histband{position:relative;height:8px;margin:2px 8px 0;background:var(--grid);border-radius:2px}
-.histband i{position:absolute;top:0;bottom:0;left:28%;width:12%;background:var(--s6);border-radius:2px}
+.histband i{position:absolute;top:0;bottom:0;left:46.667%;width:20%;background:var(--s6);border-radius:2px}
 .fr{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px;padding:3px 0}
 .fr .t{background:var(--grid);height:10px;border-radius:2px;overflow:hidden}
 .fr .t i{display:block;height:100%;background:var(--mute)}
@@ -155,8 +155,8 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div class="inrwarn" id="inrWarn" role="note" hidden></div>
 <div class="field">
 <label for="c">Mesečni vložek</label>
-<div class="row"><input type="number" id="c" min="25" max="5000" step="5" value="100" inputmode="numeric"><span class="unit">€ na mesec</span></div>
-<input type="range" id="cr" min="25" max="1500" step="25" value="100" aria-label="Mesečni vložek, drsnik">
+<div class="row"><input type="number" id="c" min="0" max="5000" step="5" value="100" inputmode="numeric"><span class="unit">€ na mesec</span></div>
+<input type="range" id="cr" min="0" max="1500" step="25" value="100" aria-label="Mesečni vložek, drsnik">
 <div class="row" role="group" aria-label="Hitra izbira zneska">
 <button class="pre" data-v="50">50&nbsp;€</button><button class="pre" data-v="100">100&nbsp;€</button><button class="pre" data-v="250">250&nbsp;€</button><button class="pre" data-v="400">400&nbsp;€</button><button class="pre" data-v="1000">1.000&nbsp;€</button>
 </div>
@@ -172,7 +172,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 </div>
 <div class="field">
 <label for="g">Letni donos trga pred stroški <output id="gv">8,0&nbsp;%</output></label>
-<input type="range" id="g" min="0" max="25" step="0.5" value="8" aria-describedby="gHint">
+<input type="range" id="g" min="0" max="15" step="0.5" value="8" aria-describedby="gHint">
 <div class="histband" aria-hidden="true"><i></i></div>
 <p class="small" id="gHint" style="margin:4px 0 0">Označen pas 7–10&nbsp;% je dolgoročno zgodovinsko povprečje delnic.</p>
 </div>
@@ -364,7 +364,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 <div>
 <h3 id="predpostavke-izracuna" style="scroll-margin-top:60px">Predpostavke izračuna</h3>
 <ul>
-<li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto, izbira 0–25&nbsp;%). To je predpostavka, ne napoved. Dolgoročno zgodovinsko povprečje delnic je bilo okoli 7–10&nbsp;% na leto (MSCI World od leta 1988 okoli 9&nbsp;%, ZDA od leta 1928 okoli 10&nbsp;%, v USD). V resnici bodo donosi drugačni in bodo nihali, tudi negativno.</li>
+<li>Vsem možnostim je pripisan enak donos trga pred stroški (privzeto 8&nbsp;% na leto, izbira 0–15&nbsp;%). To je predpostavka, ne napoved. Dolgoročno zgodovinsko povprečje delnic je bilo okoli 7–10&nbsp;% na leto (MSCI World od leta 1988 okoli 9&nbsp;%, ZDA od leta 1928 okoli 10&nbsp;%, v USD). V resnici bodo donosi drugačni in bodo nihali, tudi negativno.</li>
 <li>Vplačilo je na začetku vsakega meseca, začetni vložek je vplačan in kupljen v prvem mesecu. Kalkulator predpostavlja eno samo izplačilo celotnega zneska ob koncu izbranega obdobja. Delna ali večkratna izplačila niso modelirana.</li>
 <li>Vsi zneski so nominalni. Stolpec »V današnjih evrih« deli neto znesek z (1 + inflacija)<sup>leta</sup>. Privzeta inflacija 2&nbsp;% je srednjeročni cilj ECB, ne napoved.</li>
 <li>ETF-ji pri Trading212, IBKR, OTP INR in Ilirika INR: SPYL 70&nbsp;%, LYP6 20&nbsp;%, LCUJ 10&nbsp;%, tehtani TER 0,05&nbsp;%, akumulacijski razredi, zato ni dividend. Ilirika Modro: upravljanje + predpostavljeni TER 0,05&nbsp;%.</li>
@@ -498,19 +498,20 @@ const CAP=5000/12;
 const MES=['januar','februar','marec','april','maj','junij','julij','avgust','september','oktober','november','december'];
 const DEF={c:100,L:0,Y:20,g:8,om:0,inf:2};
 let st={...DEF};
-try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=25&&sv.c<=5000&&sv.Y>=5&&sv.Y<=50&&sv.g>=0&&sv.g<=25)st={c:sv.c,L:sv.L>=0&&sv.L<=500000?sv.L:0,Y:sv.Y,g:sv.g,om:sv.om>=0&&sv.om<=11?sv.om:0,inf:sv.inf>=0&&sv.inf<=5?sv.inf:DEF.inf};}catch(e){}
+try{const sv=JSON.parse(localStorage.getItem('vlaganje-povzetek')||'null');if(sv&&sv.c>=0&&sv.c<=5000&&sv.Y>=5&&sv.Y<=50&&sv.g>=0&&sv.g<=15)st={c:sv.c,L:sv.L>=0&&sv.L<=500000?sv.L:0,Y:sv.Y,g:sv.g,om:sv.om>=0&&sv.om<=11?sv.om:0,inf:sv.inf>=0&&sv.inf<=5?sv.inf:DEF.inf};}catch(e){}
 const save=()=>{try{localStorage.setItem('vlaganje-povzetek',JSON.stringify(st));}catch(e){}};
 let R=null,rows=[];
 function compute(){R=runAll(st.c,st.Y,st.g/100,st.L,st.om);rows=S.map(o=>{const r=MULTI.includes(o.k)?R[o.k].best:R[o.k];return r?Object.assign({},o,{r}):null;}).filter(Boolean);}
 const paidAt=i=>st.L+st.c*12*i;
 const realF=()=>(1+st.inf/100)**st.Y;
-const howBuy=o=>o.buy||(fl(o.r.f)+(o.k==='ibkr'?', '+o.r.plan:''));
+const howBuy=o=>st.c===0?(st.L>0?'enkrat na začetku':'–'):(o.buy||(fl(o.r.f)+(o.k==='ibkr'?', '+o.r.plan:'')));
 
 function renderText(){
 const by=[...rows].sort((a,b)=>b.r.net-a.r.net),bst=by[0],worst=by[by.length-1],rf=realF();
 $('slabK').textContent='Največ ostane pri: '+bst.name;
 $('slabV').textContent=eur(bst.r.net);$('slabV').classList.toggle('long',$('slabV').textContent.length>12);
 $('slabS').textContent='to je '+eur(bst.r.net-worst.r.net)+' več kot pri možnosti '+worst.short+(worst.r.dropped>0.5?' (tam je upoštevan le znesek do meje INR)':'');
+if(st.c===0&&st.L===0)$('slabS').textContent='Vpiši mesečni ali začetni vložek, da kalkulator kaj izračuna.';
 $('slabR').textContent=st.inf>0?'V današnjih evrih (inflacija '+nf1.format(st.inf)+' % na leto): '+eur(bst.r.net/rf):'Inflacija ni upoštevana (0 %).';
 $('sbar').textContent=nf.format(st.c)+' € na mesec'+(st.L>0?' + '+nf.format(st.L)+' € na začetku':'')+', '+yl(st.Y)+': največ '+bst.short+' '+eur(bst.r.net);
 $('resb').innerHTML=by.map((o,i)=>`<tr class="${i===0?'best':''}"><td class="name"><i class="sw" style="background:${o.col}"></i>${o.name}${o.r.dropped>0.5?'<br><span class="small">samo do meje INR</span>':''}</td><td class="n">${eur(o.r.paid??R.paid)}</td><td class="n">${eur(o.r.value)}</td><td class="n">${o.r.exit<0.5?'0 €':'−'+eur(o.r.exit)}</td><td class="n"><b>${eur(o.r.net)}</b></td><td class="n">${eur(o.r.net/rf)}</td><td class="n">${i===0?'najboljša':'−'+eur(bst.r.net-o.r.net)}</td><td>${howBuy(o)}</td></tr>`).join('');
@@ -530,14 +531,14 @@ const cs=rows.map(o=>{const b=o.r.base??base;return{o,b,lost:b-o.r.net};}).sort(
 const mx=Math.max(...cs.map(x=>x.lost),1);
 $('costH').textContent='Stroški in davki pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' v '+yl(st.Y).replace(/ let$/,' letih').replace(/ leti$/,' letih').replace(/ leta$/,' letih').replace(/^1 leto$/,'1 letu')+' pojedo od '+eur(cs[0].lost)+' do '+eur(cs[cs.length-1].lost);
 $('costP').textContent='Brez stroškov in davkov bi imel '+eur(base)+'. Pri vsaki možnosti je prikazano, koliko od tega izgubiš.'+(R.overInr>0.5?' Pri INR je izguba izračunana od zneska, ki ga INR sprejme.':'');
-$('costs').innerHTML=cs.map(x=>`<div class="br"><span><i class="sw" style="background:${x.o.col};height:10px;width:10px;border-radius:50%;margin-right:8px"></i>${x.o.short}</span><span class="t"><i style="width:${(x.lost/mx*100).toFixed(1)}%;background:${x.o.col}"></i></span><span class="v">${eur(x.lost)} (${nf1.format(x.lost/x.b*100)} %)</span></div>`).join('');
+$('costs').innerHTML=cs.map(x=>`<div class="br"><span><i class="sw" style="background:${x.o.col};height:10px;width:10px;border-radius:50%;margin-right:8px"></i>${x.o.short}</span><span class="t"><i style="width:${(x.lost/mx*100).toFixed(1)}%;background:${x.o.col}"></i></span><span class="v">${eur(x.lost)} (${x.b>0?nf1.format(x.lost/x.b*100):'0'} %)</span></div>`).join('');
 // Tabela provizij: INR znesek je omejen z letno mejo, IBKR ne. Izgubljen donos med čakanjem: Σ c·((1+r)^k − 1) za k = 0 … f−1.
 const g=st.g/100,rm=mrate(g,ETF_TER),amtM=Math.min(st.c,CAP);
-const cell=(fee,a)=>`<td class="n"><span>${eur2(fee)}<br><span class="small">${nf1.format(fee/a*100)} %</span></span></td>`;
+const cell=(fee,a)=>a>0?`<td class="n"><span>${eur2(fee)}<br><span class="small">${nf1.format(fee/a*100)} %</span></span></td>`:'<td class="n"><span>–</span></td>';
 const wait=(m,f)=>{let s=0;for(let k=0;k<f;k++)s+=m*((1+rm)**k-1);return s;};
 $('feeB').innerHTML=[1,3,6,12].map(f=>{const a=amtM*f,b=st.c*f,w=wait(amtM,f);return `<tr><td style="white-space:nowrap">${flS(f)}</td><td class="n"><span>${eur(a)}${b!==a?'<br><span class="small">IBKR: '+eur(b)+'</span>':''}</span></td>${cell(OTP.buy(a),a)}${cell(ILI.buy(a),a)}${cell(ibFix(b),b)}${cell(ibTier(b),b)}<td class="n"><span>${f===1?'0 €':eur2(w)}<br><span class="small">${f===1?'0 mes.':nf1.format((f-1)/2)+' mes.'}</span></span></td></tr>`;}).join('');
 const fo=R.otp.best.f,fi=R.ili.best.f,fb=R.ibkr.best.f;
-$('feeNote').textContent='Zadnji stolpec pokaže, koliko donosa izgubiš pri enem nakupu, ker denar čaka na računu (pri '+nf1.format(st.g)+' % donosu), in koliko časa v povprečju čaka. Ta strošek je v izračunu vedno upoštevan.'+(st.c>CAP?' Za INR je vzetih 417 € na mesec, kolikor povprečno največ sprejme po prvem letu.':'')+' Pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' je najboljši razmik pri OTP '+fl(fo)+', pri Iliriki '+fl(fi)+' in pri IBKR '+fl(fb)+' ('+R.ibkr.best.plan+').';
+$('feeNote').textContent=st.c===0?'Pri 0 € na mesec ni mesečnih nakupov, zato tabela ne velja.'+(st.L>0?' Začetni vložek se kupi takoj, v enem nakupu.':''):'Zadnji stolpec pokaže, koliko donosa izgubiš pri enem nakupu, ker denar čaka na računu (pri '+nf1.format(st.g)+' % donosu), in koliko časa v povprečju čaka. Ta strošek je v izračunu vedno upoštevan.'+(st.c>CAP?' Za INR je vzetih 417 € na mesec, kolikor povprečno največ sprejme po prvem letu.':'')+' Pri '+nf.format(st.c)+' € na mesec'+(st.L>0?' in '+nf.format(st.L)+' € na začetku':'')+' je najboljši razmik pri OTP '+fl(fo)+', pri Iliriki '+fl(fi)+' in pri IBKR '+fl(fb)+' ('+R.ibkr.best.plan+').';
 const fr=(el,all)=>{const b=Math.max(...all.map(r=>r.net)),w=Math.min(...all.map(r=>r.net));$(el).innerHTML=all.map(r=>{const d=b-r.net,on=d<0.5;return `<div class="fr${on?' on':''}"><span>${fl(r.f)}</span><span class="t"><i style="width:${(w<b?d/(b-w)*100:0).toFixed(1)}%"></i></span><span class="v">${on?'najboljše':'−'+eur(d)}</span></div>`;}).join('');};
 fr('fqO',R.otp.all);fr('fqI',R.ili.all);fr('fqB',R.ibkr.all);
 $('fqOH').textContent='OTP INR pri '+nf.format(st.c)+' € na mesec';
@@ -552,7 +553,7 @@ const W=s1.clientWidth,H=s1.clientHeight;if(!W||!H||!R)return;
 const nar=W<560,ml=nar?46:62,mr=nar?10:112,mt=12,mb=34,Y=st.Y,pw=W-ml-mr,ph=H-mt-mb;
 const ser=rows.map(o=>({o,p:[st.L,...o.r.yr]}));
 const paid=Array.from({length:Y+1},(_,i)=>paidAt(i));
-const mxv=Math.max(...ser.map(q=>Math.max(...q.p)),...paid);
+const mxv=Math.max(1000,...ser.map(q=>Math.max(...q.p)),...paid);
 const step=niceStep(mxv/(nar?4:5)),top=Math.ceil(mxv/step)*step;
 const x=i=>ml+pw*i/Y,y=v=>mt+ph*(1-v/top);
 G={ml,pw,Y,x,y,W};
@@ -663,7 +664,7 @@ const cIn=$('c'),cR=$('cr'),lIn=$('L'),lR=$('Lr'),yR=$('y'),gR=$('g'),omS=$('om'
 omS.innerHTML=MES.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 function syncInputs(){cIn.value=st.c;cR.value=Math.min(1500,st.c);lIn.value=st.L;lR.value=Math.min(50000,st.L);yR.value=st.Y;gR.value=st.g;$('yv').textContent=yl(st.Y);$('gv').textContent=nf1.format(st.g)+(Number.isInteger(st.g)?',0':'')+' %';$('gHint').textContent=st.g<7?'Pod dolgoročnim povprečjem delnic (označen pas 7–10 %): previdna predpostavka.':st.g>10?'Nad dolgoročnim povprečjem delnic (označen pas 7–10 %): optimistična predpostavka.':'V okviru dolgoročnega povprečja delnic (označen pas 7–10 %).';omS.value=String(st.om);infR.value=st.inf;$('infv').textContent=nf1.format(st.inf)+(Number.isInteger(st.inf)?',0':'')+' %';document.querySelectorAll('.pre').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===st.c)));}
 function upd(){syncInputs();compute();renderText();draw1();draw2();save();}
-function setC(v){v=Math.round((+v||25)/5)*5;st.c=Math.min(5000,Math.max(25,v));upd();}
+function setC(v){v=Number.isFinite(+v)&&String(v).trim()!==''?Math.round(+v/5)*5:st.c;st.c=Math.min(5000,Math.max(0,v));upd();}
 function setL(v){v=Math.round((+v||0)/50)*50;st.L=Math.min(500000,Math.max(0,v));upd();}
 cIn.addEventListener('change',()=>setC(cIn.value));
 cIn.addEventListener('keydown',e=>{if(e.key==='Enter')setC(cIn.value);});

@@ -298,3 +298,19 @@ test('Ilirika Modro: 0,60 % + DDV letno je dražje od ETF-jev in cenejše od Sav
   const R = M.runAll(100, 20, 0.08, 0, 0);
   assert.ok(R.modro.net < R.t212.net && R.modro.net > R.infond.net);
 });
+
+test('mesečni vložek 0 €: samo začetni vložek, en nakup, brez stroškov praznih nakupov', () => {
+  const R = M.runAll(0, 20, 0.08, 10000, 0);
+  assert.equal(R.paid, 10000);
+  assert.equal(R.modro, null);                 // Modro zahteva najmanj 50 € na mesec
+  near(R.base.value, 10000 * 1.08 ** 20, 1e-6);
+  for (const r of [R.otp.best, R.ili.best, R.ibkr.best]) {
+    assert.ok(r.net > 0.9 * R.base.value && r.net < R.base.value, 'neto blizu izida brez stroškov');
+  }
+  for (const all of [R.otp.all, R.ili.all]) {   // razmik ne vpliva, ker ni mesečnih nakupov
+    const v = all.map(r => r.net);
+    near(Math.max(...v), Math.min(...v), 1e-6);
+  }
+  const Z = M.runAll(0, 20, 0.08, 0, 0);       // brez vplačil ni ničesar
+  for (const x of [Z.base.value, Z.t212.net, Z.infond.net, Z.otp.best.net, Z.ili.best.net, Z.ibkr.best.net]) assert.equal(x, 0);
+});
